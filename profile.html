@@ -1,0 +1,1788 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Md. Shaheduzzaman — Curriculum Vitae</title>
+<script>
+  try {
+    var __t = localStorage.getItem('cv-theme');
+    if (__t === 'light' || __t === 'dark') {
+      document.documentElement.setAttribute('data-theme', __t);
+    }
+  } catch (e) {}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Bengali:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  /* =====================================================================
+     THEME TOKENS
+     ===================================================================== */
+  :root{
+    color-scheme: light;
+
+    --bg:#eef3f7;
+    --bg-glow:#d8e8ee;
+    --card:#ffffff;
+    --line:#e2e9ef;
+    --line-strong:#d9e4ea;
+
+    --ink:#12232e;
+    --ink-soft:#41586a;
+    --muted:#6b7f8f;
+
+    --accent:#0f6e6e;
+    --accent-2:#0b4f6c;
+    --accent-soft:#e6f4f4;
+    --accent-ring:#bfdde0;
+    --accent-solid:#0f6e6e;
+    --accent-solid-fg:#ffffff;
+
+    --surface-1:#f8fbfc;
+    --surface-2:#f3f8fa;
+    --surface-3:#f2f9f9;
+    --surface-4:#eef5f9;
+    --thead-bg:#f7fafb;
+    --row-even:#fbfdfe;
+    --tfoot-bg:#f2f9f9;
+
+    --btn-bg:#ffffff;
+    --tag-bg:#ffffff;
+    --tag-border:#cfe2e6;
+    --tag-fg:#0b4f6c;
+
+    --grade-bg:#e6f4f4;
+    --grade-fg:#0b4f6c;
+    --grade-aplus-bg:#d9f2e6;
+    --grade-aplus-fg:#0a6b45;
+    --grade-a-bg:#e2f0fb;
+    --grade-a-fg:#0b4f6c;
+
+    --hero-from:#0b4f6c;
+    --hero-via:#0f6e6e;
+    --hero-to:#12857f;
+
+    --band-from:#0b4f6c;
+    --band-to:#0f6e6e;
+
+    --toast-bg:#12232e;
+    --toast-fg:#ffffff;
+
+    --shadow:0 1px 2px rgba(18,35,46,.06), 0 8px 24px rgba(18,35,46,.07);
+    --shadow-hero:0 18px 40px -18px rgba(11,79,108,.6);
+    --shadow-hover:0 8px 18px -10px rgba(11,79,108,.45);
+    --shadow-fab:0 10px 24px -8px rgba(11,79,108,.7);
+    --shadow-fab-hover:0 14px 30px -8px rgba(11,79,108,.8);
+
+    --radius:16px;
+  }
+
+  :root[data-theme="dark"]{
+    color-scheme: dark;
+
+    --bg:#070e12;
+    --bg-glow:#0e2029;
+    --card:#0f1a21;
+    --line:#1d2e38;
+    --line-strong:#263a46;
+
+    --ink:#e8f1f5;
+    --ink-soft:#a8c0cd;
+    --muted:#7e98a6;
+
+    --accent:#2ec4b6;
+    --accent-2:#5fd0c6;
+    --accent-soft:#0f2b2b;
+    --accent-ring:#2a5d5a;
+    --accent-solid:#2ec4b6;
+    --accent-solid-fg:#04211f;
+
+    --surface-1:#132029;
+    --surface-2:#101a21;
+    --surface-3:#122229;
+    --surface-4:#0e1b22;
+    --thead-bg:#14232c;
+    --row-even:#0d171d;
+    --tfoot-bg:#122229;
+
+    --btn-bg:#16242d;
+    --tag-bg:#16242d;
+    --tag-border:#2a4753;
+    --tag-fg:#7ad4cc;
+
+    --grade-bg:#123029;
+    --grade-fg:#7fe0d4;
+    --grade-aplus-bg:#0f3327;
+    --grade-aplus-fg:#6ee7a8;
+    --grade-a-bg:#10293a;
+    --grade-a-fg:#7cc4e8;
+
+    --hero-from:#08222d;
+    --hero-via:#0b3f42;
+    --hero-to:#0d5250;
+
+    --band-from:#0b3f42;
+    --band-to:#0d5250;
+
+    --toast-bg:#1b2c36;
+    --toast-fg:#e8f1f5;
+
+    --shadow:0 1px 2px rgba(0,0,0,.5), 0 8px 24px rgba(0,0,0,.45);
+    --shadow-hero:0 18px 40px -18px rgba(0,0,0,.85);
+    --shadow-hover:0 8px 18px -10px rgba(0,0,0,.7);
+    --shadow-fab:0 10px 24px -8px rgba(0,0,0,.8);
+    --shadow-fab-hover:0 14px 30px -8px rgba(0,0,0,.9);
+  }
+
+  /* =====================================================================
+     BASE
+     ===================================================================== */
+  *{box-sizing:border-box;}
+
+  html{-webkit-text-size-adjust:100%;}
+
+  body{
+    margin:0;
+    padding:32px 16px 64px;
+    background:
+      radial-gradient(1200px 500px at 50% -200px, var(--bg-glow) 0%, transparent 70%),
+      var(--bg);
+    color:var(--ink);
+    font-family:"Inter","Noto Sans Bengali",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+    font-size:15px;
+    line-height:1.55;
+    transition:background-color .25s ease, color .25s ease;
+  }
+
+  .page{max-width:960px;margin:0 auto;}
+
+  .ico{
+    width:13px;
+    height:13px;
+    flex:none;
+    display:inline-block;
+    vertical-align:middle;
+  }
+
+  /* =====================================================================
+     COPY BUTTONS
+     ===================================================================== */
+  .copy-btn{
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    width:22px;
+    height:22px;
+    padding:0;
+    border:1px solid var(--line);
+    border-radius:5px;
+    background:var(--btn-bg);
+    color:var(--muted);
+    cursor:pointer;
+    flex:none;
+    appearance:none;
+    -webkit-appearance:none;
+    font-family:inherit;
+    transition:background-color .15s ease, color .15s ease,
+               border-color .15s ease, transform .15s ease;
+  }
+  .copy-btn .ico{width:12px;height:12px;}
+  .copy-btn:hover{
+    color:var(--accent);
+    border-color:var(--accent);
+    background:var(--accent-soft);
+    transform:translateY(-1px);
+  }
+  .copy-btn:active{transform:translateY(0);}
+  .copy-btn.copied{
+    background:var(--accent-solid);
+    border-color:var(--accent-solid);
+    color:var(--accent-solid-fg);
+  }
+
+  /* --- language pill buttons (EN / বাং) --- */
+  .copy-group{
+    display:inline-flex;
+    align-items:center;
+    gap:4px;
+  }
+
+  .copy-btn.lang-btn{
+    width:auto;
+    min-width:27px;
+    height:20px;
+    padding:0 6px;
+    border-radius:6px;
+    font-size:9.5px;
+    font-weight:800;
+    letter-spacing:.08em;
+    line-height:1;
+  }
+  .lang-btn .lang-tag{display:block;line-height:1;}
+  .lang-btn .lang-tag.bn{
+    font-family:"Noto Sans Bengali",sans-serif;
+    font-size:9.5px;
+    font-weight:700;
+    letter-spacing:0;
+  }
+
+  /* --- on-dark variants (inside hero) --- */
+  .copy-btn.on-dark{
+    background:rgba(255,255,255,.16);
+    border-color:rgba(255,255,255,.32);
+    color:#fff;
+  }
+  .copy-btn.on-dark:hover{
+    background:rgba(255,255,255,.3);
+    border-color:#fff;
+    color:#fff;
+  }
+  .copy-btn.on-dark.copied{
+    background:#fff;
+    border-color:#fff;
+    color:#0b4f6c;
+  }
+
+  /* =====================================================================
+     HERO
+     ===================================================================== */
+  .hero{
+    position:relative;
+    overflow:hidden;
+    border-radius:var(--radius);
+    padding:36px 32px 30px;
+    background:linear-gradient(135deg,var(--hero-from) 0%, var(--hero-via) 55%, var(--hero-to) 100%);
+    color:#fff;
+    box-shadow:var(--shadow-hero);
+  }
+  .hero::after{
+    content:"";
+    position:absolute;
+    width:340px;height:340px;
+    right:-120px;top:-140px;
+    border-radius:50%;
+    background:radial-gradient(circle, rgba(255,255,255,.18), transparent 65%);
+  }
+  .hero::before{
+    content:"";
+    position:absolute;
+    width:220px;height:220px;
+    right:60px;bottom:-140px;
+    border-radius:50%;
+    background:radial-gradient(circle, rgba(255,255,255,.10), transparent 65%);
+  }
+
+  .hero-inner{position:relative;z-index:1;}
+
+  .eyebrow{
+    font-size:11px;
+    letter-spacing:.22em;
+    text-transform:uppercase;
+    font-weight:600;
+    color:rgba(255,255,255,.72);
+    margin:0 0 10px;
+  }
+
+  .hero-name-row{
+    display:flex;
+    align-items:center;
+    gap:12px;
+    flex-wrap:wrap;
+  }
+
+  h1{
+    margin:0;
+    font-size:clamp(26px,4.4vw,40px);
+    line-height:1.12;
+    font-weight:800;
+    letter-spacing:-.5px;
+  }
+
+  .name-alt{
+    margin:8px 0 0;
+    font-size:clamp(15px,2.2vw,18px);
+    font-weight:500;
+    color:rgba(255,255,255,.85);
+  }
+  .name-alt .bn{font-family:"Noto Sans Bengali",sans-serif;}
+
+  .hero-meta{
+    display:flex;
+    flex-wrap:wrap;
+    gap:8px;
+    margin-top:20px;
+  }
+
+  .chip{
+    display:inline-flex;
+    align-items:center;
+    gap:7px;
+    padding:6px 13px;
+    border-radius:999px;
+    background:rgba(255,255,255,.14);
+    border:1px solid rgba(255,255,255,.22);
+    font-family:inherit;
+    font-size:12.5px;
+    font-weight:500;
+    color:#fff;
+    cursor:pointer;
+    appearance:none;
+    -webkit-appearance:none;
+    backdrop-filter:blur(4px);
+    transition:background-color .15s ease, border-color .15s ease, color .15s ease;
+  }
+  .chip strong{font-weight:700;}
+  .chip .ico{width:11px;height:11px;opacity:.55;}
+  .chip:hover{background:rgba(255,255,255,.24);border-color:rgba(255,255,255,.42);}
+  .chip:hover .ico{opacity:1;}
+  .chip.copied{
+    background:rgba(255,255,255,.92);
+    border-color:transparent;
+    color:#0b4f6c;
+  }
+  .chip.copied .ico{opacity:1;}
+
+  /* =====================================================================
+     SECTIONS
+     ===================================================================== */
+  main{display:grid;gap:20px;margin-top:24px;}
+
+  .card{
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    box-shadow:var(--shadow);
+    padding:26px 28px 28px;
+    transition:background-color .25s ease, border-color .25s ease;
+  }
+
+  .card > h2{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    margin:0 0 20px;
+    font-size:13px;
+    font-weight:700;
+    letter-spacing:.14em;
+    text-transform:uppercase;
+    color:var(--accent-2);
+  }
+  .card > h2::before{
+    content:"";
+    width:4px;height:18px;
+    border-radius:2px;
+    background:linear-gradient(180deg,var(--accent),var(--accent-2));
+    flex:none;
+  }
+
+  /* =====================================================================
+     FIELD GRID
+     ===================================================================== */
+  .grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+    gap:18px 32px;
+  }
+
+  .field{min-width:0;}
+
+  .label-row{
+    display:flex;
+    align-items:center;
+    flex-wrap:wrap;
+    gap:7px;
+    margin-bottom:4px;
+    min-height:20px;
+  }
+
+  .field .label{
+    font-size:10.5px;
+    font-weight:700;
+    letter-spacing:.13em;
+    text-transform:uppercase;
+    color:var(--muted);
+  }
+
+  .field .value{
+    font-size:14.5px;
+    font-weight:600;
+    color:var(--ink);
+    overflow-wrap:anywhere;
+  }
+  .field .value .sub{
+    display:block;
+    font-size:13px;
+    font-weight:400;
+    color:var(--ink-soft);
+    margin-top:2px;
+    font-family:"Noto Sans Bengali","Inter",sans-serif;
+  }
+  .field.wide{grid-column:1/-1;}
+
+  /* =====================================================================
+     ADDRESS
+     ===================================================================== */
+  .address-item{
+    display:flex;
+    align-items:flex-start;
+    justify-content:space-between;
+    gap:14px;
+  }
+  .address-item + .address-item{
+    margin-top:16px;
+    padding-top:16px;
+    border-top:1px dashed var(--line);
+  }
+  .address-item .copy-group{margin-top:3px;}
+
+  .address-en{font-size:14.5px;font-weight:600;color:var(--ink);margin:0;}
+  .address-bn{
+    font-family:"Noto Sans Bengali",sans-serif;
+    font-size:13.5px;
+    color:var(--ink-soft);
+    margin:0;
+    line-height:1.7;
+  }
+
+  /* =====================================================================
+     IDENTITY ROWS
+     ===================================================================== */
+  .id-list{display:grid;gap:12px;}
+  .id-row{
+    display:grid;
+    grid-template-columns:200px 1fr;
+    gap:6px 18px;
+    padding:14px 16px;
+    border-radius:12px;
+    background:linear-gradient(180deg,var(--surface-1),var(--surface-2));
+    border:1px solid var(--line);
+  }
+  .id-row .k{
+    font-size:11px;
+    font-weight:700;
+    letter-spacing:.1em;
+    text-transform:uppercase;
+    color:var(--muted);
+    align-self:center;
+  }
+  .id-row .v{
+    font-size:14.5px;
+    font-weight:600;
+    overflow-wrap:anywhere;
+    display:flex;
+    flex-wrap:wrap;
+    align-items:center;
+    gap:8px;
+  }
+  .id-row .v .copy-text{flex:0 1 auto;}
+  .id-row .v small{
+    flex-basis:100%;
+    font-size:12.5px;
+    font-weight:400;
+    color:var(--ink-soft);
+    margin-top:0;
+  }
+
+  /* =====================================================================
+     EDUCATION
+     ===================================================================== */
+  .edu{
+    border:1px solid var(--line);
+    border-radius:14px;
+    overflow:hidden;
+    background:var(--card);
+  }
+  .edu + .edu{margin-top:18px;}
+
+  .edu-head{
+    padding:18px 20px;
+    background:linear-gradient(135deg, var(--surface-3), var(--surface-4));
+    border-bottom:1px solid var(--line);
+  }
+
+  .edu-head-top{
+    display:flex;
+    align-items:flex-start;
+    justify-content:space-between;
+    gap:14px;
+  }
+  .edu-head-top .copy-btn{margin-top:3px;}
+
+  .edu-title{
+    margin:0;
+    font-size:16.5px;
+    font-weight:700;
+    letter-spacing:-.2px;
+    color:var(--accent-2);
+  }
+  .edu-inst{
+    margin:4px 0 0;
+    font-size:13.5px;
+    color:var(--ink-soft);
+  }
+
+  .edu-tags{
+    display:flex;
+    flex-wrap:wrap;
+    gap:7px;
+    margin-top:12px;
+  }
+
+  .tag{
+    display:inline-flex;
+    align-items:center;
+    gap:6px;
+    font-family:inherit;
+    font-size:11.5px;
+    font-weight:600;
+    padding:4px 10px;
+    border-radius:6px;
+    background:var(--tag-bg);
+    border:1px solid var(--tag-border);
+    color:var(--tag-fg);
+    cursor:pointer;
+    appearance:none;
+    -webkit-appearance:none;
+    transition:background-color .15s ease, border-color .15s ease, color .15s ease;
+  }
+  .tag .ico{width:10px;height:10px;opacity:.5;}
+  .tag:hover{background:var(--accent-soft);border-color:var(--accent);}
+  .tag:hover .ico{opacity:1;}
+  .tag.copied{
+    background:var(--accent-solid);
+    border-color:var(--accent-solid);
+    color:var(--accent-solid-fg);
+  }
+  .tag.copied .ico{opacity:1;}
+
+  .tag.gpa{
+    background:var(--accent-solid);
+    border-color:var(--accent-solid);
+    color:var(--accent-solid-fg);
+  }
+  .tag.gpa .ico{opacity:.8;}
+  .tag.gpa:hover{filter:brightness(1.12);}
+
+  .edu-body{padding:18px 20px 20px;}
+
+  .table-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;}
+
+  table{
+    width:100%;
+    border-collapse:collapse;
+    font-size:13.5px;
+    min-width:420px;
+  }
+  caption{
+    caption-side:top;
+    text-align:left;
+    font-size:11px;
+    font-weight:700;
+    letter-spacing:.12em;
+    text-transform:uppercase;
+    color:var(--muted);
+    padding-bottom:8px;
+  }
+  th,td{
+    text-align:left;
+    padding:9px 12px;
+    border-bottom:1px solid var(--line);
+  }
+  thead th{
+    font-size:11px;
+    letter-spacing:.09em;
+    text-transform:uppercase;
+    color:var(--muted);
+    font-weight:700;
+    background:var(--thead-bg);
+    border-bottom:1px solid var(--line-strong);
+  }
+  tbody tr:last-child td{border-bottom:none;}
+  tbody tr:nth-child(even) td{background:var(--row-even);}
+  td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;}
+
+  td.cell-copy{
+    cursor:pointer;
+    transition:background-color .12s ease, box-shadow .12s ease;
+  }
+  td.cell-copy:hover{
+    background:var(--accent-soft) !important;
+    box-shadow:inset 0 0 0 1px var(--accent-ring);
+  }
+  td.cell-copy.copied{
+    background:var(--accent-soft) !important;
+    box-shadow:inset 0 0 0 1px var(--accent);
+  }
+
+  tfoot td{
+    font-weight:700;
+    background:var(--tfoot-bg) !important;
+    border-top:2px solid var(--line-strong);
+    color:var(--accent-2);
+  }
+
+  .grade{
+    display:inline-block;
+    min-width:34px;
+    text-align:center;
+    font-weight:700;
+    font-size:12px;
+    padding:2px 8px;
+    border-radius:5px;
+    background:var(--grade-bg);
+    color:var(--grade-fg);
+  }
+  .grade.aplus{background:var(--grade-aplus-bg);color:var(--grade-aplus-fg);}
+  .grade.a{background:var(--grade-a-bg);color:var(--grade-a-fg);}
+
+  .note{
+    margin:12px 0 0;
+    font-size:12.5px;
+    color:var(--muted);
+    font-style:italic;
+  }
+
+  /* =====================================================================
+     IELTS BANDS
+     ===================================================================== */
+  .bands{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(120px,1fr));
+    gap:12px;
+    margin-top:4px;
+  }
+
+  .band{
+    display:block;
+    text-align:center;
+    padding:16px 10px 14px;
+    border-radius:12px;
+    background:linear-gradient(180deg,var(--surface-1),var(--surface-2));
+    border:1px solid var(--line);
+    font-family:inherit;
+    cursor:pointer;
+    appearance:none;
+    -webkit-appearance:none;
+    transition:transform .15s ease, box-shadow .15s ease,
+               border-color .15s ease, background-color .25s ease;
+  }
+  .band:hover{
+    transform:translateY(-2px);
+    border-color:var(--accent-ring);
+    box-shadow:var(--shadow-hover);
+  }
+  .band.copied{
+    background:var(--accent-soft);
+    border-color:var(--accent);
+  }
+
+  .band .n{
+    display:block;
+    font-size:24px;
+    font-weight:800;
+    letter-spacing:-.5px;
+    color:var(--accent-2);
+    font-variant-numeric:tabular-nums;
+  }
+  .band .n.overall{color:var(--accent);}
+  .band .t{
+    display:block;
+    font-size:10.5px;
+    font-weight:700;
+    letter-spacing:.11em;
+    text-transform:uppercase;
+    color:var(--muted);
+    margin-top:4px;
+  }
+
+  .band.overall-band{
+    background:linear-gradient(160deg,var(--band-from),var(--band-to));
+    border-color:transparent;
+  }
+  .band.overall-band .n,
+  .band.overall-band .t{color:#fff;}
+  .band.overall-band .t{opacity:.8;}
+  .band.overall-band.copied{
+    border-color:rgba(255,255,255,.65);
+  }
+
+  /* =====================================================================
+     FOOTER
+     ===================================================================== */
+  footer{
+    margin-top:22px;
+    text-align:center;
+    font-size:12px;
+    color:var(--muted);
+  }
+
+  /* =====================================================================
+     FLOATING CONTROLS
+     ===================================================================== */
+  .print-btn{
+    position:fixed;
+    right:20px;bottom:20px;
+    z-index:50;
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    padding:12px 20px;
+    border:none;
+    border-radius:999px;
+    background:linear-gradient(135deg,var(--hero-from),var(--hero-via));
+    color:#fff;
+    font-family:inherit;
+    font-size:13.5px;
+    font-weight:600;
+    cursor:pointer;
+    box-shadow:var(--shadow-fab);
+    transition:transform .15s ease, box-shadow .15s ease;
+  }
+  .print-btn:hover{transform:translateY(-2px);box-shadow:var(--shadow-fab-hover);}
+  .print-btn:active{transform:translateY(0);}
+  .print-btn svg{width:16px;height:16px;}
+
+  .theme-toggle{
+    position:fixed;
+    left:20px;bottom:20px;
+    z-index:60;
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    width:48px;
+    height:48px;
+    padding:0;
+    border-radius:50%;
+    border:1px solid var(--line);
+    background:var(--card);
+    color:var(--ink);
+    cursor:pointer;
+    box-shadow:var(--shadow-fab);
+    transition:transform .15s ease, box-shadow .15s ease,
+               background-color .25s ease, color .25s ease, border-color .25s ease;
+  }
+  .theme-toggle:hover{transform:translateY(-2px);box-shadow:var(--shadow-fab-hover);}
+  .theme-toggle:active{transform:translateY(0);}
+  .theme-toggle svg{width:19px;height:19px;}
+
+  .theme-toggle .icon-sun{display:none;}
+  :root[data-theme="dark"] .theme-toggle .icon-sun{display:block;}
+  :root[data-theme="dark"] .theme-toggle .icon-moon{display:none;}
+
+  /* =====================================================================
+     TOAST
+     ===================================================================== */
+  .toast{
+    position:fixed;
+    left:50%;
+    bottom:28px;
+    transform:translate(-50%, 24px);
+    z-index:120;
+    display:flex;
+    align-items:center;
+    gap:9px;
+    max-width:calc(100vw - 40px);
+    padding:11px 20px;
+    border-radius:999px;
+    background:var(--toast-bg);
+    border:1px solid var(--line);
+    color:var(--toast-fg);
+    font-size:13px;
+    font-weight:600;
+    opacity:0;
+    pointer-events:none;
+    box-shadow:0 14px 34px -12px rgba(0,0,0,.7);
+    transition:opacity .2s ease, transform .2s ease;
+  }
+  .toast.show{opacity:1;transform:translate(-50%, 0);}
+  .toast .ico{width:14px;height:14px;color:#6ee7b7;}
+  .toast .toast-msg{
+    overflow:hidden;
+    text-overflow:ellipsis;
+    white-space:nowrap;
+  }
+
+  /* =====================================================================
+     RESPONSIVE
+     ===================================================================== */
+  @media (max-width:640px){
+    body{padding:16px 10px 96px;font-size:14.5px;}
+    .hero{padding:26px 20px 24px;border-radius:14px;}
+    .card{padding:20px 18px 22px;border-radius:14px;}
+    .id-row{grid-template-columns:1fr;gap:4px;}
+    .id-row .k{align-self:start;}
+    table{min-width:380px;font-size:13px;}
+    th,td{padding:8px 9px;}
+    .copy-btn{width:24px;height:24px;}
+    .copy-btn.lang-btn{width:auto;height:21px;min-width:29px;}
+    .toast{bottom:92px;font-size:12.5px;padding:10px 16px;}
+    .theme-toggle{width:44px;height:44px;left:14px;bottom:16px;}
+    .print-btn{right:14px;bottom:16px;padding:11px 16px;font-size:12.5px;}
+  }
+
+  /* =====================================================================
+     PRINT
+     ===================================================================== */
+  @media print{
+    @page{margin:14mm;}
+
+    :root,
+    :root[data-theme="dark"]{
+      --bg:#fff;
+      --bg-glow:#fff;
+      --card:#fff;
+      --line:#dfe6ec;
+      --line-strong:#c9d6de;
+      --ink:#12232e;
+      --ink-soft:#41586a;
+      --muted:#6b7f8f;
+      --accent:#0f6e6e;
+      --accent-2:#0b4f6c;
+      --accent-soft:#e6f4f4;
+      --accent-ring:#bfdde0;
+      --accent-solid:#0f6e6e;
+      --accent-solid-fg:#ffffff;
+      --surface-1:#f8fbfc;
+      --surface-2:#f3f8fa;
+      --surface-3:#f2f9f9;
+      --surface-4:#eef5f9;
+      --thead-bg:#f7fafb;
+      --row-even:#fbfdfe;
+      --tfoot-bg:#f2f9f9;
+      --btn-bg:#fff;
+      --tag-bg:#fff;
+      --tag-border:#cfe2e6;
+      --tag-fg:#0b4f6c;
+      --grade-bg:#e6f4f4;
+      --grade-fg:#0b4f6c;
+      --grade-aplus-bg:#d9f2e6;
+      --grade-aplus-fg:#0a6b45;
+      --grade-a-bg:#e2f0fb;
+      --grade-a-fg:#0b4f6c;
+      --hero-from:#0b4f6c;
+      --hero-via:#0f6e6e;
+      --hero-to:#12857f;
+      --band-from:#0b4f6c;
+      --band-to:#0f6e6e;
+    }
+
+    body{
+      background:#fff;
+      padding:0;
+      font-size:11pt;
+    }
+
+    .print-btn,
+    .theme-toggle,
+    .toast,
+    .copy-btn,
+    .copy-group,
+    .tag .ico,
+    .chip .ico{display:none !important;}
+
+    .hero{
+      box-shadow:none;
+      border-radius:0;
+      -webkit-print-color-adjust:exact;
+      print-color-adjust:exact;
+    }
+    .card{
+      box-shadow:none;
+      border-radius:0;
+      border:none;
+      border-top:1.5px solid #0b4f6c;
+      padding:14px 0 6px;
+      break-inside:avoid;
+      page-break-inside:avoid;
+    }
+    .edu,.id-row,.band{
+      break-inside:avoid;
+      page-break-inside:avoid;
+    }
+    .hero::before,.hero::after{display:none;}
+    .hero, .tag, .tag.gpa, .band, .band.overall-band, .grade{
+      -webkit-print-color-adjust:exact;
+      print-color-adjust:exact;
+    }
+    td.cell-copy:hover{background:transparent !important;box-shadow:none;}
+    main{gap:14px;margin-top:14px;}
+  }
+</style>
+</head>
+<body>
+
+<!-- ============ SVG SPRITE ============ -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="icon-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+          stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+    <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+  </symbol>
+  <symbol id="icon-check" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+          stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+    <polyline points="20 6 9 17 4 12"></polyline>
+  </symbol>
+</svg>
+
+<div class="page">
+
+  <!-- ================= HERO ================= -->
+  <header class="hero">
+    <div class="hero-inner">
+      <p class="eyebrow">Curriculum Vitae</p>
+
+      <div class="hero-name-row">
+        <h1>Md. Shaheduzzaman</h1>
+        <div class="copy-group">
+          <button class="copy-btn lang-btn on-dark" type="button"
+                  data-copy="Md. Shaheduzzaman"
+                  title="Copy name in English" aria-label="Copy name in English">
+            <span class="lang-tag">EN</span>
+          </button>
+          <button class="copy-btn lang-btn on-dark" type="button"
+                  data-copy="মোঃ শাহেদুজ্জামান"
+                  title="Copy name in Bengali" aria-label="Copy name in Bengali">
+            <span class="lang-tag bn">বাং</span>
+          </button>
+        </div>
+      </div>
+
+      <p class="name-alt">
+        MD. SHAHEDUZZAMAN &nbsp;·&nbsp; <span class="bn">মোঃ শাহেদুজ্জামান</span>
+      </p>
+
+      <div class="hero-meta">
+        <button class="chip" type="button" data-copy="Male (M)" title="Copy gender">
+          Male (M)
+          <svg class="ico" aria-hidden="true"><use href="#icon-copy"/></svg>
+        </button>
+
+        <button class="chip" type="button" data-copy="28/08/1997" title="Copy date of birth">
+          <strong>DOB:</strong> 28 August 1997
+          <svg class="ico" aria-hidden="true"><use href="#icon-copy"/></svg>
+        </button>
+
+        <button class="chip" type="button" data-copy="Bangladeshi" title="Copy nationality">
+          Bangladeshi <span class="bn">(বাংলাদেশী)</span>
+          <svg class="ico" aria-hidden="true"><use href="#icon-copy"/></svg>
+        </button>
+
+        <button class="chip" type="button" data-copy="AB+" title="Copy blood group">
+          <strong>Blood Group:</strong> AB+
+          <svg class="ico" aria-hidden="true"><use href="#icon-copy"/></svg>
+        </button>
+
+        <button class="chip" type="button" data-copy="Bengali" title="Copy first language">
+          First Language: Bengali
+          <svg class="ico" aria-hidden="true"><use href="#icon-copy"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- ================= PERSONAL INFORMATION ================= -->
+    <section class="card" id="personal">
+      <h2>Personal Information</h2>
+
+      <div class="grid">
+
+        <!-- Full Name (bilingual) -->
+        <div class="field">
+          <div class="label-row">
+            <span class="label">Full Name</span>
+            <span class="copy-group">
+              <button class="copy-btn lang-btn" type="button"
+                      data-copy="Md. Shaheduzzaman"
+                      title="Copy full name in English" aria-label="Copy full name in English">
+                <span class="lang-tag">EN</span>
+              </button>
+              <button class="copy-btn lang-btn" type="button"
+                      data-copy="মোঃ শাহেদুজ্জামান"
+                      title="Copy full name in Bengali" aria-label="Copy full name in Bengali">
+                <span class="lang-tag bn">বাং</span>
+              </button>
+            </span>
+          </div>
+          <div class="value">
+            Md. Shaheduzzaman
+            <span class="sub">মোঃ শাহেদুজ্জামান</span>
+          </div>
+        </div>
+
+        <!-- Gender -->
+        <div class="field">
+          <div class="label-row">
+            <span class="label">Sex / Gender</span>
+            <button class="copy-btn" type="button" data-copy="Male (M)"
+                    aria-label="Copy sex or gender" title="Copy gender">
+              <svg class="ico" aria-hidden="true"><use href="#icon-copy"/></svg>
+            </button>
+          </div>
+          <div class="value">Male (M)</div>
+        </div>
+
+        <!-- DOB -->
+        <div class="field">
+          <div class="label-row">
+            <span class="label">Date of Birth</span>
+            <button class="copy-btn" type="button" data-copy="28/08/1997"
+                    aria-label="Copy date of birth" title="Copy date of birth">
+              <svg class="ico" aria-hidden="true"><use href="#icon-copy"/></svg>
+            </button>
+          </div>
+          <div class="value">28 August 1997 <span class="sub">28/08/1997</span></div>
+        </div>
+
+        <!-- Nationality (bilingual) -->
+        <div class="field">
+          <div class="label-row">
+            <span class="label">Nationality</span>
+            <span class="copy-group">
+              <button class="copy-btn lang-btn" type="button"
+                      data-copy="Bangladeshi"
+                      title="Copy nationality in English" aria-label="Copy nationality in English">
+                <span class="lang-tag">EN</span>
+              </button>
+              <button class="copy-btn lang-btn" type="button"
+                      data-copy="বাংলাদেশী"
+                      title="Copy nationality in Bengali" aria-label="Copy nationality in Bengali">
+                <span class="lang-tag bn">বাং</span>
+              </button>
+            </span>
+          </div>
+          <div class="value">Bangladeshi <span class="sub">বাংলাদেশী</span></div>
+        </div>
+
+        <!-- First Language (bilingual) -->
+        <div class="field">
+          <div class="label-row">
+            <span class="label">First Language</span>
+            <span class="copy-group">
+              <button class="copy-btn lang-btn" type="button"
+                      data-copy="Bengali"
+                      title="Copy first language in English" aria-label="Copy first language in English">
+                <span class="lang-tag">EN</span>
+              </button>
+              <button class="copy-btn lang-btn" type="button"
+                      data-copy="বাংলা"
+                      title="Copy first language in Bengali" aria-label="Copy first language in Bengali">
+                <span class="lang-tag bn">বাং</span>
+              </button>
+            </span>
+          </div>
+          <div class="value">Bengali <span class="sub">বাংলা</span></div>
+        </div>
+
+        <!-- Blood Group -->
+        <div class="field">
+          <div class="label-row">
+            <span class="label">Blood Group</span>
+            <button class="copy-btn" type="button" data-copy="AB+"
+                    aria-label="Copy blood group" title="Copy blood group">
+              <svg class="ico" aria-hidden="true"><use href="#icon-copy"/></svg>
+            </button>
+          </div>
+          <div class="value">AB+</div>
+        </div>
+
+        <!-- Father (bilingual) -->
+        <div class="field">
+          <div class="label-row">
+            <span class="label">Father's Name</span>
+            <span class="copy-group">
+              <button class="copy-btn lang-btn" type="button"
+                      data-copy="Md. Emdad Hossain"
+                      title="Copy father's name in English" aria-label="Copy father's name in English">
+                <span class="lang-tag">EN</span>
+              </button>
+              <button class="copy-btn lang-btn" type="button"
+                      data-copy="মোঃ এমদাদ হোসেন"
+                      title="Copy father's name in Bengali" aria-label="Copy father's name in Bengali">
+                <span class="lang-tag bn">বাং</span>
+              </button>
+            </span>
+          </div>
+          <div class="value">
+            Md. Emdad Hossain
+            <span class="sub">মোঃ এমদাদ হোসেন · Nationality: Bangladeshi</span>
+          </div>
+        </div>
+
+        <!-- Mother (bilingual) -->
+        <div class="field">
+          <div class="label-row">
+            <span class="label">Mother's Name</span>
+            <span class="copy-group">
+              <button class="copy-btn lang-btn" type="button"
+                      data-copy="Umme Salma"
+                      title="Copy mother's name in English" aria-label="Copy mother's name in English">
+                <span class="lang-tag">EN</span>
+              </button>
+              <button class="copy-btn lang-btn" type="button"
+                      data-copy="উম্মে সালমা"
+                      title="Copy mother's name in Bengali" aria-label="Copy mother's name in Bengali">
+                <span class="lang-tag bn">বাং</span>
+              </button>
+            </span>
+          </div>
+          <div class="value">
+            Umme Salma
+            <span class="sub">উম্মে সালমা · Nationality: Bangladeshi</span>
+          </div>
+        </div>
+
+        <!-- Place of Birth (bilingual) -->
+        <div class="field wide">
+          <div class="label-row">
+            <span class="label">Place of Birth</span>
+            <span class="copy-group">
+              <button class="copy-btn lang-btn" type="button"
+                      data-copy="Mouza: West Sikarmoangal, Post + Upazila: Kalkini, District: Madaripur, Bangladesh"
+                      title="Copy place of birth in English" aria-label="Copy place of birth in English">
+                <span class="lang-tag">EN</span>
+              </button>
+              <button class="copy-btn lang-btn" type="button"
+                      data-copy="মৌজা: পশ্চিম শিকারমঙ্গল, পোঃ + উপজেলা: কালকিনি, জেলা: মাদারীপুর"
+                      title="Copy place of birth in Bengali" aria-label="Copy place of birth in Bengali">
+                <span class="lang-tag bn">বাং</span>
+              </button>
+            </span>
+          </div>
+          <div class="value">
+            Mouza: West Sikarmoangal, Post + Upazila: Kalkini, District: Madaripur, Bangladesh
+            <span class="sub">মৌজা: পশ্চিম শিকারমঙ্গল, পোঃ + উপজেলা: কালকিনি, জেলা: মাদারীপুর</span>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ================= ADDRESS ================= -->
+    <section class="card" id="address">
+      <h2>Present Address</h2>
+
+      <div class="address-item">
+        <p class="address-en">
+          Momtaz Monjil, Boxnagar, Joka, Post Office: Sarulia – 1361, Demra,
+          Dhaka South City Corporation, Dhaka, Bangladesh
+        </p>
+        <span class="copy-group">
+          <button class="copy-btn lang-btn" type="button"
+                  data-copy="Momtaz Monjil, Boxnagar, Joka, Post Office: Sarulia – 1361, Demra, Dhaka South City Corporation, Dhaka, Bangladesh"
+                  title="Copy address in English" aria-label="Copy present address in English">
+            <span class="lang-tag">EN</span>
+          </button>
+        </span>
+      </div>
+
+      <div class="address-item">
+        <p class="address-bn">
+          বাসা/হোল্ডিং: মমতাজ মঞ্জিল, গ্রাম/রাস্তা: বক্সনগর, জোকা, ডাকঘর: সারুলিয়া – ১৩৬১,
+          ডেমরা, ঢাকা দক্ষিণ সিটি কর্পোরেশন, ঢাকা
+        </p>
+        <span class="copy-group">
+          <button class="copy-btn lang-btn" type="button"
+                  data-copy="বাসা/হোল্ডিং: মমতাজ মঞ্জিল, গ্রাম/রাস্তা: বক্সনগর, জোকা, ডাকঘর: সারুলিয়া – ১৩৬১, ডেমরা, ঢাকা দক্ষিণ সিটি কর্পোরেশন, ঢাকা"
+                  title="Copy address in Bengali" aria-label="Copy present address in Bengali">
+            <span class="lang-tag bn">বাং</span>
+          </button>
+        </span>
+      </div>
+    </section>
+
+    <!-- ================= IDENTITY & CIVIL RECORDS ================= -->
+    <section class="card" id="identity">
+      <h2>Identity &amp; Civil Records</h2>
+
+      <div class="id-list">
+
+        <div class="id-row">
+          <div class="k">National ID (NID) No.</div>
+          <div class="v">
+            <span class="copy-text">2868911377</span>
+            <button class="copy-btn" type="button" data-copy="2868911377"
+                    aria-label="Copy NID number" title="Copy NID number">
+              <svg class="ico" aria-hidden="true"><use href="#icon-copy"/></svg>
+            </button>
+            <small>Issued: 30/04/2026 · Government of Bangladesh</small>
+          </div>
+        </div>
+
+        <div class="id-row">
+          <div class="k">Birth Registration No.</div>
+          <div class="v">
+            <span class="copy-text">19975422503112056</span>
+            <button class="copy-btn" type="button" data-copy="19975422503112056"
+                    aria-label="Copy birth registration number" title="Copy birth registration number">
+              <svg class="ico" aria-hidden="true"><use href="#icon-copy"/></svg>
+            </button>
+            <small>Registered &amp; Issued: 04/09/2017 at Kalkini Paurashava, Kalkini, Madaripur</small>
+          </div>
+        </div>
+
+        <div class="id-row">
+          <div class="k">Passport No.</div>
+          <div class="v">
+            <span class="copy-text">A16207947</span>
+            <button class="copy-btn" type="button" data-copy="A16207947"
+                    aria-label="Copy passport number" title="Copy passport number">
+              <svg class="ico" aria-hidden="true"><use href="#icon-copy"/></svg>
+            </button>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ================= EDUCATION ================= -->
+    <section class="card" id="education">
+      <h2>Education</h2>
+
+      <!-- ---- B.Sc. ---- -->
+      <article class="edu">
+        <div class="edu-head">
+          <div class="edu-head-top">
+            <div>
+              <h3 class="edu-title">B.Sc. (Honours) in Physics</h3>
+              <p class="edu-inst">University of Chittagong — Shah Amanat Hall</p>
+            </div>
+            <button class="copy-btn" type="button"
+                    data-copy="B.Sc. (Honours) in Physics — University of Chittagong (Shah Amanat Hall)"
+                    aria-label="Copy degree information" title="Copy degree information">
+              <svg class="ico" aria-hidden="true"><use href="#icon-copy"/></svg>
+            </button>
+          </div>
+
+          <div class="edu-tags">
+            <button class="tag" type="button" data-copy="17201205" title="Copy student ID">
+              Student / Candidate ID: 17201205
+              <svg class="ico" aria-hidden="true"><use href="#icon-copy"/></svg>
+            </button>
+            <button class="tag gpa" type="button" data-copy="2.45" title="Copy CGPA">
+              CGPA 2.45
+              <svg class="ico" aria-hidden="true"><use href="#icon-copy"/></svg>
+            </button>
+            <button class="tag" type="button" data-copy="160" title="Copy total credits offered">
+              Total Credits Offered: 160
+              <svg class="ico" aria-hidden="true"><use href="#icon-copy"/></svg>
+            </button>
+            <button class="tag" type="button" data-copy="148" title="Copy credits earned">
+              Credits Earned: 148
+              <svg class="ico" aria-hidden="true"><use href="#icon-copy"/></svg>
+            </button>
+            <button class="tag" type="button" data-copy="392.00" title="Copy total points">
+              Total Points: 392.00
+              <svg class="ico" aria-hidden="true"><use href="#icon-copy"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <div class="edu-body">
+          <div class="table-wrap">
+            <table>
+              <caption>Semester / Year-wise Result</caption>
+              <thead>
+                <tr>
+                  <th scope="col">Year / Component</th>
+                  <th scope="col" class="num">Credits</th>
+                  <th scope="col" class="num">Points</th>
+                  <th scope="col" class="num">GPA</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>First Year</td>
+                  <td class="num">28 / 32</td>
+                  <td class="num">80.00</td>
+                  <td class="num"><span class="grade a">2.50</span></td>
+                </tr>
+                <tr>
+                  <td>Second Year</td>
+                  <td class="num">28 / 32</td>
+                  <td class="num">75.00</td>
+                  <td class="num"><span class="grade">2.34</span></td>
+                </tr>
+                <tr>
+                  <td>Third Year</td>
+                  <td class="num">30 / 34</td>
+                  <td class="num">75.50</td>
+                  <td class="num"><span class="grade">2.22</span></td>
+                </tr>
+                <tr>
+                  <td>Fourth Year</td>
+                  <td class="num">38 / 38</td>
+                  <td class="num">101.50</td>
+                  <td class="num"><span class="grade a">2.68</span></td>
+                </tr>
+                <tr>
+                  <td>Sessional</td>
+                  <td class="num">12 / 12</td>
+                  <td class="num">27.00</td>
+                  <td class="num">—</td>
+                </tr>
+                <tr>
+                  <td>Viva-Voce</td>
+                  <td class="num">12 / 12</td>
+                  <td class="num">33.00</td>
+                  <td class="num">—</td>
+                </tr>
+              </tbody>
+              <tfoot>
+                <tr>
+                  <td>Total</td>
+                  <td class="num">Earned 148 / 160</td>
+                  <td class="num">392.00</td>
+                  <td class="num">CGPA 2.45</td>
+                </tr>
+              </tfoot>
+            </table>
+          </div>
+          <p class="note">Credits shown as earned / offered for each academic year.</p>
+        </div>
+      </article>
+
+      <!-- ---- HSC ---- -->
+      <article class="edu">
+        <div class="edu-head">
+          <div class="edu-head-top">
+            <div>
+              <h3 class="edu-title">HSC — Higher Secondary Certificate Examination, 2015</h3>
+              <p class="edu-inst">Holy Flower Model College [1151] · Science Group · BISE Dhaka</p>
+            </div>
+            <button class="copy-btn" type="button"
+                    data-copy="HSC — Higher Secondary Certificate Examination, 2015 — Holy Flower Model College [1151]"
+                    aria-label="Copy HSC information" title="Copy HSC information">
+              <svg class="ico" aria-hidden="true"><use href="#icon-copy"/></svg>
+            </button>
+          </div>
+
+          <div class="edu-tags">
+            <button class="tag gpa" type="button" data-copy="4.92" title="Copy GPA">
+              GPA 4.92
+              <svg class="ico" aria-hidden="true"><use href="#icon-copy"/></svg>
+            </button>
+            <button class="tag" type="button" data-copy="4.58" title="Copy GPA without additional subject">
+              Without additional subject: 4.58
+              <svg class="ico" aria-hidden="true"><use href="#icon-copy"/></svg>
+            </button>
+            <button class="tag" type="button" data-copy="11 33 96" title="Copy roll number">
+              Roll No.: 11 33 96
+              <svg class="ico" aria-hidden="true"><use href="#icon-copy"/></svg>
+            </button>
+            <button class="tag" type="button" data-copy="1010949897 / 2013" title="Copy registration number">
+              Registration No.: 1010949897 / 2013
+              <svg class="ico" aria-hidden="true"><use href="#icon-copy"/></svg>
+            </button>
+            <button class="tag" type="button"
+                    data-copy="Dhaka – 41, College of Development Alternative [126]"
+                    title="Copy centre">
+              Centre: Dhaka – 41, College of Development Alternative [126]
+              <svg class="ico" aria-hidden="true"><use href="#icon-copy"/></svg>
+            </button>
+            <button class="tag" type="button" data-copy="09/08/2015" title="Copy result date">
+              Result Date: 09/08/2015
+              <svg class="ico" aria-hidden="true"><use href="#icon-copy"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <div class="edu-body">
+          <div class="table-wrap">
+            <table>
+              <caption>Subject-wise Result</caption>
+              <thead>
+                <tr>
+                  <th scope="col">Subject</th>
+                  <th scope="col">Grade</th>
+                  <th scope="col" class="num">Grade Point</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td>Bangla</td><td><span class="grade">A–</span></td><td class="num">3.5</td></tr>
+                <tr><td>English</td><td><span class="grade aplus">A+</span></td><td class="num">5.0</td></tr>
+                <tr><td>ICT</td><td><span class="grade aplus">A+</span></td><td class="num">5.0</td></tr>
+                <tr><td>Physics</td><td><span class="grade a">A</span></td><td class="num">4.0</td></tr>
+                <tr><td>Chemistry</td><td><span class="grade aplus">A+</span></td><td class="num">5.0</td></tr>
+                <tr><td>Higher Mathematics</td><td><span class="grade aplus">A+</span></td><td class="num">5.0</td></tr>
+                <tr><td>Additional Biology</td><td><span class="grade a">A</span></td><td class="num">4.0</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="note">Additional Biology: grade point above 2 = 2.0 (excluded from the main GPA calculation).</p>
+        </div>
+      </article>
+
+      <!-- ---- SSC ---- -->
+      <article class="edu">
+        <div class="edu-head">
+          <div class="edu-head-top">
+            <div>
+              <h3 class="edu-title">SSC — Secondary School Certificate Examination, 2013</h3>
+              <p class="edu-inst">Mohammadpur Govt. High School [1191] · Science Group · BISE Dhaka</p>
+            </div>
+            <button class="copy-btn" type="button"
+                    data-copy="SSC — Secondary School Certificate Examination, 2013 — Mohammadpur Govt. High School [1191]"
+                    aria-label="Copy SSC information" title="Copy SSC information">
+              <svg class="ico" aria-hidden="true"><use href="#icon-copy"/></svg>
+            </button>
+          </div>
+
+          <div class="edu-tags">
+            <button class="tag gpa" type="button" data-copy="4.44" title="Copy GPA">
+              GPA 4.44
+              <svg class="ico" aria-hidden="true"><use href="#icon-copy"/></svg>
+            </button>
+            <button class="tag" type="button" data-copy="4.25" title="Copy GPA without additional subject">
+              Without additional subject: 4.25
+              <svg class="ico" aria-hidden="true"><use href="#icon-copy"/></svg>
+            </button>
+            <button class="tag" type="button" data-copy="10 65 68" title="Copy roll number">
+              Roll No.: 10 65 68
+              <svg class="ico" aria-hidden="true"><use href="#icon-copy"/></svg>
+            </button>
+            <button class="tag" type="button" data-copy="1010949897 / 2011" title="Copy registration number">
+              Registration No.: 1010949897 / 2011
+              <svg class="ico" aria-hidden="true"><use href="#icon-copy"/></svg>
+            </button>
+            <button class="tag" type="button"
+                    data-copy="Dhaka – 11, Dhanmondi Govt. Boys' H. School [110]"
+                    title="Copy centre">
+              Centre: Dhaka – 11, Dhanmondi Govt. Boys' H. School [110]
+              <svg class="ico" aria-hidden="true"><use href="#icon-copy"/></svg>
+            </button>
+            <button class="tag" type="button" data-copy="09/05/2013" title="Copy result date">
+              Result Date: 09/05/2013
+              <svg class="ico" aria-hidden="true"><use href="#icon-copy"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <div class="edu-body">
+          <div class="table-wrap">
+            <table>
+              <caption>Subject-wise Result</caption>
+              <thead>
+                <tr>
+                  <th scope="col">Subject</th>
+                  <th scope="col">Grade</th>
+                  <th scope="col" class="num">Grade Point</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td>Bangla</td><td><span class="grade a">A</span></td><td class="num">4.0</td></tr>
+                <tr><td>English</td><td><span class="grade a">A</span></td><td class="num">4.0</td></tr>
+                <tr><td>Mathematics</td><td><span class="grade aplus">A+</span></td><td class="num">5.0</td></tr>
+                <tr><td>Social Science</td><td><span class="grade">A–</span></td><td class="num">3.5</td></tr>
+                <tr><td>Religion — Islam</td><td><span class="grade a">A</span></td><td class="num">4.0</td></tr>
+                <tr><td>Physics</td><td><span class="grade aplus">A+</span></td><td class="num">5.0</td></tr>
+                <tr><td>Chemistry</td><td><span class="grade">A–</span></td><td class="num">3.5</td></tr>
+                <tr><td>Higher Mathematics</td><td><span class="grade aplus">A+</span></td><td class="num">5.0</td></tr>
+                <tr><td>Additional Biology</td><td><span class="grade">A–</span></td><td class="num">3.5</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="note">Additional Biology: grade point above 2 = 1.5 (excluded from the main GPA calculation).</p>
+        </div>
+      </article>
+    </section>
+
+    <!-- ================= ENGLISH PROFICIENCY ================= -->
+    <section class="card" id="english">
+      <h2>English Language Proficiency</h2>
+
+      <div class="grid" style="margin-bottom:20px;">
+
+        <div class="field">
+          <div class="label-row">
+            <span class="label">Test</span>
+            <button class="copy-btn" type="button" data-copy="IELTS Academic"
+                    aria-label="Copy test name" title="Copy test name">
+              <svg class="ico" aria-hidden="true"><use href="#icon-copy"/></svg>
+            </button>
+          </div>
+          <div class="value">IELTS Academic</div>
+        </div>
+
+        <div class="field">
+          <div class="label-row">
+            <span class="label">Test Date</span>
+            <button class="copy-btn" type="button" data-copy="16 November 2026"
+                    aria-label="Copy test date" title="Copy test date">
+              <svg class="ico" aria-hidden="true"><use href="#icon-copy"/></svg>
+            </button>
+          </div>
+          <div class="value">16 November 2026</div>
+        </div>
+
+        <div class="field">
+          <div class="label-row">
+            <span class="label">Issue Date</span>
+            <button class="copy-btn" type="button" data-copy="17 November 2026"
+                    aria-label="Copy issue date" title="Copy issue date">
+              <svg class="ico" aria-hidden="true"><use href="#icon-copy"/></svg>
+            </button>
+          </div>
+          <div class="value">17 November 2026</div>
+        </div>
+
+        <div class="field">
+          <div class="label-row">
+            <span class="label">TRF No.</span>
+            <button class="copy-btn" type="button" data-copy="26BD542987SHAM001A"
+                    aria-label="Copy TRF number" title="Copy TRF number">
+              <svg class="ico" aria-hidden="true"><use href="#icon-copy"/></svg>
+            </button>
+          </div>
+          <div class="value">26BD542987SHAM001A</div>
+        </div>
+
+        <div class="field">
+          <div class="label-row">
+            <span class="label">Candidate ID / No.</span>
+            <button class="copy-btn" type="button" data-copy="A16207947 / 542987"
+                    aria-label="Copy candidate ID and number" title="Copy candidate ID / number">
+              <svg class="ico" aria-hidden="true"><use href="#icon-copy"/></svg>
+            </button>
+          </div>
+          <div class="value">A16207947 / 542987</div>
+        </div>
+
+        <div class="field">
+          <div class="label-row">
+            <span class="label">Test Centre</span>
+            <button class="copy-btn" type="button" data-copy="BD001"
+                    aria-label="Copy test centre" title="Copy test centre">
+              <svg class="ico" aria-hidden="true"><use href="#icon-copy"/></svg>
+            </button>
+          </div>
+          <div class="value">BD001</div>
+        </div>
+
+      </div>
+
+      <div class="bands">
+        <button class="band overall-band" type="button" data-copy="6.5"
+                title="Copy overall band score">
+          <span class="n overall">6.5</span>
+          <span class="t">Overall · B2</span>
+        </button>
+        <button class="band" type="button" data-copy="7.5" title="Copy listening score">
+          <span class="n">7.5</span>
+          <span class="t">Listening</span>
+        </button>
+        <button class="band" type="button" data-copy="6.0" title="Copy reading score">
+          <span class="n">6.0</span>
+          <span class="t">Reading</span>
+        </button>
+        <button class="band" type="button" data-copy="6.0" title="Copy writing score">
+          <span class="n">6.0</span>
+          <span class="t">Writing</span>
+        </button>
+        <button class="band" type="button" data-copy="7.0" title="Copy speaking score">
+          <span class="n">7.0</span>
+          <span class="t">Speaking</span>
+        </button>
+      </div>
+
+      <p class="note">Overall Band Score 6.5 corresponds to CEFR Level B2.</p>
+    </section>
+
+  </main>
+
+  <footer>
+    Md. Shaheduzzaman — Curriculum Vitae · Dhaka, Bangladesh
+  </footer>
+
+</div>
+
+<!-- ============ THEME TOGGLE ============ -->
+<button class="theme-toggle" id="themeToggle" type="button"
+        aria-label="Switch to light theme" title="Switch to light theme">
+  <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+       stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <circle cx="12" cy="12" r="4"></circle>
+    <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+  </svg>
+  <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+       stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+  </svg>
+</button>
+
+<!-- ============ PRINT ============ -->
+<button class="print-btn" type="button" onclick="window.print()">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+       stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <path d="M6 9V2h12v7"/>
+    <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/>
+    <rect x="6" y="14" width="12" height="8"/>
+  </svg>
+  Print / Save as PDF
+</button>
+
+<!-- ============ TOAST ============ -->
+<div class="toast" id="toast" role="status" aria-live="polite">
+  <svg class="ico" aria-hidden="true"><use href="#icon-check"/></svg>
+  <span class="toast-msg">Copied</span>
+</div>
+
+<script>
+(function () {
+  "use strict";
+
+  /* ===================================================================
+     THEME
+     =================================================================== */
+  var root = document.documentElement;
+  var themeToggle = document.getElementById("themeToggle");
+
+  function syncThemeButton() {
+    var dark = root.getAttribute("data-theme") === "dark";
+    var label = dark ? "Switch to light theme" : "Switch to dark theme";
+    themeToggle.setAttribute("aria-label", label);
+    themeToggle.setAttribute("title", label);
+  }
+
+  syncThemeButton();
+
+  themeToggle.addEventListener("click", function () {
+    var next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
+    root.setAttribute("data-theme", next);
+    try { localStorage.setItem("cv-theme", next); } catch (e) {}
+    syncThemeButton();
+  });
+
+  /* ===================================================================
+     COPY
+     =================================================================== */
+  var toast = document.getElementById("toast");
+  var toastMsg = toast.querySelector(".toast-msg");
+  var toastTimer = null;
+
+  function showToast(message) {
+    toastMsg.textContent = message;
+    toast.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () {
+      toast.classList.remove("show");
+    }, 1800);
+  }
+
+  function fallbackCopy(text) {
+    var ta = document.createElement("textarea");
+    ta.value = text;
+    ta.setAttribute("readonly", "");
+    ta.style.position = "fixed";
+    ta.style.top = "0";
+    ta.style.left = "-9999px";
+    ta.style.opacity = "0";
+    document.body.appendChild(ta);
+    ta.select();
+    ta.setSelectionRange(0, ta.value.length);
+    var ok = false;
+    try {
+      ok = document.execCommand("copy");
+    } catch (err) {
+      ok = false;
+    }
+    document.body.removeChild(ta);
+    return ok;
+  }
+
+  function copyText(text) {
+    return new Promise(function (resolve) {
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(text).then(function () {
+          resolve(true);
+        }).catch(function () {
+          resolve(fallbackCopy(text));
+        });
+      } else {
+        resolve(fallbackCopy(text));
+      }
+    });
+  }
+
+  /* Visual feedback: swap icon -> check, or text label -> check */
+  function flash(trigger) {
+    trigger.classList.add("copied");
+
+    var icon = trigger.querySelector("use");
+    var label = trigger.querySelector(".lang-tag");
+
+    if (icon) {
+      var prevHref = icon.getAttribute("href");
+      icon.setAttribute("href", "#icon-check");
+      setTimeout(function () {
+        trigger.classList.remove("copied");
+        icon.setAttribute("href", prevHref);
+      }, 1150);
+      return;
+    }
+
+    if (label) {
+      if (!label.dataset.original) label.dataset.original = label.textContent;
+      label.textContent = "✓";
+      setTimeout(function () {
+        trigger.classList.remove("copied");
+        label.textContent = label.dataset.original;
+      }, 1150);
+      return;
+    }
+
+    setTimeout(function () {
+      trigger.classList.remove("copied");
+    }, 1150);
+  }
+
+  /* Make every table cell copyable */
+  var cells = document.querySelectorAll("table td");
+  for (var i = 0; i < cells.length; i++) {
+    (function (td) {
+      var text = td.textContent.replace(/\s+/g, " ").trim();
+      if (!text || text === "—") return;
+      td.setAttribute("data-copy", text);
+      td.setAttribute("title", "Click to copy");
+      td.classList.add("cell-copy");
+    })(cells[i]);
+  }
+
+  document.addEventListener("click", function (event) {
+    var trigger = event.target.closest("[data-copy]");
+    if (!trigger) return;
+
+    var text = trigger.getAttribute("data-copy");
+    if (!text) return;
+
+    copyText(text).then(function (ok) {
+      if (!ok) {
+        showToast("Copy failed — please copy manually");
+        return;
+      }
+
+      flash(trigger);
+
+      var short = text.length > 52 ? text.slice(0, 49) + "…" : text;
+      showToast("Copied: " + short);
+    });
+  });
+
+  /* Keyboard: Ctrl/Cmd + Shift + C on a focused copyable element */
+  document.addEventListener("keydown", function (event) {
+    if (!(event.ctrlKey || event.metaKey) || !event.shiftKey) return;
+    if (event.key.toLowerCase() !== "c") return;
+
+    var active = document.activeElement;
+    if (!active || !active.hasAttribute || !active.hasAttribute("data-copy")) return;
+
+    event.preventDefault();
+    active.click();
+  });
+})();
+</script>
+
+</body>
+</html>
