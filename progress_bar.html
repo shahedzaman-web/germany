@@ -1,0 +1,1427 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport"
+            content="width=device-width, initial-scale=1, viewport-fit=cover" />
+        <meta name="color-scheme" content="light dark" />
+        <title>University Research Kanban · Offline</title>
+        <style>
+:root {
+  --bg:#eef2f8; --surface:#fff; --surface-2:#f7f9fd; --text:#0f172a; --text-2:#334155;
+  --muted:#64748b; --border:#e2e8f2; --border-2:#cbd5e6; --accent:#4f46e5; --accent-2:#0ea5e9;
+  --accent-soft:#eef0ff; --ok:#10b981; --ok-soft:#e8faf3; --danger:#e5484d; --danger-soft:#fdecec;
+  --warn:#f59e0b; --warn-soft:#fef3c7;
+  --shadow-sm:0 1px 2px rgba(15,23,42,.06);
+  --shadow:0 1px 2px rgba(15,23,42,.05),0 10px 28px -14px rgba(15,23,42,.25);
+  --shadow-lg:0 2px 4px rgba(15,23,42,.05),0 24px 48px -20px rgba(15,23,42,.35);
+  --r-lg:18px; --r-md:13px;
+}
+html[data-theme="dark"] {
+  --bg:#080c14; --surface:#111a27; --surface-2:#0e1722; --text:#e8eefb; --text-2:#c3cfe1;
+  --muted:#8a9ab2; --border:#1f2b3d; --border-2:#2d3e56; --accent:#8b93ff; --accent-2:#38bdf8;
+  --accent-soft:#1a2440; --ok:#34d399; --ok-soft:#10312a; --danger:#ff6b6b; --danger-soft:#34191b;
+  --warn:#fbbf24; --warn-soft:#3a2e0a;
+  --shadow-sm:0 1px 2px rgba(0,0,0,.5);
+  --shadow:0 1px 2px rgba(0,0,0,.45),0 10px 28px -14px rgba(0,0,0,.8);
+  --shadow-lg:0 2px 4px rgba(0,0,0,.5),0 24px 48px -20px rgba(0,0,0,.9);
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;min-height:100vh;background:var(--bg);color:var(--text);
+  font-family:"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  font-size:15px;line-height:1.55;-webkit-font-smoothing:antialiased;transition:background .3s,color .3s;
+}
+body::before{
+  content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+  background:
+    radial-gradient(900px 520px at 6% -10%,rgba(79,70,229,.14),transparent 62%),
+    radial-gradient(820px 520px at 102% -4%,rgba(14,165,233,.12),transparent 58%),
+    radial-gradient(760px 520px at 50% 112%,rgba(16,185,129,.09),transparent 62%);
+  transition:opacity .3s;
+}
+html[data-theme="dark"] body::before{opacity:.45}
+::selection{background:var(--accent);color:#fff}
+.ico{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.app-error{position:fixed;top:0;left:0;right:0;z-index:9999;background:#e5484d;color:#fff;padding:12px 18px;font:600 13px/1.5 system-ui,sans-serif;text-align:center}
+.noscript-bar{background:var(--warn-soft);color:#92400e;text-align:center;padding:10px 16px;font-size:13px;font-weight:600}
+
+/* HEADER */
+.app-header{position:sticky;top:0;z-index:60;background:var(--surface);border-bottom:1px solid var(--border)}
+@supports (backdrop-filter:blur(1px)){.app-header{background:color-mix(in srgb,var(--surface) 84%,transparent);backdrop-filter:blur(18px) saturate(1.6);-webkit-backdrop-filter:blur(18px) saturate(1.6)}}
+.header-inner{max-width:1400px;margin:0 auto;padding:10px 20px;display:flex;align-items:center;gap:14px}
+.brand{display:flex;align-items:center;gap:12px;min-width:0}
+.logo{width:42px;height:42px;flex:none;display:grid;place-items:center;border-radius:13px;color:#fff;background:linear-gradient(135deg,var(--accent),var(--accent-2));box-shadow:0 6px 18px -6px var(--accent)}
+.logo .ico{width:22px;height:22px;stroke-width:2.1}
+.brand h1{margin:0;font-size:16px;font-weight:700;letter-spacing:-.02em;white-space:nowrap}
+.brand p{margin:1px 0 0;font-size:11.8px;color:var(--muted);white-space:nowrap}
+.header-stats{margin-left:auto;display:flex;gap:8px;flex:none;align-items:center}
+.stat-chip{display:flex;flex-direction:column;align-items:center;padding:4px 12px;border-radius:12px;border:1px solid var(--border);background:var(--surface);min-width:64px}
+.stat-chip b{font-size:14px;font-weight:760;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.stat-chip span{font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;font-weight:700}
+.stat-chip.total b{color:var(--accent)} .stat-chip.done b{color:var(--ok)} .stat-chip.rejected b{color:var(--danger)}
+.icon-btn{width:38px;height:38px;flex:none;display:grid;place-items:center;border-radius:11px;border:1px solid var(--border);background:var(--surface);color:var(--text-2);cursor:pointer;transition:.16s}
+.icon-btn:hover{background:var(--accent-soft);border-color:var(--border-2);color:var(--accent)}
+.icon-btn:active{transform:scale(.94)}
+.icon-btn .ico{width:18px;height:18px}
+
+/* TOOLBAR */
+.toolbar{max-width:1400px;margin:0 auto;padding:16px 20px 6px;display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.search{position:relative;flex:1 1 220px;max-width:340px;display:flex;align-items:center}
+.search .ico{position:absolute;left:12px;width:17px;height:17px;color:var(--muted);pointer-events:none}
+.search input{width:100%;font:inherit;font-size:13.5px;color:var(--text);background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:9px 40px 9px 37px;outline:none;box-shadow:var(--shadow-sm);transition:.16s}
+.search input:focus{border-color:var(--accent);box-shadow:0 0 0 3.5px var(--accent-soft)}
+.search kbd{position:absolute;right:9px;font:600 11px/1 ui-monospace,monospace;color:var(--muted);background:var(--surface-2);border:1px solid var(--border);border-radius:6px;padding:4px 6px;pointer-events:none}
+.filter-select{font:inherit;font-size:13px;font-weight:600;padding:9px 12px;border-radius:11px;border:1px solid var(--border);background:var(--surface);color:var(--text-2);outline:none;cursor:pointer;max-width:220px}
+.filter-select:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
+.tool-actions{display:flex;gap:8px;margin-left:auto;flex-wrap:wrap}
+.btn{font:inherit;font-size:13px;font-weight:620;padding:8px 14px;border-radius:11px;border:1px solid var(--border);background:var(--surface);color:var(--text-2);cursor:pointer;white-space:nowrap;box-shadow:var(--shadow-sm);transition:.16s;display:inline-flex;align-items:center;gap:5px}
+.btn:hover{background:var(--accent-soft);border-color:var(--border-2);color:var(--accent)}
+.btn:active{transform:scale(.97)}
+.btn.primary{background:linear-gradient(135deg,var(--accent),var(--accent-2));color:#fff;border-color:transparent}
+.btn.primary:hover{filter:brightness(1.08);color:#fff}
+.btn.danger:hover{background:var(--danger-soft);border-color:var(--danger);color:var(--danger)}
+.btn.sm{font-size:12px;padding:6px 10px}
+
+/* BOARD */
+.board-wrap{max-width:1400px;margin:0 auto;padding:8px 20px 60px;overflow-x:auto}
+.board{display:flex;gap:14px;align-items:flex-start;min-height:60vh}
+.column{flex:1 0 220px;max-width:320px;min-width:220px;background:var(--surface-2);border:1px solid var(--border);border-radius:var(--r-lg);display:flex;flex-direction:column;max-height:calc(100vh - 200px);box-shadow:var(--shadow-sm);transition:border-color .15s,background .15s}
+.column.drag-over{border-color:var(--accent);background:var(--accent-soft)}
+.col-head{display:flex;align-items:center;gap:8px;padding:12px 14px;border-bottom:1px solid var(--border);flex:none}
+.col-dot{width:9px;height:9px;border-radius:50%;flex:none}
+.col-title{font-size:12.5px;font-weight:760;letter-spacing:.04em;text-transform:uppercase;color:var(--text-2)}
+.col-count{margin-left:auto;font-size:11.5px;font-weight:720;color:var(--muted);background:var(--surface);border:1px solid var(--border);border-radius:99px;padding:1px 9px;font-variant-numeric:tabular-nums}
+.col-body{padding:8px;display:flex;flex-direction:column;gap:8px;overflow-y:auto;flex:1;min-height:80px}
+.col-body:empty::after{content:"Drop tasks here";display:grid;place-items:center;min-height:70px;color:var(--muted);font-size:12px;font-weight:600;opacity:.55}
+
+/* CARD */
+.task-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--r-md);padding:10px 12px;cursor:grab;box-shadow:var(--shadow-sm);transition:box-shadow .16s,border-color .16s,transform .08s;position:relative}
+.task-card:active{cursor:grabbing}
+.task-card:hover{border-color:var(--border-2);box-shadow:var(--shadow)}
+.task-card.dragging{opacity:.45;transform:rotate(1.5deg)}
+.card-top{display:flex;align-items:flex-start;gap:7px}
+.task-title{font-size:13.4px;font-weight:640;line-height:1.35;letter-spacing:-.008em;flex:1;word-break:break-word}
+.priority-dot{width:8px;height:8px;border-radius:50%;flex:none;margin-top:5px}
+.priority-dot.low{background:var(--muted)} .priority-dot.medium{background:var(--warn)}
+.priority-dot.high{background:#f97316} .priority-dot.critical{background:var(--danger)}
+.card-meta{display:flex;flex-wrap:wrap;gap:4px;margin-top:7px}
+.tag{font-size:10px;font-weight:700;letter-spacing:.03em;text-transform:uppercase;padding:2px 6px;border-radius:5px;background:var(--surface-2);color:var(--muted);border:1px solid var(--border);white-space:nowrap}
+.tag.cat{background:var(--accent-soft);color:var(--accent);border-color:transparent}
+.tag.uni{background:var(--ok-soft);color:var(--ok);border-color:transparent}
+.tag.due{background:var(--warn-soft);color:#92400e;border-color:transparent}
+.tag.due.overdue{background:var(--danger-soft);color:var(--danger)}
+.card-desc{font-size:11.5px;color:var(--muted);margin-top:6px;line-height:1.4}
+.task-docs{margin-top:7px;display:flex;flex-direction:column;gap:3px}
+.doc-line{display:flex;align-items:center;gap:5px;font-size:11px;color:var(--text-2);cursor:pointer}
+.doc-line input{width:13px;height:13px;accent-color:var(--accent);margin:0;cursor:pointer}
+.doc-line span.done-doc{text-decoration:line-through;color:var(--muted)}
+.card-actions{position:absolute;top:6px;right:6px;display:none;gap:3px}
+.task-card:hover .card-actions{display:flex}
+.card-actions button{width:24px;height:24px;border-radius:6px;border:1px solid var(--border);background:var(--surface);color:var(--muted);cursor:pointer;display:grid;place-items:center}
+.card-actions button:hover{background:var(--danger-soft);color:var(--danger);border-color:var(--danger)}
+.card-actions button .ico{width:13px;height:13px}
+
+/* EMPTY */
+.empty-state{text-align:center;padding:60px 20px;color:var(--muted)}
+.empty-state .ico{width:46px;height:46px;opacity:.4;margin-bottom:12px}
+.empty-state h3{margin:0 0 4px;font-size:16px;color:var(--text)}
+.empty-state p{margin:0;font-size:13px}
+
+/* MODAL */
+.modal-backdrop{position:fixed;inset:0;z-index:200;background:rgba(15,23,42,.45);display:none;align-items:flex-start;justify-content:center;padding:40px 16px;overflow-y:auto}
+.modal-backdrop.open{display:flex}
+@supports (backdrop-filter:blur(1px)){.modal-backdrop{backdrop-filter:blur(4px)}}
+.modal{background:var(--surface);border:1px solid var(--border);border-radius:var(--r-lg);box-shadow:var(--shadow-lg);width:100%;max-width:560px;padding:22px}
+.modal h2{margin:0 0 16px;font-size:17px;font-weight:700}
+.field{margin-bottom:13px}
+.field label{display:block;font-size:12px;font-weight:700;color:var(--text-2);margin-bottom:4px;letter-spacing:.02em}
+.field input,.field textarea,.field select{width:100%;font:inherit;font-size:13.5px;padding:9px 11px;border-radius:9px;border:1px solid var(--border);background:var(--surface-2);color:var(--text);outline:none;transition:.16s}
+.field input:focus,.field textarea:focus,.field select:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
+.field textarea{resize:vertical;min-height:64px}
+.field-hint{font-size:11px;color:var(--muted);margin-top:4px}
+.field-row{display:flex;gap:10px}
+.field-row .field{flex:1}
+.docs-editor{display:flex;flex-direction:column;gap:6px}
+.doc-edit-row{display:flex;gap:6px;align-items:center}
+.doc-edit-row input[type="text"]{flex:1}
+.doc-edit-row button{flex:none;width:30px;height:30px;border-radius:7px;border:1px solid var(--border);background:var(--surface);cursor:pointer;color:var(--muted);font-size:13px}
+.doc-edit-row button:hover{color:var(--danger);border-color:var(--danger)}
+.modal-actions{display:flex;gap:8px;justify-content:flex-end;margin-top:18px}
+.inline-add{display:flex;gap:6px}
+.inline-add input{flex:1}
+.inline-add .btn{flex:none}
+.chip-list{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px;min-height:10px}
+.chip{display:inline-flex;align-items:center;gap:4px;padding:4px 6px 4px 10px;border-radius:99px;background:var(--surface-2);border:1px solid var(--border);font-size:12px;font-weight:600;color:var(--text-2)}
+.chip button{border:0;background:transparent;color:var(--muted);cursor:pointer;font-size:14px;line-height:1;padding:2px 4px;border-radius:50%}
+.chip button:hover{background:var(--danger-soft);color:var(--danger)}
+.chip-empty{font-size:12px;color:var(--muted);font-style:italic}
+
+/* TOAST */
+.toast-stack{position:fixed;bottom:22px;right:22px;z-index:300;display:flex;flex-direction:column;gap:10px;align-items:flex-end;pointer-events:none}
+.toast{display:flex;align-items:center;gap:9px;padding:11px 16px;border-radius:12px;background:var(--surface);border:1px solid var(--border);box-shadow:var(--shadow-lg);font-size:13px;font-weight:560;max-width:min(340px,calc(100vw - 44px));transform:translateY(12px);opacity:0;animation:toastIn .3s forwards}
+.toast.out{animation:toastOut .25s forwards}
+.toast .ico{width:17px;height:17px;color:var(--ok);flex:none}
+.toast.warn .ico{color:var(--danger)}
+@keyframes toastIn{to{transform:translateY(0);opacity:1}}
+@keyframes toastOut{to{transform:translateY(8px);opacity:0}}
+
+/* RESPONSIVE */
+@media (max-width:900px){
+  .board{flex-direction:column}
+  .column{max-width:none;width:100%;max-height:none}
+  .header-stats .stat-chip span{display:none}
+  .tool-actions{margin-left:0;width:100%}
+  .tool-actions .btn{flex:1;justify-content:center}
+  .search{max-width:none;flex-basis:100%}
+}
+@media (max-width:560px){
+  .brand p{display:none}
+  .header-inner{padding:9px 14px;gap:8px}
+  .brand h1{font-size:14px}
+  .logo{width:36px;height:36px;border-radius:10px}
+  .toolbar{padding:12px 14px 4px}
+  .board-wrap{padding:6px 14px 50px}
+  .stat-chip{min-width:48px;padding:3px 8px}
+  .stat-chip b{font-size:12px}
+  .toast-stack{right:12px;left:12px;bottom:12px;align-items:stretch}
+  .toast{max-width:none}
+  .field-row{flex-direction:column;gap:0}
+  .search kbd{display:none}
+  .search input{padding-right:14px}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.001ms!important;transition-duration:.001ms!important}}
+</style>
+    </head>
+    <body>
+
+        <noscript><div class="noscript-bar">⚠ JavaScript is disabled — this app
+                needs JavaScript. Save this file as <b>.html</b> and open it in
+                Chrome, Firefox or Safari.</div></noscript>
+
+        <svg width="0" height="0" style="position:absolute" aria-hidden="true"
+            focusable="false">
+            <defs>
+                <symbol id="i-kanban" viewBox="0 0 24 24"><rect x="3" y="3"
+                        width="6" height="18" rx="1" /><rect x="10" y="3"
+                        width="6" height="12" rx="1" /><rect x="17" y="3"
+                        width="4" height="8" rx="1" /></symbol>
+                <symbol id="i-plus" viewBox="0 0 24 24"><path
+                        d="M12 5v14M5 12h14" /></symbol>
+                <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11"
+                        cy="11" r="7" /><path d="M21 21l-4.3-4.3" /></symbol>
+                <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12"
+                        r="4" /><path
+                        d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" /></symbol>
+                <symbol id="i-moon" viewBox="0 0 24 24"><path
+                        d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z" /></symbol>
+                <symbol id="i-trash" viewBox="0 0 24 24"><path
+                        d="M3 6h18M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6" /><path
+                        d="M10 11v6M14 11v6" /></symbol>
+                <symbol id="i-edit" viewBox="0 0 24 24"><path
+                        d="M12 20h9" /><path
+                        d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4z" /></symbol>
+                <symbol id="i-download" viewBox="0 0 24 24"><path
+                        d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /><path
+                        d="M7 10l5 5 5-5M12 15V3" /></symbol>
+                <symbol id="i-upload" viewBox="0 0 24 24"><path
+                        d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /><path
+                        d="M17 8l-5-5-5 5M12 3v12" /></symbol>
+                <symbol id="i-check" viewBox="0 0 24 24"><path
+                        d="M4 12.5l5.5 5.5L20 6.5" /></symbol>
+                <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12"
+                        r="10" /><path d="M12 16v-4M12 8h.01" /></symbol>
+                <symbol id="i-inbox" viewBox="0 0 24 24"><path
+                        d="M22 12h-6l-2 3h-4l-2-3H2" /><path
+                        d="M5.45 5.11L2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z" /></symbol>
+                <symbol id="i-list" viewBox="0 0 24 24"><path
+                        d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01" /></symbol>
+            </defs>
+        </svg>
+
+        <header class="app-header">
+            <div class="header-inner">
+                <div class="brand">
+                    <div class="logo" aria-hidden="true"><svg class="ico"><use
+                                href="#i-kanban" /></svg></div>
+                    <div>
+                        <h1>University Research Kanban</h1>
+                        <p>Offline · saved in your browser</p>
+                    </div>
+                </div>
+                <div class="header-stats">
+                    <div class="stat-chip total"><b
+                            id="statTotal">0</b><span>Total</span></div>
+                    <div class="stat-chip done"><b
+                            id="statDone">0</b><span>Done</span></div>
+                    <div class="stat-chip rejected"><b
+                            id="statRejected">0</b><span>Rejected</span></div>
+                </div>
+                <button class="icon-btn" id="themeBtn" type="button"
+                    title="Toggle theme" aria-label="Toggle theme">
+                    <svg class="ico" id="themeIcon"><use href="#i-moon" /></svg>
+                </button>
+            </div>
+        </header>
+
+        <div class="toolbar">
+            <div class="search">
+                <svg class="ico"><use href="#i-search" /></svg>
+                <input id="search" type="search"
+                    placeholder="Search tasks, universities, docs…"
+                    autocomplete="off" spellcheck="false"
+                    aria-label="Search tasks" />
+                <kbd>/</kbd>
+            </div>
+            <select class="filter-select" id="filterCategory"
+                aria-label="Filter by document category"><option value>All
+                    categories</option></select>
+            <select class="filter-select" id="filterUni"
+                aria-label="Filter by university"><option value>All
+                    universities</option></select>
+            <div class="tool-actions">
+                <button class="btn primary" id="addBtn" type="button"><svg
+                        class="ico" style="width:15px;height:15px"><use
+                            href="#i-plus" /></svg>New task</button>
+                <button class="btn" id="listsBtn" type="button"
+                    title="Manage categories & universities"><svg class="ico"
+                        style="width:15px;height:15px"><use
+                            href="#i-list" /></svg>Lists</button>
+                <button class="btn" id="exportBtn" type="button"
+                    title="Export JSON"><svg class="ico"
+                        style="width:15px;height:15px"><use
+                            href="#i-download" /></svg></button>
+                <button class="btn" id="importBtn" type="button"
+                    title="Import JSON"><svg class="ico"
+                        style="width:15px;height:15px"><use
+                            href="#i-upload" /></svg></button>
+                <input type="file" id="importFile"
+                    accept=".json,application/json" hidden />
+                <button class="btn danger" id="resetBtn"
+                    type="button">Reset</button>
+            </div>
+        </div>
+
+        <div class="board-wrap">
+            <div class="board" id="board"></div>
+            <div class="empty-state" id="emptyState" style="display:none">
+                <svg class="ico"><use href="#i-inbox" /></svg>
+                <h3>No tasks match</h3>
+                <p>Try a different search or clear the filters.</p>
+            </div>
+        </div>
+
+        <!-- ===== TASK MODAL ===== -->
+        <div class="modal-backdrop" id="modalBackdrop">
+            <div class="modal" role="dialog" aria-modal="true"
+                aria-labelledby="modalTitle">
+                <h2 id="modalTitle">New task</h2>
+                <input type="hidden" id="editId" />
+                <div class="field">
+                    <label for="fTitle">Task title *</label>
+                    <input id="fTitle" type="text"
+                        placeholder="e.g. Request VPD from uni-assist" />
+                </div>
+                <div class="field">
+                    <label for="fDesc">Description / notes</label>
+                    <textarea id="fDesc"
+                        placeholder="Details, links, deadlines…"></textarea>
+                </div>
+                <div class="field-row">
+                    <div class="field">
+                        <label for="fStatus">Status</label>
+                        <select id="fStatus"></select>
+                    </div>
+                    <div class="field">
+                        <label for="fPriority">Priority</label>
+                        <select id="fPriority">
+                            <option value="low">Low</option>
+                            <option value="medium" selected>Medium</option>
+                            <option value="high">High</option>
+                            <option value="critical">Critical</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="field">
+                    <label for="fCategory">Document category</label>
+                    <input id="fCategory" type="text" list="categorySuggestions"
+                        placeholder="Type or pick a category"
+                        autocomplete="off" />
+                    <datalist id="categorySuggestions"></datalist>
+                    <div class="field-hint">Type a new name to create a
+                        category.</div>
+                </div>
+                <div class="field-row">
+                    <div class="field">
+                        <label for="fUni">University / subject</label>
+                        <input id="fUni" type="text"
+                            placeholder="e.g. TU Munich – MSc Informatics"
+                            list="uniSuggestions" autocomplete="off" />
+                        <datalist id="uniSuggestions"></datalist>
+                        <div class="field-hint">Type a new name to create a
+                            university entry.</div>
+                    </div>
+                    <div class="field">
+                        <label for="fDue">Due date</label>
+                        <input id="fDue" type="date" />
+                    </div>
+                </div>
+                <div class="field">
+                    <label>Document checklist (sub-items)</label>
+                    <div class="docs-editor" id="docsEditor"></div>
+                    <button class="btn sm" id="addDocBtn" type="button"
+                        style="margin-top:6px">+ Add document</button>
+                </div>
+                <div class="modal-actions">
+                    <button class="btn" id="cancelBtn"
+                        type="button">Cancel</button>
+                    <button class="btn primary" id="saveBtn" type="button">Save
+                        task</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- ===== LISTS MODAL ===== -->
+        <div class="modal-backdrop" id="listsBackdrop">
+            <div class="modal" role="dialog" aria-modal="true"
+                aria-labelledby="listsTitle">
+                <h2 id="listsTitle">Categories &amp; universities</h2>
+                <div class="field">
+                    <label for="newCategory">Add category</label>
+                    <div class="inline-add">
+                        <input id="newCategory" type="text"
+                            placeholder="e.g. Portfolio" autocomplete="off" />
+                        <button class="btn primary" id="addCategoryBtn"
+                            type="button">Add</button>
+                    </div>
+                    <div class="chip-list" id="categoryChips"></div>
+                </div>
+                <div class="field">
+                    <label for="newUni">Add university / subject</label>
+                    <div class="inline-add">
+                        <input id="newUni" type="text"
+                            placeholder="e.g. TU Berlin – MSc CS"
+                            autocomplete="off" />
+                        <button class="btn primary" id="addUniBtn"
+                            type="button">Add</button>
+                    </div>
+                    <div class="chip-list" id="uniChips"></div>
+                </div>
+                <div class="modal-actions">
+                    <button class="btn primary" id="listsDoneBtn"
+                        type="button">Done</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="toast-stack" id="toasts" aria-live="polite"></div>
+
+        <script>
+(function () {
+  "use strict";
+
+  var STORAGE_KEY = "uni-research-kanban-v1";
+  var THEME_KEY = "uni-research-kanban-theme";
+
+  var COLUMNS = [
+    { id: "todo",     label: "To Do",       color: "#64748b" },
+    { id: "research", label: "Research",    color: "#8b5cf6" },
+    { id: "progress", label: "In Progress", color: "#f59e0b" },
+    { id: "done",     label: "Completed",   color: "#10b981" },
+    { id: "rejected", label: "Rejected",    color: "#e5484d" }
+  ];
+
+  var DEFAULT_CATEGORIES = [
+    "Academic Records", "Supporting Documents", "Language Certificate", "CV",
+    "Motivation Letter", "Passport", "Work Experience", "Work Sample",
+    "Other", "University Research"
+  ];
+
+  /* ---------------- utils ---------------- */
+  function uid() {
+    return Math.random().toString(36).slice(2, 10) + Date.now().toString(36).slice(-4);
+  }
+  function future(days) {
+    var d = new Date(); d.setDate(d.getDate() + days); return d.toISOString().slice(0, 10);
+  }
+  function past(days) {
+    var d = new Date(); d.setDate(d.getDate() - days); return d.toISOString().slice(0, 10);
+  }
+  function esc(s) {
+    return String(s == null ? "" : s)
+      .replace(/&/g, "&amp;").replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+  }
+  function must(id) {
+    var el = document.getElementById(id);
+    if (!el) throw new Error("Missing element #" + id);
+    return el;
+  }
+  function byId(id) { return document.getElementById(id); }
+  function each(list, fn) { Array.prototype.forEach.call(list, fn); }
+  function todayStr() { return new Date().toISOString().slice(0, 10); }
+  function isOverdue(due) { return !!due && due < todayStr(); }
+  function cmp(a, b) { return a.localeCompare(b); }
+  function colLabel(id) {
+    for (var i = 0; i < COLUMNS.length; i++) if (COLUMNS[i].id === id) return COLUMNS[i].label;
+    return id;
+  }
+  function findTask(id) {
+    for (var i = 0; i < state.tasks.length; i++) if (state.tasks[i].id === id) return state.tasks[i];
+    return null;
+  }
+  function closestWithAttr(el, attr) {
+    while (el && el !== document) {
+      if (el.nodeType === 1 && el.hasAttribute(attr)) return el;
+      el = el.parentNode;
+    }
+    return null;
+  }
+  function uniqSorted(arr) {
+    var seen = {}, out = [];
+    each(arr, function (v) {
+      if (typeof v !== "string") return;
+      var k = v.trim();
+      if (!k || seen[k]) return;
+      seen[k] = 1;
+      out.push(k);
+    });
+    out.sort(cmp);
+    return out;
+  }
+  function allCategoryOptions() {
+    var fromTasks = [];
+    each(state.tasks, function (t) { if (t.category) fromTasks.push(t.category); });
+    return uniqSorted(state.categories.concat(fromTasks));
+  }
+  function allUniversityOptions() {
+    var fromTasks = [];
+    each(state.tasks, function (t) { if (t.university) fromTasks.push(t.university); });
+    return uniqSorted(state.universities.concat(fromTasks));
+  }
+
+  /* ---------------- seed data ---------------- */
+  function seedTasks() {
+//     return [
+//       { id: uid(), status: "todo", title: "Request VPD from uni-assist for TU Munich",
+//         desc: "Submit academic records to uni-assist for the preliminary review documentation (VPD). VPD is valid for one year.",
+//         category: "Academic Records", university: "TU Munich – MSc Informatics",
+//         priority: "high", due: future(30),
+//         docs: [
+//           { id: uid(), label: "Honours degree certificate", done: false },
+//           { id: uid(), label: "Honours transcript", done: false },
+//           { id: uid(), label: "HSC & SSC certificates", done: false },
+//           { id: uid(), label: "Minimum passing grade statement", done: false }
+//         ] },
+//       { id: uid(), status: "research", title: "Research module handbook for MSc Informatics",
+//         desc: "Download the module handbook to understand prerequisite credits and syllabus.",
+//         category: "University Research", university: "TU Munich – MSc Informatics",
+//         priority: "medium", due: future(14),
+//         docs: [
+//           { id: uid(), label: "Download module handbook PDF", done: false },
+//           { id: uid(), label: "Map completed credits to prerequisites", done: false }
+//         ] },
+//       { id: uid(), status: "progress", title: "Draft motivation letter for TU Munich",
+//         desc: "Program-specific letter: why MSc Informatics at TUM, research interests, career goals.",
+//         category: "Motivation Letter", university: "TU Munich – MSc Informatics",
+//         priority: "high", due: future(21),
+//         docs: [
+//           { id: uid(), label: "First draft", done: true },
+//           { id: uid(), label: "Review with mentor", done: false },
+//           { id: uid(), label: "Final proofread", done: false }
+//         ] },
+//       { id: uid(), status: "done", title: "IELTS certificate uploaded",
+//         desc: "Overall 7.5, valid until 2027.",
+//         category: "Language Certificate", university: "TU Munich – MSc Informatics",
+//         priority: "medium", due: past(5), docs: [] },
+
+//       { id: uid(), status: "todo", title: "Request VPD for RWTH Aachen",
+//         desc: "Check whether RWTH requires its own VPD or accepts a general one.",
+//         category: "Academic Records", university: "RWTH Aachen – MSc Data Science",
+//         priority: "high", due: future(35),
+//         docs: [
+//           { id: uid(), label: "Transcripts", done: false },
+//           { id: uid(), label: "Degree certificate", done: false }
+//         ] },
+//       { id: uid(), status: "research", title: "Compare RWTH Data Science curriculum with background",
+//         desc: "Identify gaps in mathematics/statistics and plan how to address them in the letter.",
+//         category: "University Research", university: "RWTH Aachen – MSc Data Science",
+//         priority: "medium", due: future(18),
+//         docs: [
+//           { id: uid(), label: "List core modules", done: true },
+//           { id: uid(), label: "Identify 2–3 gaps", done: false }
+//         ] },
+//       { id: uid(), status: "progress", title: "Write motivation letter for RWTH",
+//         desc: "Emphasise data engineering projects and quantitative coursework.",
+//         category: "Motivation Letter", university: "RWTH Aachen – MSc Data Science",
+//         priority: "high", due: future(24),
+//         docs: [
+//           { id: uid(), label: "Outline", done: true },
+//           { id: uid(), label: "Full draft", done: false }
+//         ] },
+//       { id: uid(), status: "rejected", title: "Old CV version rejected by RWTH portal",
+//         desc: "File exceeded the 2 MB limit; compressed PDF is now ready.",
+//         category: "CV", university: "RWTH Aachen – MSc Data Science",
+//         priority: "low", due: past(10),
+//         docs: [{ id: uid(), label: "Compress CV", done: true }] },
+
+//       { id: uid(), status: "todo", title: "Prepare portfolio for MSc AI (Stuttgart)",
+//         desc: "Select 3–4 projects with code samples and short write-ups.",
+//         category: "Work Sample", university: "Uni Stuttgart – MSc Artificial Intelligence",
+//         priority: "medium", due: future(40),
+//         docs: [
+//           { id: uid(), label: "Select projects", done: false },
+//           { id: uid(), label: "Write project summaries", done: false },
+//           { id: uid(), label: "Export PDF portfolio", done: false }
+//         ] },
+//       { id: uid(), status: "research", title: "Check Stuttgart AI admission requirements",
+//         desc: "Look up required ECTS in maths, programming and statistics.",
+//         category: "University Research", university: "Uni Stuttgart – MSc Artificial Intelligence",
+//         priority: "medium", due: future(12),
+//         docs: [
+//           { id: uid(), label: "Admission page saved", done: true },
+//           { id: uid(), label: "Credit requirements noted", done: false }
+//         ] },
+//       { id: uid(), status: "progress", title: "Request recommendation letters",
+//         desc: "Two academic referees — Prof. Müller and Dr. Schmidt.",
+//         category: "Supporting Documents", university: "Uni Stuttgart – MSc Artificial Intelligence",
+//         priority: "critical", due: future(20),
+//         docs: [
+//           { id: uid(), label: "Ask Prof. Müller", done: true },
+//           { id: uid(), label: "Ask Dr. Schmidt", done: false },
+//           { id: uid(), label: "Send reminder", done: false }
+//         ] },
+//       { id: uid(), status: "done", title: "Passport copy prepared",
+//         desc: "Bio-data page only, colour scan.",
+//         category: "Passport", university: "Uni Stuttgart – MSc Artificial Intelligence",
+//         priority: "low", due: past(3), docs: [] },
+
+//       { id: uid(), status: "todo", title: "Verify APS certificate requirement",
+//         desc: "Check whether an APS certificate is needed for Indian applicants to Heidelberg.",
+//         category: "Academic Records", university: "Uni Heidelberg – MSc Molecular Biosciences",
+//         priority: "high", due: future(28),
+//         docs: [
+//           { id: uid(), label: "Check APS country list", done: false },
+//           { id: uid(), label: "Order APS if needed", done: false }
+//         ] },
+//       { id: uid(), status: "research", title: "Research Heidelberg research groups",
+//         desc: "Identify 2–3 labs aligned with synthetic biology interests.",
+//         category: "University Research", university: "Uni Heidelberg – MSc Molecular Biosciences",
+//         priority: "medium", due: future(16),
+//         docs: [
+//           { id: uid(), label: "List labs", done: false },
+//           { id: uid(), label: "Read recent papers", done: false }
+//         ] },
+//       { id: uid(), status: "progress", title: "Draft research statement for Heidelberg",
+//         desc: "One page on previous lab experience and future research direction.",
+//         category: "Motivation Letter", university: "Uni Heidelberg – MSc Molecular Biosciences",
+//         priority: "high", due: future(26),
+//         docs: [{ id: uid(), label: "Draft", done: false }] },
+
+//       { id: uid(), status: "todo", title: "Submit uni-assist application for Freiburg",
+//         desc: "Upload all documents before the 15 May deadline.",
+//         category: "Other", university: "Uni Freiburg – MSc Computer Science",
+//         priority: "critical", due: future(45),
+//         docs: [
+//           { id: uid(), label: "VPD", done: false },
+//           { id: uid(), label: "Transcripts", done: false },
+//           { id: uid(), label: "Language certificate", done: false },
+//           { id: uid(), label: "Motivation letter", done: false },
+//           { id: uid(), label: "CV", done: false }
+//         ] },
+//       { id: uid(), status: "research", title: "Check Freiburg CS specialisations",
+//         desc: "Compare autonomous systems vs. theoretical computer science tracks.",
+//         category: "University Research", university: "Uni Freiburg – MSc Computer Science",
+//         priority: "medium", due: future(22),
+//         docs: [
+//           { id: uid(), label: "Read programme page", done: true },
+//           { id: uid(), label: "Shortlist specialisation", done: false }
+//         ] },
+//       { id: uid(), status: "rejected", title: "Initial CV missing dates — Freiburg",
+//         desc: "Portal flagged gaps. Add month/year to every entry and resubmit.",
+//         category: "CV", university: "Uni Freiburg – MSc Computer Science",
+//         priority: "high", due: past(2),
+//         docs: [{ id: uid(), label: "Add missing dates", done: false }] },
+
+//       { id: uid(), status: "todo", title: "Create master document checklist spreadsheet",
+//         desc: "One sheet per university: VPD, transcripts, language, LOM, CV, passport, portfolio.",
+//         category: "Other", university: "General", priority: "medium", due: future(10),
+//         docs: [
+//           { id: uid(), label: "Columns defined", done: false },
+//           { id: uid(), label: "All universities added", done: false }
+//         ] },
+//       { id: uid(), status: "research", title: "Compare VPD validity across universities",
+//         desc: "Some universities accept any VPD; others require a specific one. Note validity periods.",
+//         category: "University Research", university: "General", priority: "high", due: future(15),
+//         docs: [
+//           { id: uid(), label: "TU Munich", done: false },
+//           { id: uid(), label: "RWTH Aachen", done: false },
+//           { id: uid(), label: "Stuttgart", done: false },
+//           { id: uid(), label: "Heidelberg", done: false },
+//           { id: uid(), label: "Freiburg", done: false }
+//         ] }
+//     ];
+//   }
+
+return [];
+  }
+  /* ---------------- state ---------------- */
+  var state = {
+    tasks: [],
+    categories: DEFAULT_CATEGORIES.slice(),
+    universities: [],
+    filters: { q: "", category: "", university: "" }
+  };
+  var dragId = null;
+  var editingDocs = [];
+  var searchTimer = null;
+
+  /* ---------------- dom refs ---------------- */
+  var boardEl, emptyEl, searchEl, filterCatEl, filterUniEl, addBtn, listsBtn,
+      exportBtn, importBtn, importFile, resetBtn, themeBtn, themeIcon,
+      modalBackdrop, modalTitle, editIdEl, fTitle, fDesc, fStatus, fCategory,
+      fPriority, fUni, fDue, docsEditor, addDocBtn, cancelBtn, saveBtn,
+      listsBackdrop, newCategory, addCategoryBtn, categoryChips,
+      newUni, addUniBtn, uniChips, listsDoneBtn,
+      toastsEl, statTotal, statDone, statRejected;
+
+  /* ---------------- persistence ---------------- */
+  function save() {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify({
+        tasks: state.tasks,
+        categories: state.categories,
+        universities: state.universities,
+        filters: state.filters
+      }));
+    } catch (e) { /* storage blocked — app still works in memory */ }
+  }
+
+  function normalizeTask(t) {
+    if (!t || typeof t !== "object") return null;
+    if (!t.title || typeof t.title !== "string") return null;
+    if (!t.id) t.id = uid();
+    var validStatus = false;
+    for (var i = 0; i < COLUMNS.length; i++) if (COLUMNS[i].id === t.status) validStatus = true;
+    if (!validStatus) t.status = "todo";
+    if (!t.priority) t.priority = "medium";
+    if (typeof t.category !== "string" || !t.category.trim()) t.category = "Other";
+    if (typeof t.university !== "string") t.university = "";
+    if (typeof t.desc !== "string") t.desc = "";
+    if (typeof t.due !== "string") t.due = "";
+    if (!Array.isArray(t.docs)) t.docs = [];
+    var cleanDocs = [];
+    each(t.docs, function (d) {
+      if (!d || typeof d !== "object") return;
+      if (!d.id) d.id = uid();
+      if (typeof d.label !== "string" || !d.label.trim()) return;
+      if (typeof d.done !== "boolean") d.done = false;
+      cleanDocs.push(d);
+    });
+    t.docs = cleanDocs;
+    return t;
+  }
+
+  function load() {
+    var loaded = false;
+    try {
+      var raw = localStorage.getItem(STORAGE_KEY);
+      if (raw) {
+        var p = JSON.parse(raw);
+        if (p && Array.isArray(p.tasks)) {
+          var clean = [];
+          each(p.tasks, function (t) { var n = normalizeTask(t); if (n) clean.push(n); });
+          state.tasks = clean;
+          loaded = true;
+        }
+        if (p && Array.isArray(p.categories) && p.categories.length) {
+          state.categories = uniqSorted(p.categories);
+        }
+        if (p && Array.isArray(p.universities)) {
+          state.universities = uniqSorted(p.universities);
+        }
+        if (p && p.filters && typeof p.filters === "object") {
+          state.filters.q = typeof p.filters.q === "string" ? p.filters.q : "";
+          state.filters.category = typeof p.filters.category === "string" ? p.filters.category : "";
+          state.filters.university = typeof p.filters.university === "string" ? p.filters.university : "";
+        }
+      }
+    } catch (e) { /* corrupt or blocked storage */ }
+    if (!loaded || !state.tasks.length) state.tasks = seedTasks();
+    if (!state.categories.length) state.categories = DEFAULT_CATEGORIES.slice();
+    if (!state.universities.length) {
+      var u = [];
+      each(state.tasks, function (t) { if (t.university) u.push(t.university); });
+      state.universities = uniqSorted(u);
+    }
+  }
+
+  /* ---------------- theme ---------------- */
+  function applyTheme(t) {
+    document.documentElement.setAttribute("data-theme", t);
+    themeIcon.innerHTML = '<use href="#' + (t === "dark" ? "i-sun" : "i-moon") + '"/>';
+    themeBtn.setAttribute("aria-label", t === "dark" ? "Switch to light theme" : "Switch to dark theme");
+    try { localStorage.setItem(THEME_KEY, t); } catch (e) {}
+  }
+  function loadTheme() {
+    var t = null;
+    try { t = localStorage.getItem(THEME_KEY); } catch (e) {}
+    if (t !== "light" && t !== "dark") {
+      t = (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches) ? "dark" : "light";
+    }
+    applyTheme(t);
+  }
+
+  /* ---------------- filtering / stats ---------------- */
+  function filteredTasks() {
+    var q = (state.filters.q || "").toLowerCase();
+    return state.tasks.filter(function (t) {
+      if (state.filters.category && t.category !== state.filters.category) return false;
+      if (state.filters.university && t.university !== state.filters.university) return false;
+      if (q) {
+        var hay = (t.title + " " + t.desc + " " + t.university + " " + t.category + " " +
+          (t.docs || []).map(function (d) { return d.label; }).join(" ")).toLowerCase();
+        if (hay.indexOf(q) === -1) return false;
+      }
+      return true;
+    });
+  }
+
+  function updateStats() {
+    var total = state.tasks.length, done = 0, rejected = 0;
+    each(state.tasks, function (t) {
+      if (t.status === "done") done++;
+      if (t.status === "rejected") rejected++;
+    });
+    statTotal.textContent = total;
+    statDone.textContent = done;
+    statRejected.textContent = rejected;
+  }
+
+  /* ---------------- render board ---------------- */
+  function renderCard(t) {
+    var overdue = isOverdue(t.due) && t.status !== "done" && t.status !== "rejected";
+    var docs = t.docs || [];
+    var docDone = 0;
+    each(docs, function (d) { if (d.done) docDone++; });
+
+    var dueTag = "";
+    if (t.due) {
+      dueTag = '<span class="tag due' + (overdue ? " overdue" : "") + '">' +
+               esc(t.due) + (overdue ? " ⚠" : "") + "</span>";
+    }
+
+    var docsHtml = "";
+    if (docs.length) {
+      docsHtml = '<div class="task-docs">' + docs.map(function (d) {
+        return '<label class="doc-line">' +
+          '<input type="checkbox" data-task="' + t.id + '" data-doc="' + d.id + '"' + (d.done ? " checked" : "") + " />" +
+          '<span class="' + (d.done ? "done-doc" : "") + '">' + esc(d.label) + "</span>" +
+        "</label>";
+      }).join("") + "</div>";
+    }
+
+    return (
+      '<div class="task-card" draggable="true" data-id="' + t.id + '">' +
+        '<div class="card-actions">' +
+          '<button type="button" data-action="edit" data-id="' + t.id + '" title="Edit"><svg class="ico"><use href="#i-edit"/></svg></button>' +
+          '<button type="button" data-action="delete" data-id="' + t.id + '" title="Delete"><svg class="ico"><use href="#i-trash"/></svg></button>' +
+        "</div>" +
+        '<div class="card-top">' +
+          '<span class="priority-dot ' + t.priority + '" title="Priority: ' + t.priority + '"></span>' +
+          '<span class="task-title">' + esc(t.title) + "</span>" +
+        "</div>" +
+        '<div class="card-meta">' +
+          '<span class="tag cat">' + esc(t.category) + "</span>" +
+          (t.university ? '<span class="tag uni">' + esc(t.university) + "</span>" : "") +
+          dueTag +
+          (docs.length ? '<span class="tag">' + docDone + "/" + docs.length + " docs</span>" : "") +
+        "</div>" +
+        (t.desc ? '<div class="card-desc">' + esc(t.desc) + "</div>" : "") +
+        docsHtml +
+      "</div>"
+    );
+  }
+
+  function render() {
+    var tasks = filteredTasks();
+    var html = "";
+    each(COLUMNS, function (col) {
+      var colTasks = tasks.filter(function (t) { return t.status === col.id; });
+      html +=
+        '<div class="column" data-col="' + col.id + '">' +
+          '<div class="col-head">' +
+            '<span class="col-dot" style="background:' + col.color + '"></span>' +
+            '<span class="col-title">' + esc(col.label) + "</span>" +
+            '<span class="col-count">' + colTasks.length + "</span>" +
+          "</div>" +
+          '<div class="col-body" data-col-body="' + col.id + '">' +
+            colTasks.map(renderCard).join("") +
+          "</div>" +
+        "</div>";
+    });
+    boardEl.innerHTML = html;
+    emptyEl.style.display = tasks.length ? "none" : "block";
+    updateStats();
+    attachDragEvents();
+    attachCardEvents();
+  }
+
+  /* ---------------- drag & drop ---------------- */
+  function attachDragEvents() {
+    each(boardEl.querySelectorAll(".task-card"), function (card) {
+      card.addEventListener("dragstart", function (e) {
+        dragId = card.getAttribute("data-id");
+        card.classList.add("dragging");
+        e.dataTransfer.effectAllowed = "move";
+        try { e.dataTransfer.setData("text/plain", dragId); } catch (err) {}
+      });
+      card.addEventListener("dragend", function () {
+        card.classList.remove("dragging");
+        dragId = null;
+        each(boardEl.querySelectorAll(".column"), function (c) { c.classList.remove("drag-over"); });
+      });
+    });
+
+    each(boardEl.querySelectorAll(".column"), function (col) {
+      col.addEventListener("dragover", function (e) {
+        e.preventDefault();
+        e.dataTransfer.dropEffect = "move";
+        col.classList.add("drag-over");
+      });
+      col.addEventListener("dragleave", function (e) {
+        if (!col.contains(e.relatedTarget)) col.classList.remove("drag-over");
+      });
+      col.addEventListener("drop", function (e) {
+        e.preventDefault();
+        col.classList.remove("drag-over");
+        var id = "";
+        try { id = e.dataTransfer.getData("text/plain"); } catch (err) {}
+        if (!id) id = dragId;
+        if (!id) return;
+        var task = findTask(id);
+        var newStatus = col.getAttribute("data-col");
+        if (!task || task.status === newStatus) return;
+        task.status = newStatus;
+        save();
+        render();
+        toast("Moved to " + colLabel(newStatus));
+      });
+    });
+  }
+
+  /* ---------------- card events ---------------- */
+  function attachCardEvents() {
+    each(boardEl.querySelectorAll('input[type="checkbox"][data-task]'), function (cb) {
+      cb.addEventListener("change", function () {
+        var task = findTask(cb.getAttribute("data-task"));
+        if (!task) return;
+        var docId = cb.getAttribute("data-doc");
+        each(task.docs || [], function (d) { if (d.id === docId) d.done = cb.checked; });
+        save();
+        render();
+      });
+    });
+
+    each(boardEl.querySelectorAll('[data-action="edit"]'), function (btn) {
+      btn.addEventListener("click", function (e) {
+        e.stopPropagation();
+        openModal(btn.getAttribute("data-id"));
+      });
+    });
+
+    each(boardEl.querySelectorAll('[data-action="delete"]'), function (btn) {
+      btn.addEventListener("click", function (e) {
+        e.stopPropagation();
+        var id = btn.getAttribute("data-id");
+        var t = findTask(id);
+        if (!t) return;
+        if (!window.confirm('Delete task "' + t.title + '"? This cannot be undone.')) return;
+        state.tasks = state.tasks.filter(function (x) { return x.id !== id; });
+        save();
+        populateFilters();
+        render();
+        toast("Task deleted", "warn");
+      });
+    });
+  }
+
+  /* ---------------- task modal ---------------- */
+  function openModal(id) {
+    editingDocs = [];
+    if (id) {
+      var t = findTask(id);
+      if (!t) return;
+      modalTitle.textContent = "Edit task";
+      editIdEl.value = t.id;
+      fTitle.value = t.title;
+      fDesc.value = t.desc || "";
+      fStatus.value = t.status;
+      fCategory.value = t.category;
+      fPriority.value = t.priority;
+      fUni.value = t.university || "";
+      fDue.value = t.due || "";
+      editingDocs = (t.docs || []).map(function (d) {
+        return { id: d.id, label: d.label, done: d.done };
+      });
+    } else {
+      modalTitle.textContent = "New task";
+      editIdEl.value = "";
+      fTitle.value = "";
+      fDesc.value = "";
+      fStatus.value = "todo";
+      fCategory.value = "Academic Records";
+      fPriority.value = "medium";
+      fUni.value = state.filters.university || "";
+      fDue.value = "";
+      editingDocs = [];
+    }
+    renderDocsEditor();
+    refreshDatalists();
+    modalBackdrop.classList.add("open");
+    window.setTimeout(function () { fTitle.focus(); }, 60);
+  }
+
+  function closeModal() {
+    modalBackdrop.classList.remove("open");
+  }
+
+  function renderDocsEditor() {
+    if (!editingDocs.length) {
+      docsEditor.innerHTML = '<div style="font-size:12px;color:var(--muted)">No document sub-items yet.</div>';
+      return;
+    }
+    docsEditor.innerHTML = editingDocs.map(function (d, i) {
+      return '<div class="doc-edit-row">' +
+        '<input type="text" value="' + esc(d.label) + '" data-doc-index="' + i + '" placeholder="Document name" />' +
+        '<button type="button" data-remove-doc="' + i + '" title="Remove">✕</button>' +
+      "</div>";
+    }).join("");
+
+    each(docsEditor.querySelectorAll("input[data-doc-index]"), function (inp) {
+      inp.addEventListener("input", function () {
+        var i = parseInt(inp.getAttribute("data-doc-index"), 10);
+        if (editingDocs[i]) editingDocs[i].label = inp.value;
+      });
+    });
+    each(docsEditor.querySelectorAll("[data-remove-doc]"), function (btn) {
+      btn.addEventListener("click", function () {
+        var i = parseInt(btn.getAttribute("data-remove-doc"), 10);
+        editingDocs.splice(i, 1);
+        renderDocsEditor();
+      });
+    });
+  }
+
+  function refreshDatalists() {
+    var cats = allCategoryOptions();
+    byId("categorySuggestions").innerHTML = cats.map(function (c) {
+      return '<option value="' + esc(c) + '"></option>';
+    }).join("");
+    var unis = allUniversityOptions();
+    byId("uniSuggestions").innerHTML = unis.map(function (u) {
+      return '<option value="' + esc(u) + '"></option>';
+    }).join("");
+  }
+
+  function ensureOption(kind, value) {
+    if (!value) return;
+    var list = kind === "category" ? state.categories : state.universities;
+    if (list.indexOf(value) === -1) list.push(value);
+  }
+
+  function saveModalTask() {
+    var title = fTitle.value.trim();
+    if (!title) { toast("Title is required", "warn"); fTitle.focus(); return; }
+
+    var cat = (fCategory.value || "").trim() || "Other";
+    var uni = (fUni.value || "").trim();
+    ensureOption("category", cat);
+    if (uni) ensureOption("university", uni);
+
+    var docs = [];
+    each(editingDocs, function (d) {
+      if (d.label && d.label.trim()) {
+        docs.push({ id: d.id || uid(), label: d.label.trim(), done: !!d.done });
+      }
+    });
+
+    var id = editIdEl.value;
+    if (id) {
+      var t = findTask(id);
+      if (t) {
+        t.title = title;
+        t.desc = fDesc.value.trim();
+        t.status = fStatus.value;
+        t.category = cat;
+        t.priority = fPriority.value;
+        t.university = uni;
+        t.due = fDue.value;
+        t.docs = docs;
+      }
+    } else {
+      state.tasks.push({
+        id: uid(),
+        status: fStatus.value,
+        title: title,
+        desc: fDesc.value.trim(),
+        category: cat,
+        priority: fPriority.value,
+        university: uni,
+        due: fDue.value,
+        docs: docs
+      });
+    }
+    save();
+    closeModal();
+    populateFilters();
+    refreshDatalists();
+    render();
+    toast(id ? "Task updated" : "Task created");
+  }
+
+  /* ---------------- filters ---------------- */
+  function populateFilters() {
+    var catKeys = allCategoryOptions();
+    var uniKeys = allUniversityOptions();
+
+    filterCatEl.innerHTML = '<option value="">All categories</option>' + catKeys.map(function (c) {
+      return '<option value="' + esc(c) + '">' + esc(c) + "</option>";
+    }).join("");
+    filterUniEl.innerHTML = '<option value="">All universities</option>' + uniKeys.map(function (u) {
+      return '<option value="' + esc(u) + '">' + esc(u) + "</option>";
+    }).join("");
+
+    filterCatEl.value = state.filters.category;
+    if (filterCatEl.value !== state.filters.category) state.filters.category = filterCatEl.value;
+    filterUniEl.value = state.filters.university;
+    if (filterUniEl.value !== state.filters.university) state.filters.university = filterUniEl.value;
+
+    searchEl.value = state.filters.q || "";
+  }
+
+  /* ---------------- lists modal ---------------- */
+  function renderLists() {
+    var cats = state.categories.slice().sort(cmp);
+    categoryChips.innerHTML = cats.length ? cats.map(function (c) {
+      return '<span class="chip">' + esc(c) +
+        '<button type="button" data-remove-category="' + esc(c) + '" aria-label="Remove ' + esc(c) + '">×</button></span>';
+    }).join("") : '<span class="chip-empty">No categories yet.</span>';
+
+    var unis = state.universities.slice().sort(cmp);
+    uniChips.innerHTML = unis.length ? unis.map(function (u) {
+      return '<span class="chip">' + esc(u) +
+        '<button type="button" data-remove-university="' + esc(u) + '" aria-label="Remove ' + esc(u) + '">×</button></span>';
+    }).join("") : '<span class="chip-empty">No universities yet.</span>';
+  }
+
+  function openLists() {
+    renderLists();
+    listsBackdrop.classList.add("open");
+    window.setTimeout(function () { newCategory.focus(); }, 60);
+  }
+  function closeLists() {
+    listsBackdrop.classList.remove("open");
+  }
+
+  function addCategory() {
+    var v = newCategory.value.trim();
+    if (!v) return;
+    if (state.categories.indexOf(v) === -1) state.categories.push(v);
+    newCategory.value = "";
+    save();
+    populateFilters();
+    refreshDatalists();
+    render();
+    renderLists();
+    newCategory.focus();
+  }
+  function addUniversity() {
+    var v = newUni.value.trim();
+    if (!v) return;
+    if (state.universities.indexOf(v) === -1) state.universities.push(v);
+    newUni.value = "";
+    save();
+    populateFilters();
+    refreshDatalists();
+    render();
+    renderLists();
+    newUni.focus();
+  }
+
+  /* ---------------- toast ---------------- */
+  function toast(msg, kind) {
+    var el = document.createElement("div");
+    el.className = "toast" + (kind === "warn" ? " warn" : "");
+    el.innerHTML = '<svg class="ico"><use href="#' + (kind === "warn" ? "i-info" : "i-check") + '"/></svg>' +
+                   "<span>" + esc(msg) + "</span>";
+    toastsEl.appendChild(el);
+    window.setTimeout(function () {
+      el.classList.add("out");
+      window.setTimeout(function () { if (el.parentNode) el.parentNode.removeChild(el); }, 280);
+    }, 2400);
+  }
+
+  /* ---------------- events ---------------- */
+  function bindEvents() {
+    themeBtn.addEventListener("click", function () {
+      var cur = document.documentElement.getAttribute("data-theme");
+      applyTheme(cur === "dark" ? "light" : "dark");
+    });
+
+    addBtn.addEventListener("click", function () { openModal(null); });
+    cancelBtn.addEventListener("click", closeModal);
+    saveBtn.addEventListener("click", saveModalTask);
+
+    modalBackdrop.addEventListener("click", function (e) {
+      if (e.target === modalBackdrop) closeModal();
+    });
+
+    addDocBtn.addEventListener("click", function () {
+      editingDocs.push({ id: uid(), label: "", done: false });
+      renderDocsEditor();
+      var inputs = docsEditor.querySelectorAll("input[data-doc-index]");
+      if (inputs.length) inputs[inputs.length - 1].focus();
+    });
+
+    searchEl.addEventListener("input", function () {
+      window.clearTimeout(searchTimer);
+      searchTimer = window.setTimeout(function () {
+        state.filters.q = searchEl.value.trim();
+        save();
+        render();
+      }, 120);
+    });
+
+    filterCatEl.addEventListener("change", function () {
+      state.filters.category = filterCatEl.value;
+      save(); render();
+    });
+    filterUniEl.addEventListener("change", function () {
+      state.filters.university = filterUniEl.value;
+      save(); render();
+    });
+
+    /* --- lists modal --- */
+    listsBtn.addEventListener("click", openLists);
+    listsDoneBtn.addEventListener("click", closeLists);
+    listsBackdrop.addEventListener("click", function (e) {
+      if (e.target === listsBackdrop) closeLists();
+    });
+
+    addCategoryBtn.addEventListener("click", addCategory);
+    newCategory.addEventListener("keydown", function (e) {
+      if (e.key === "Enter") { e.preventDefault(); addCategory(); }
+    });
+    addUniBtn.addEventListener("click", addUniversity);
+    newUni.addEventListener("keydown", function (e) {
+      if (e.key === "Enter") { e.preventDefault(); addUniversity(); }
+    });
+
+    categoryChips.addEventListener("click", function (e) {
+      var btn = closestWithAttr(e.target, "data-remove-category");
+      if (!btn) return;
+      var val = btn.getAttribute("data-remove-category");
+      state.categories = state.categories.filter(function (c) { return c !== val; });
+      save();
+      populateFilters();
+      refreshDatalists();
+      render();
+      renderLists();
+    });
+    uniChips.addEventListener("click", function (e) {
+      var btn = closestWithAttr(e.target, "data-remove-university");
+      if (!btn) return;
+      var val = btn.getAttribute("data-remove-university");
+      state.universities = state.universities.filter(function (u) { return u !== val; });
+      save();
+      populateFilters();
+      refreshDatalists();
+      render();
+      renderLists();
+    });
+
+    /* --- export / import / reset --- */
+    exportBtn.addEventListener("click", function () {
+      var data = {
+        app: "uni-research-kanban",
+        exported: new Date().toISOString(),
+        tasks: state.tasks,
+        categories: state.categories,
+        universities: state.universities
+      };
+      var blob = new Blob([JSON.stringify(data, null, 2)], { type: "application/json" });
+      var a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "university-research-kanban-" + todayStr() + ".json";
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      window.setTimeout(function () { URL.revokeObjectURL(a.href); }, 1000);
+      toast("Board exported");
+    });
+
+    importBtn.addEventListener("click", function () { importFile.click(); });
+    importFile.addEventListener("change", function () {
+      var file = importFile.files && importFile.files[0];
+      if (!file) return;
+      var reader = new FileReader();
+      reader.onload = function (e) {
+        try {
+          var data = JSON.parse(e.target.result);
+          var imported = Array.isArray(data) ? data : data.tasks;
+          if (!Array.isArray(imported)) throw new Error("Invalid format");
+          var clean = [];
+          each(imported, function (t) { var n = normalizeTask(t); if (n) clean.push(n); });
+          if (!clean.length) throw new Error("No valid tasks");
+          if (!window.confirm("Import " + clean.length + " task(s)? Existing tasks will be kept.")) return;
+          each(clean, function (t) {
+            state.tasks.push(t);
+            ensureOption("category", t.category);
+            if (t.university) ensureOption("university", t.university);
+          });
+          if (data && Array.isArray(data.categories)) {
+            each(data.categories, function (c) { if (typeof c === "string") ensureOption("category", c.trim()); });
+          }
+          if (data && Array.isArray(data.universities)) {
+            each(data.universities, function (u) { if (typeof u === "string") ensureOption("university", u.trim()); });
+          }
+          save();
+          populateFilters();
+          refreshDatalists();
+          render();
+          renderLists();
+          toast("Imported " + clean.length + " task(s)");
+        } catch (err) {
+          toast("Invalid JSON file", "warn");
+        }
+        importFile.value = "";
+      };
+      reader.readAsText(file);
+    });
+
+    resetBtn.addEventListener("click", function () {
+      if (!window.confirm("Reset ALL tasks, categories and universities to the sample board? Your changes will be lost.")) return;
+      state.tasks = seedTasks();
+      state.categories = DEFAULT_CATEGORIES.slice();
+      var u = [];
+      each(state.tasks, function (t) { if (t.university) u.push(t.university); });
+      state.universities = uniqSorted(u);
+      state.filters = { q: "", category: "", university: "" };
+      searchEl.value = "";
+      save();
+      populateFilters();
+      refreshDatalists();
+      render();
+      renderLists();
+      toast("Board reset to sample data", "warn");
+    });
+
+    /* --- keyboard --- */
+    document.addEventListener("keydown", function (e) {
+      var ae = document.activeElement;
+      var typing = ae && /^(INPUT|TEXTAREA|SELECT)$/.test(ae.tagName);
+      if (e.key === "/" && !typing) {
+        e.preventDefault();
+        searchEl.focus();
+        searchEl.select();
+      }
+      if (e.key === "Escape") {
+        if (listsBackdrop.classList.contains("open")) {
+          closeLists();
+        } else if (modalBackdrop.classList.contains("open")) {
+          closeModal();
+        } else if (ae === searchEl) {
+          searchEl.value = "";
+          state.filters.q = "";
+          save(); render();
+          searchEl.blur();
+        }
+      }
+      if ((e.metaKey || e.ctrlKey) && e.key === "Enter" && modalBackdrop.classList.contains("open")) {
+        saveModalTask();
+      }
+    });
+
+    window.addEventListener("storage", function (ev) {
+      if (ev.key !== STORAGE_KEY) return;
+      state.tasks = [];
+      state.categories = DEFAULT_CATEGORIES.slice();
+      state.universities = [];
+      load();
+      populateFilters();
+      refreshDatalists();
+      render();
+      renderLists();
+    });
+  }
+
+  /* ---------------- boot ---------------- */
+  function showFatal(err) {
+    var bar = document.createElement("div");
+    bar.className = "app-error";
+    bar.textContent = "App error: " + (err && err.message ? err.message : err);
+    document.body.appendChild(bar);
+  }
+
+  try {
+    boardEl = must("board");
+    emptyEl = must("emptyState");
+    searchEl = must("search");
+    filterCatEl = must("filterCategory");
+    filterUniEl = must("filterUni");
+    addBtn = must("addBtn");
+    listsBtn = must("listsBtn");
+    exportBtn = must("exportBtn");
+    importBtn = must("importBtn");
+    importFile = must("importFile");
+    resetBtn = must("resetBtn");
+    themeBtn = must("themeBtn");
+    themeIcon = must("themeIcon");
+    modalBackdrop = must("modalBackdrop");
+    modalTitle = must("modalTitle");
+    editIdEl = must("editId");
+    fTitle = must("fTitle");
+    fDesc = must("fDesc");
+    fStatus = must("fStatus");
+    fCategory = must("fCategory");
+    fPriority = must("fPriority");
+    fUni = must("fUni");
+    fDue = must("fDue");
+    docsEditor = must("docsEditor");
+    addDocBtn = must("addDocBtn");
+    cancelBtn = must("cancelBtn");
+    saveBtn = must("saveBtn");
+    listsBackdrop = must("listsBackdrop");
+    newCategory = must("newCategory");
+    addCategoryBtn = must("addCategoryBtn");
+    categoryChips = must("categoryChips");
+    newUni = must("newUni");
+    addUniBtn = must("addUniBtn");
+    uniChips = must("uniChips");
+    listsDoneBtn = must("listsDoneBtn");
+    toastsEl = must("toasts");
+    statTotal = must("statTotal");
+    statDone = must("statDone");
+    statRejected = must("statRejected");
+
+    fStatus.innerHTML = COLUMNS.map(function (c) {
+      return '<option value="' + c.id + '">' + esc(c.label) + "</option>";
+    }).join("");
+
+    loadTheme();
+    load();
+    populateFilters();
+    refreshDatalists();
+    render();
+    renderLists();
+    bindEvents();
+  } catch (err) {
+    console.error(err);
+    showFatal(err);
+  }
+})();
+</script>
+    </body>
+</html>
