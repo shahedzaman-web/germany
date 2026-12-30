@@ -1,40 +1,34 @@
 /**
  * Germany Master's Programme Tracker — app.js
  * Card/grid UI. Font Awesome icons. localStorage auto-save.
- * Fixed: filter/sort persistence across re-renders.
+ * Adds personal note field shown on card + detail modal.
  */
 import { sheets, metadata } from './Germany_Masters_Programme_Database.js';
 
-/* ------------------------------------------------------------------ */
-/* Constants                                                           */
-/* ------------------------------------------------------------------ */
 const STORAGE_KEY = 'germany-masters-tracker-v4';
-const THEME_KEY = 'germany-masters-theme';
-
-const SORT_KEYS = ['status', 'deadline', 'uni', 'prog', 'ielts', 'method', 'grade'];
+const THEME_KEY   = 'germany-masters-theme';
+const SORT_KEYS   = ['status','deadline','uni','prog','ielts','method','grade'];
 
 const STATUS = {
-  applied: { label: 'Applied', icon: 'fa-circle-check', order: 1, badge: 'bg-emerald-100 text-emerald-800 dark:bg-emerald-900/50 dark:text-emerald-200', dot: 'bg-emerald-500', border: 'border-l-emerald-500', selectBg: 'bg-emerald-100 text-emerald-800 dark:bg-emerald-900/50 dark:text-emerald-200' },
-  progress: { label: 'In Progress', icon: 'fa-hourglass-half', order: 2, badge: 'bg-amber-100 text-amber-800 dark:bg-amber-900/50 dark:text-amber-200', dot: 'bg-amber-500', border: 'border-l-amber-500', selectBg: 'bg-amber-100 text-amber-800 dark:bg-amber-900/50 dark:text-amber-200' },
-  todo: { label: 'To Do', icon: 'fa-circle', order: 3, badge: 'bg-slate-100 text-slate-700 dark:bg-slate-700 dark:text-slate-200', dot: 'bg-slate-400', border: 'border-l-slate-300 dark:border-l-slate-600', selectBg: 'bg-slate-100 text-slate-700 dark:bg-slate-700 dark:text-slate-200' },
-  ineligible: { label: 'Not Eligible', icon: 'fa-circle-xmark', order: 4, badge: 'bg-red-100 text-red-800 dark:bg-red-900/50 dark:text-red-200', dot: 'bg-red-500', border: 'border-l-red-500', selectBg: 'bg-red-100 text-red-800 dark:bg-red-900/50 dark:text-red-200' },
-  rejected: { label: 'Rejected', icon: 'fa-ban', order: 5, badge: 'bg-red-200 text-red-900 dark:bg-red-800 dark:text-red-100', dot: 'bg-red-700', border: 'border-l-red-700', selectBg: 'bg-red-200 text-red-900 dark:bg-red-800 dark:text-red-100' },
-  duplicate: { label: 'Duplicate', icon: 'fa-clone', order: 6, badge: 'bg-violet-100 text-violet-800 dark:bg-violet-900/50 dark:text-violet-200', dot: 'bg-violet-500', border: 'border-l-violet-500', selectBg: 'bg-violet-100 text-violet-800 dark:bg-violet-900/50 dark:text-violet-200' }
+  applied:    { label:'Applied',     icon:'fa-circle-check',  order:1, badge:'bg-emerald-100 text-emerald-800 dark:bg-emerald-900/50 dark:text-emerald-200', dot:'bg-emerald-500', border:'border-l-emerald-500', selectBg:'bg-emerald-100 text-emerald-800 dark:bg-emerald-900/50 dark:text-emerald-200' },
+  progress:   { label:'In Progress', icon:'fa-hourglass-half',order:2, badge:'bg-amber-100 text-amber-800 dark:bg-amber-900/50 dark:text-amber-200',       dot:'bg-amber-500',   border:'border-l-amber-500',   selectBg:'bg-amber-100 text-amber-800 dark:bg-amber-900/50 dark:text-amber-200' },
+  todo:       { label:'To Do',       icon:'fa-circle',        order:3, badge:'bg-slate-100 text-slate-700 dark:bg-slate-700 dark:text-slate-200',       dot:'bg-slate-400',   border:'border-l-slate-300 dark:border-l-slate-600', selectBg:'bg-slate-100 text-slate-700 dark:bg-slate-700 dark:text-slate-200' },
+  ineligible: { label:'Not Eligible',icon:'fa-circle-xmark',  order:4, badge:'bg-red-100 text-red-800 dark:bg-red-900/50 dark:text-red-200',           dot:'bg-red-500',     border:'border-l-red-500',     selectBg:'bg-red-100 text-red-800 dark:bg-red-900/50 dark:text-red-200' },
+  rejected:   { label:'Rejected',    icon:'fa-ban',           order:5, badge:'bg-red-200 text-red-900 dark:bg-red-800 dark:text-red-100',               dot:'bg-red-700',     border:'border-l-red-700',     selectBg:'bg-red-200 text-red-900 dark:bg-red-800 dark:text-red-100' },
+  duplicate:  { label:'Duplicate',   icon:'fa-clone',         order:6, badge:'bg-violet-100 text-violet-800 dark:bg-violet-900/50 dark:text-violet-200', dot:'bg-violet-500', border:'border-l-violet-500', selectBg:'bg-violet-100 text-violet-800 dark:bg-violet-900/50 dark:text-violet-200' }
 };
 
-const METHOD_LABEL = { portal: 'Portal', 'uni-assist': 'uni-assist', 'vpd-portal': 'VPD + Portal', consortium: 'Consortium', direct: 'Direct' };
-const METHOD_ICON = { portal: 'fa-globe', 'uni-assist': 'fa-building-columns', 'vpd-portal': 'fa-file-shield', consortium: 'fa-handshake', direct: 'fa-envelope' };
+const METHOD_LABEL = { portal:'Portal', 'uni-assist':'uni-assist', 'vpd-portal':'VPD + Portal', consortium:'Consortium', direct:'Direct' };
+const METHOD_ICON  = { portal:'fa-globe', 'uni-assist':'fa-building-columns', 'vpd-portal':'fa-file-shield', consortium:'fa-handshake', direct:'fa-envelope' };
 const METHOD_BADGE = {
-  portal: 'bg-blue-50 text-blue-700 dark:bg-blue-900/40 dark:text-blue-300',
+  portal:       'bg-blue-50 text-blue-700 dark:bg-blue-900/40 dark:text-blue-300',
   'uni-assist': 'bg-purple-50 text-purple-700 dark:bg-purple-900/40 dark:text-purple-300',
   'vpd-portal': 'bg-cyan-50 text-cyan-700 dark:bg-cyan-900/40 dark:text-cyan-300',
-  consortium: 'bg-orange-50 text-orange-700 dark:bg-orange-900/40 dark:text-orange-300',
-  direct: 'bg-teal-50 text-teal-700 dark:bg-teal-900/40 dark:text-teal-300'
+  consortium:   'bg-orange-50 text-orange-700 dark:bg-orange-900/40 dark:text-orange-300',
+  direct:       'bg-teal-50 text-teal-700 dark:bg-teal-900/40 dark:text-teal-300'
 };
 
-/* ------------------------------------------------------------------ */
-/* Data normalisation                                                  */
-/* ------------------------------------------------------------------ */
+/* ---------------- data normalisation ---------------- */
 let rawRows = [];
 try { rawRows = (sheets?.programmesMaster?.rows) || []; }
 catch (e) { console.error('Failed to read data module:', e); }
@@ -60,15 +54,14 @@ function deriveMethod(r) {
 function normalize(row) {
   return {
     ...row,
+    note: row.note || '',
     _id: row.recordId || ('R' + Math.random().toString(36).slice(2, 8)),
     _status: deriveStatus(row),
     _method: deriveMethod(row)
   };
 }
 
-/* ------------------------------------------------------------------ */
-/* State + persistence                                                 */
-/* ------------------------------------------------------------------ */
+/* ---------------- state + persistence ---------------- */
 const state = {
   records: [],
   sort: { key: 'status', dir: 'asc' },
@@ -85,7 +78,7 @@ function loadState() {
     if (raw) {
       const parsed = JSON.parse(raw);
       if (parsed && Array.isArray(parsed.records)) {
-        state.records = parsed.records;
+        state.records = parsed.records.map(r => ({ note: '', ...r }));
         if (parsed.sort && SORT_KEYS.includes(parsed.sort.key)) state.sort = parsed.sort;
         state.lastSavedAt = parsed.savedAt || null;
         return;
@@ -140,43 +133,41 @@ function timeAgo(ts) {
   return `Saved ${Math.floor(h / 24)}d ago`;
 }
 
-/* ------------------------------------------------------------------ */
-/* Utilities                                                           */
-/* ------------------------------------------------------------------ */
-const $ = (sel, root = document) => root.querySelector(sel);
-const $$ = (sel, root = document) => Array.from(root.querySelectorAll(sel));
+/* ---------------- utilities ---------------- */
+const $  = (sel, root=document) => root.querySelector(sel);
+const $$ = (sel, root=document) => Array.from(root.querySelectorAll(sel));
 function esc(s) {
-  return String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  return String(s ?? '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
 }
-function isoToday() { return new Date().toISOString().slice(0, 10); }
+function isoToday() { return new Date().toISOString().slice(0,10); }
 function daysUntil(d) {
   if (!d || d === 'Not confirmed' || !/^\d{4}-\d{2}-\d{2}/.test(d)) return null;
   const t = new Date(d + 'T00:00:00').getTime();
   if (isNaN(t)) return null;
-  return Math.round((t - new Date(isoToday() + 'T00:00:00').getTime()) / 86400000);
+  return Math.round((t - new Date(isoToday()+'T00:00:00').getTime()) / 86400000);
 }
 function dateColor(d) {
   const n = daysUntil(d);
   if (n === null) return 'text-slate-400 dark:text-slate-500';
-  if (n < 0) return 'text-red-600 dark:text-red-400';
+  if (n < 0)  return 'text-red-600 dark:text-red-400';
   if (n <= 30) return 'text-amber-600 dark:text-amber-400';
   return 'text-slate-700 dark:text-slate-200';
 }
 function dateIcon(d) {
   const n = daysUntil(d);
   if (n === null) return 'fa-calendar-xmark';
-  if (n < 0) return 'fa-triangle-exclamation';
+  if (n < 0)  return 'fa-triangle-exclamation';
   if (n <= 30) return 'fa-clock';
   return 'fa-calendar';
 }
 function daysPill(d) {
   const n = daysUntil(d);
   if (n === null) return null;
-  if (n < 0) return { text: `${Math.abs(n)}d overdue`, cls: 'bg-red-100 text-red-700 dark:bg-red-900/50 dark:text-red-300' };
+  if (n < 0)  return { text: `${Math.abs(n)}d overdue`, cls: 'bg-red-100 text-red-700 dark:bg-red-900/50 dark:text-red-300' };
   if (n === 0) return { text: 'Today', cls: 'bg-red-100 text-red-700 dark:bg-red-900/50 dark:text-red-300' };
   if (n <= 30) return { text: `in ${n}d`, cls: 'bg-amber-100 text-amber-700 dark:bg-amber-900/50 dark:text-amber-300' };
-  if (n <= 90) return { text: `in ${Math.round(n / 30)}mo`, cls: 'bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-300' };
-  return { text: `in ${Math.round(n / 30)}mo`, cls: 'bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-300' };
+  if (n <= 90) return { text: `in ${Math.round(n/30)}mo`, cls: 'bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-300' };
+  return { text: `in ${Math.round(n/30)}mo`, cls: 'bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-300' };
 }
 function fmtDate(d) {
   if (!d || d === 'Not confirmed') return '—';
@@ -184,7 +175,7 @@ function fmtDate(d) {
   if (!m) return d;
   const dt = new Date(d + 'T00:00:00');
   if (isNaN(dt.getTime())) return d;
-  const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+  const months = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
   return `${dt.getDate()} ${months[dt.getMonth()]} ${dt.getFullYear()}`;
 }
 function ieltsNum(s) {
@@ -192,11 +183,6 @@ function ieltsNum(s) {
   const m = String(s).match(/\d+(\.\d+)?/);
   return m ? parseFloat(m[0]) : null;
 }
-/**
- * Extract numeric German-grade threshold from gradeSelectionCriteria text.
- * Returns 999 when the text expresses no numeric requirement
- * ("No minimum", "No strict 2.5", "TBD", "Competitive", etc.).
- */
 function gradeNum(s) {
   if (!s) return 999;
   const str = String(s).trim();
@@ -209,7 +195,7 @@ function gradeNum(s) {
   if (!m) return 999;
   return parseFloat(m[0].replace(',', '.'));
 }
-function toast(msg, kind = 'ok') {
+function toast(msg, kind='ok') {
   const el = document.createElement('div');
   const base = 'fixed bottom-5 right-5 z-[100] px-4 py-3 rounded-xl shadow-2xl text-sm font-semibold flex items-center gap-2 toast-anim';
   const styles = kind === 'warn' ? 'bg-red-600 text-white' : 'bg-slate-900 dark:bg-white text-white dark:text-slate-900';
@@ -223,9 +209,7 @@ function toast(msg, kind = 'ok') {
   }, 2200);
 }
 
-/* ------------------------------------------------------------------ */
-/* Portal helpers                                                      */
-/* ------------------------------------------------------------------ */
+/* ---------------- portal helpers ---------------- */
 function hostLabel(url) {
   try {
     const h = new URL(url).hostname.replace(/^www\./, '');
@@ -250,9 +234,7 @@ function portalChip(url, label) {
   </a>`;
 }
 
-/* ------------------------------------------------------------------ */
-/* Badge helpers                                                       */
-/* ------------------------------------------------------------------ */
+/* ---------------- badge helpers ---------------- */
 function statusBadge(id) {
   const s = STATUS[id];
   return `<span class="inline-flex items-center gap-1.5 px-2 py-1 rounded-md text-[11px] font-semibold ${s.badge}">
@@ -273,9 +255,7 @@ function ieltsBadge(val) {
   return `<span class="font-bold text-red-600 dark:text-red-400">${esc(val)}</span>`;
 }
 
-/* ------------------------------------------------------------------ */
-/* Filtering / sorting                                                 */
-/* ------------------------------------------------------------------ */
+/* ---------------- filtering / sorting ---------------- */
 function matches(r) {
   const f = state.filters;
   if (f.search) {
@@ -286,7 +266,8 @@ function matches(r) {
       r.nextActionFromSource, r.eligibilityRisksKeyCaveats, r.sourcePriority,
       r.portalSystem, r.applicationRoute, r.intakeSemester,
       r.primaryApplicationPortalUrl, r.universityPortalUrlSecondStageIfSeparate,
-      r.portalLinkNotesVerificationStatus, r.uniAssistVpdRoute
+      r.portalLinkNotesVerificationStatus, r.uniAssistVpdRoute,
+      r.note   /* NEW: searchable note */
     ].join(' ').toLowerCase();
     if (!hay.includes(s)) return false;
   }
@@ -302,26 +283,24 @@ function sortList(arr) {
   copy.sort((a, b) => {
     let av, bv;
     switch (key) {
-      case 'status': av = STATUS[a._status]?.order ?? 99; bv = STATUS[b._status]?.order ?? 99; break;
-      case 'uni': av = (a.university || '').toLowerCase(); bv = (b.university || '').toLowerCase(); break;
-      case 'prog': av = (a.programmeTrack || '').toLowerCase(); bv = (b.programmeTrack || '').toLowerCase(); break;
+      case 'status':   av = STATUS[a._status]?.order ?? 99; bv = STATUS[b._status]?.order ?? 99; break;
+      case 'uni':      av = (a.university || '').toLowerCase(); bv = (b.university || '').toLowerCase(); break;
+      case 'prog':     av = (a.programmeTrack || '').toLowerCase(); bv = (b.programmeTrack || '').toLowerCase(); break;
       case 'deadline': av = (a.deadlineDate && a.deadlineDate !== 'Not confirmed') ? a.deadlineDate : '9999'; bv = (b.deadlineDate && b.deadlineDate !== 'Not confirmed') ? b.deadlineDate : '9999'; break;
-      case 'ielts': av = ieltsNum(a.englishLanguageRequirement) ?? 99; bv = ieltsNum(b.englishLanguageRequirement) ?? 99; break;
-      case 'grade': av = gradeNum(a.gradeSelectionCriteria); bv = gradeNum(b.gradeSelectionCriteria); break;
-      case 'method': av = a._method; bv = b._method; break;
-      default: av = String(a[key] || '').toLowerCase(); bv = String(b[key] || '').toLowerCase();
+      case 'ielts':    av = ieltsNum(a.englishLanguageRequirement) ?? 99; bv = ieltsNum(b.englishLanguageRequirement) ?? 99; break;
+      case 'grade':    av = gradeNum(a.gradeSelectionCriteria); bv = gradeNum(b.gradeSelectionCriteria); break;
+      case 'method':   av = a._method; bv = b._method; break;
+      default:         av = String(a[key] || '').toLowerCase(); bv = String(b[key] || '').toLowerCase();
     }
     if (av < bv) return -1 * mul;
-    if (av > bv) return 1 * mul;
+    if (av > bv) return  1 * mul;
     return (a.programmeTrack || '').localeCompare(b.programmeTrack || '');
   });
   return copy;
 }
 function filteredSorted() { return sortList(state.records.filter(matches)); }
 
-/* ------------------------------------------------------------------ */
-/* Render — shell                                                      */
-/* ------------------------------------------------------------------ */
+/* ---------------- render shell ---------------- */
 function renderApp() {
   const app = document.getElementById('app');
   if (!app) return;
@@ -344,17 +323,10 @@ function renderApp() {
   wireEvents();
 }
 
-/**
- * Re-apply filter/sort values from state after a full re-render
- * (fixes dropdowns appearing empty and sort reverting to first option).
- */
 function restoreControlValues() {
-  const search = $('#search');
-  if (search) search.value = state.filters.search || '';
-  const method = $('#filterMethod');
-  if (method) method.value = state.filters.method || '';
-  const intake = $('#filterIntake');
-  if (intake) intake.value = state.filters.intake || '';
+  const search = $('#search'); if (search) search.value = state.filters.search || '';
+  const method = $('#filterMethod'); if (method) method.value = state.filters.method || '';
+  const intake = $('#filterIntake'); if (intake) intake.value = state.filters.intake || '';
   const sort = $('#sortSelect');
   if (sort) {
     const opt = sort.querySelector(`option[value="${state.sort.key}"]`);
@@ -382,11 +354,9 @@ function renderHeader() {
     <header class="sticky top-0 z-30 bg-white/85 dark:bg-slate-900/85 backdrop-blur-xl border-b border-slate-200 dark:border-slate-800">
       <div class="max-w-[1600px] mx-auto px-4 h-16 flex items-center gap-3">
         <div class="flex items-center gap-3 min-w-0">
-        <a href="./index.html" class="flex items-center gap-2">
           <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-indigo-500 via-indigo-600 to-sky-500 flex items-center justify-center text-white shadow-lg shadow-indigo-500/30 flex-none">
             <i class="fa-solid fa-graduation-cap text-lg"></i>
           </div>
-          </a>
           <div class="min-w-0">
             <h1 class="font-bold text-sm sm:text-base leading-tight truncate">Germany Master's Tracker</h1>
             <div class="text-[11px] text-slate-500 dark:text-slate-400 flex items-center gap-1.5">
@@ -433,8 +403,8 @@ function renderHeader() {
 }
 
 function renderProgress() {
-  const actionable = state.records.filter(r => ['applied', 'progress', 'todo'].includes(r._status));
-  const counts = { applied: 0, progress: 0, todo: 0 };
+  const actionable = state.records.filter(r => ['applied','progress','todo'].includes(r._status));
+  const counts = { applied:0, progress:0, todo:0 };
   actionable.forEach(r => { counts[r._status] = (counts[r._status] || 0) + 1; });
   const total = actionable.length || 1;
   const pct = Math.round(counts.applied / total * 100);
@@ -448,9 +418,9 @@ function renderProgress() {
         <span class="text-2xl font-extrabold text-indigo-600 dark:text-indigo-400 tabular-nums">${pct}<span class="text-sm opacity-60">%</span></span>
       </div>
       <div class="h-2.5 rounded-full bg-slate-100 dark:bg-slate-800 overflow-hidden flex mb-2">
-        <div class="bg-emerald-500 h-full transition-all duration-700 ease-out" style="width:${(counts.applied / total * 100)}%"></div>
-        <div class="bg-amber-500 h-full transition-all duration-700 ease-out" style="width:${(counts.progress / total * 100)}%"></div>
-        <div class="bg-slate-300 dark:bg-slate-600 h-full transition-all duration-700 ease-out" style="width:${(counts.todo / total * 100)}%"></div>
+        <div class="bg-emerald-500 h-full transition-all duration-700 ease-out" style="width:${(counts.applied/total*100)}%"></div>
+        <div class="bg-amber-500 h-full transition-all duration-700 ease-out" style="width:${(counts.progress/total*100)}%"></div>
+        <div class="bg-slate-300 dark:bg-slate-600 h-full transition-all duration-700 ease-out" style="width:${(counts.todo/total*100)}%"></div>
       </div>
       <div class="flex flex-wrap gap-x-5 gap-y-1 text-xs text-slate-600 dark:text-slate-400">
         <span class="inline-flex items-center gap-1.5"><i class="fa-solid fa-circle text-[7px] text-emerald-500"></i><b class="text-slate-900 dark:text-white">${counts.applied}</b> submitted</span>
@@ -467,7 +437,7 @@ function renderToolbar() {
     <div class="flex flex-wrap items-center gap-2">
       <div class="relative flex-1 min-w-[220px] max-w-md">
         <i class="fa-solid fa-magnifying-glass absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-xs"></i>
-        <input id="search" type="search" placeholder="Search university, programme, portal, requirement…" autocomplete="off"
+        <input id="search" type="search" placeholder="Search university, programme, portal, note…" autocomplete="off"
           class="w-full pl-9 pr-10 py-2 text-sm rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 focus:outline-none focus:ring-2 focus:ring-indigo-500/40 focus:border-indigo-500 transition-shadow" />
         <kbd class="absolute right-2.5 top-1/2 -translate-y-1/2 text-[10px] text-slate-400 bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded px-1.5 py-0.5 font-mono">/</kbd>
       </div>
@@ -493,7 +463,7 @@ function renderToolbar() {
         <button id="addBtn" class="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-semibold rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white shadow-sm shadow-indigo-500/30 transition-colors">
           <i class="fa-solid fa-plus text-[10px]"></i>Add
         </button>
-        <button id="saveBtn" class="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-semibold rounded-lg border border-emerald-200 dark:border-emerald-800 text-emerald-700 dark:text-emerald-400 hover:bg-emerald-50 dark:hover:bg-emerald-900/30 transition-colors" title="Force save to browser localStorage">
+        <button id="saveBtn" class="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-semibold rounded-lg border border-emerald-200 dark:border-emerald-800 text-emerald-700 dark:text-emerald-400 hover:bg-emerald-50 dark:hover:bg-emerald-900/30 transition-colors" title="Force save">
           <i class="fa-solid fa-floppy-disk text-xs"></i><span class="hidden sm:inline">Save now</span>
         </button>
         <button id="exportBtn" class="w-9 h-9 rounded-lg border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 flex items-center justify-center transition-colors" title="Export JSON">
@@ -531,9 +501,7 @@ function renderStatusPills() {
   return `<div class="flex flex-wrap gap-1.5">${chips}</div>`;
 }
 
-/* ------------------------------------------------------------------ */
-/* Render — content                                                    */
-/* ------------------------------------------------------------------ */
+/* ---------------- render content ---------------- */
 function renderContent() {
   const el = $('#content');
   const countEl = $('#resultCount');
@@ -542,10 +510,9 @@ function renderContent() {
   if (countEl) {
     const total = state.records.length;
     const shown = list.length;
-    const bits = [];
-    if (shown !== total) bits.push(`<b class="text-slate-900 dark:text-white">${shown}</b> of ${total}`);
-    else bits.push(`all <b class="text-slate-900 dark:text-white">${total}</b>`);
-    countEl.innerHTML = `<i class="fa-solid fa-${shown !== total ? 'filter' : 'layer-group'} text-[10px]"></i>Showing ${bits[0]} programmes`;
+    countEl.innerHTML = shown !== total
+      ? `<i class="fa-solid fa-filter text-[10px]"></i>Showing <b class="text-slate-900 dark:text-white">${shown}</b> of ${total} programmes`
+      : `<i class="fa-solid fa-layer-group text-[10px]"></i>Showing all <b class="text-slate-900 dark:text-white">${total}</b> programmes`;
   }
   if (!list.length) {
     el.innerHTML = `
@@ -569,6 +536,7 @@ function renderCards(list) {
     const pill = daysPill(r.deadlineDate);
     const primaryPortal = r.primaryApplicationPortalUrl ? portalChip(r.primaryApplicationPortalUrl, portalName(r)) : '';
     const secondPortal = r.universityPortalUrlSecondStageIfSeparate ? portalChip(r.universityPortalUrlSecondStageIfSeparate, hostLabel(r.universityPortalUrlSecondStageIfSeparate)) : '';
+    const hasNote = r.note && String(r.note).trim().length > 0;
 
     return `
       <article data-id="${esc(r._id)}" class="card-anim group relative bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 shadow-sm hover:shadow-xl hover:border-slate-300 dark:hover:border-slate-700 transition-all duration-200 cursor-pointer overflow-hidden" style="animation-delay:${Math.min(idx * 8, 120)}ms">
@@ -624,6 +592,19 @@ function renderCards(list) {
             </div>
           </div>
         </div>
+
+        ${hasNote ? `
+          <div class="mx-4 mb-3 px-3 py-2 rounded-lg bg-amber-50 dark:bg-amber-900/20 border border-amber-200 dark:border-amber-800/50">
+            <div class="flex items-start gap-2">
+              <i class="fa-solid fa-note-sticky text-amber-600 dark:text-amber-400 text-[11px] mt-0.5 flex-none"></i>
+              <div class="min-w-0 flex-1">
+                <div class="text-[9px] font-bold uppercase tracking-wider text-amber-700 dark:text-amber-400 mb-0.5">Note</div>
+                <div class="text-xs text-amber-900 dark:text-amber-100 leading-relaxed line-clamp-3">${esc(r.note)}</div>
+              </div>
+            </div>
+          </div>
+        ` : ''}
+
         ${r.nextActionFromSource ? `
           <div class="px-4 py-2.5 border-t border-slate-100 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-800/30">
             <div class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed line-clamp-2">
@@ -637,9 +618,7 @@ function renderCards(list) {
   return `<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">${cards}</div>`;
 }
 
-/* ------------------------------------------------------------------ */
-/* Modals                                                              */
-/* ------------------------------------------------------------------ */
+/* ---------------- modals ---------------- */
 function renderEditModal() {
   return `
     <div id="editModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-900/60 backdrop-blur-sm">
@@ -662,6 +641,13 @@ function renderEditModal() {
             <div class="sm:col-span-2">
               <label class="block text-[11px] font-bold text-slate-600 dark:text-slate-400 mb-1.5 uppercase tracking-wide">Programme *</label>
               <input id="fProg" type="text" class="w-full px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500/40 focus:border-indigo-500" />
+            </div>
+            <div class="sm:col-span-2">
+              <label class="block text-[11px] font-bold text-amber-700 dark:text-amber-400 mb-1.5 uppercase tracking-wide flex items-center gap-1.5">
+                <i class="fa-solid fa-note-sticky text-[10px]"></i>Personal note
+              </label>
+              <textarea id="fNote" rows="2" placeholder="Your own note — e.g. 'ask supervisor about credits', 'verify IELTS score', 'reuse VPD'…" class="w-full px-3 py-2 rounded-lg border border-amber-200 dark:border-amber-800/50 bg-amber-50/50 dark:bg-amber-900/20 text-sm focus:outline-none focus:ring-2 focus:ring-amber-500/40 focus:border-amber-500 resize-vertical"></textarea>
+              <div class="text-[10px] text-slate-500 dark:text-slate-400 mt-1">Shown as a sticky-note strip on the card</div>
             </div>
             <div>
               <label class="block text-[11px] font-bold text-slate-600 dark:text-slate-400 mb-1.5 uppercase tracking-wide">Status</label>
@@ -729,7 +715,7 @@ function renderEditModal() {
               <input id="fNext" type="text" class="w-full px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500/40 focus:border-indigo-500" />
             </div>
             <div class="sm:col-span-2">
-              <label class="block text-[11px] font-bold text-slate-600 dark:text-slate-400 mb-1.5 uppercase tracking-wide">Notes / assessment</label>
+              <label class="block text-[11px] font-bold text-slate-600 dark:text-slate-400 mb-1.5 uppercase tracking-wide">Eligibility risks / caveats</label>
               <textarea id="fNotes" rows="3" class="w-full px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500/40 focus:border-indigo-500 resize-vertical"></textarea>
             </div>
             <div class="sm:col-span-2">
@@ -782,10 +768,11 @@ function openEdit(record) {
   $('#editId').value = record ? record._id : '';
   $('#fUni').value = record?.university || '';
   $('#fProg').value = record?.programmeTrack || '';
+  $('#fNote').value = record?.note || '';
   $('#fStatus').value = record?._status || 'todo';
   $('#fMethod').value = record?._method || 'portal';
   $('#fPortalSystem').value = record?.portalSystem || '';
-  $('#fDeadline').value = (/^\d{4}-\d{2}-\d{2}/.test(record?.deadlineDate || '') ? record.deadlineDate.slice(0, 10) : '');
+  $('#fDeadline').value = (/^\d{4}-\d{2}-\d{2}/.test(record?.deadlineDate || '') ? record.deadlineDate.slice(0,10) : '');
   $('#fIntake').value = record?.intakeSemester || '';
   $('#fIelts').value = record?.englishLanguageRequirement || '';
   $('#fLanguage').value = record?.languageOfInstruction || '';
@@ -818,6 +805,7 @@ function saveEdit() {
   const data = {
     university: uni,
     programmeTrack: prog,
+    note: $('#fNote').value.trim(),
     _status: $('#fStatus').value,
     _method: $('#fMethod').value,
     portalSystem: $('#fPortalSystem').value.trim(),
@@ -905,8 +893,22 @@ function openDetail(record) {
     </a>`;
   };
 
+  const hasNote = record.note && String(record.note).trim().length > 0;
+
   $('#detailBody').innerHTML = `
     <div class="space-y-5">
+      ${hasNote ? `
+        <div class="rounded-xl bg-amber-50 dark:bg-amber-900/20 border border-amber-200 dark:border-amber-800/50 p-3.5">
+          <div class="flex items-start gap-2.5">
+            <i class="fa-solid fa-note-sticky text-amber-600 dark:text-amber-400 text-sm mt-0.5 flex-none"></i>
+            <div class="min-w-0 flex-1">
+              <div class="text-[10px] font-bold uppercase tracking-wider text-amber-700 dark:text-amber-400 mb-1">Personal note</div>
+              <div class="text-sm text-amber-900 dark:text-amber-100 leading-relaxed whitespace-pre-wrap">${esc(record.note)}</div>
+            </div>
+          </div>
+        </div>
+      ` : ''}
+
       <div>
         <h3 class="text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-2 flex items-center gap-2">
           <i class="fa-solid fa-circle-info text-indigo-500"></i>Overview
@@ -988,9 +990,7 @@ function closeDetail() {
   state.detailId = null;
 }
 
-/* ------------------------------------------------------------------ */
-/* Populate selects                                                    */
-/* ------------------------------------------------------------------ */
+/* ---------------- populate selects ---------------- */
 function populateFilters() {
   const methodSel = $('#filterMethod');
   if (methodSel) {
@@ -1005,14 +1005,12 @@ function populateFilters() {
   }
 }
 
-/* ------------------------------------------------------------------ */
-/* Events                                                              */
-/* ------------------------------------------------------------------ */
+/* ---------------- events ---------------- */
 function wireEvents() {
   $('#themeBtn')?.addEventListener('click', () => {
     const cur = document.documentElement.classList.contains('dark');
     document.documentElement.classList.toggle('dark', !cur);
-    try { localStorage.setItem(THEME_KEY, !cur ? 'dark' : 'light'); } catch (e) { }
+    try { localStorage.setItem(THEME_KEY, !cur ? 'dark' : 'light'); } catch (e) {}
   });
 
   $('#search')?.addEventListener('input', e => { state.filters.search = e.target.value; renderContent(); });
@@ -1023,9 +1021,7 @@ function wireEvents() {
   });
   $('#sortDirBtn')?.addEventListener('click', () => {
     state.sort.dir = state.sort.dir === 'asc' ? 'desc' : 'asc';
-    saveState();
-    updateSortDirIcon();
-    renderContent();
+    saveState(); updateSortDirIcon(); renderContent();
   });
 
   $$('[data-chip]').forEach(chip => {
@@ -1071,7 +1067,7 @@ function wireEvents() {
 
   document.addEventListener('keydown', e => {
     if (e.key === 'Escape') { closeEdit(); closeDetail(); }
-    if (e.key === '/' && !['INPUT', 'TEXTAREA', 'SELECT'].includes(e.target.tagName)) {
+    if (e.key === '/' && !['INPUT','TEXTAREA','SELECT'].includes(e.target.tagName)) {
       e.preventDefault(); $('#search')?.focus();
     }
   });
@@ -1101,9 +1097,7 @@ function wireEvents() {
   }
 }
 
-/* ------------------------------------------------------------------ */
-/* Export / import / reset                                             */
-/* ------------------------------------------------------------------ */
+/* ---------------- export / import / reset ---------------- */
 function exportJSON() {
   const blob = new Blob([JSON.stringify({ exportedAt: new Date().toISOString(), records: state.records, sort: state.sort }, null, 2)], { type: 'application/json' });
   const url = URL.createObjectURL(blob);
@@ -1121,6 +1115,7 @@ function importJSON(file) {
       const data = JSON.parse(reader.result);
       if (!data || !Array.isArray(data.records)) throw new Error('Invalid');
       state.records = data.records.map(r => ({
+        note: '',
         ...r,
         _id: r._id || 'I' + Math.random().toString(36).slice(2, 9),
         _status: r._status || 'todo',
@@ -1147,16 +1142,14 @@ function resetAll() {
   toast('Reset complete');
 }
 
-/* ------------------------------------------------------------------ */
-/* Init                                                                */
-/* ------------------------------------------------------------------ */
+/* ---------------- init ---------------- */
 function initTheme() {
   try {
     const saved = localStorage.getItem(THEME_KEY);
     if (saved === 'dark') document.documentElement.classList.add('dark');
     else if (saved === 'light') document.documentElement.classList.remove('dark');
     else if (window.matchMedia?.('(prefers-color-scheme: dark)').matches) document.documentElement.classList.add('dark');
-  } catch (e) { }
+  } catch (e) {}
 }
 
 function init() {
