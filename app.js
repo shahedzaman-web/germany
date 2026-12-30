@@ -1,31 +1,31 @@
 /**
  * Germany Master's Programme Tracker — app.js
  * Card/grid UI. Font Awesome icons. localStorage auto-save.
- * Adds personal note field shown on card + detail modal.
+ * Adds Overview card at top (stats + clickable filter tiles).
  */
 import { sheets, metadata } from './Germany_Masters_Programme_Database.js';
 
 const STORAGE_KEY = 'germany-masters-tracker-v4';
-const THEME_KEY   = 'germany-masters-theme';
-const SORT_KEYS   = ['status','deadline','uni','prog','ielts','method','grade'];
+const THEME_KEY = 'germany-masters-theme';
+const SORT_KEYS = ['status', 'deadline', 'uni', 'prog', 'ielts', 'method', 'grade'];
 
 const STATUS = {
-  applied:    { label:'Applied',     icon:'fa-circle-check',  order:1, badge:'bg-emerald-100 text-emerald-800 dark:bg-emerald-900/50 dark:text-emerald-200', dot:'bg-emerald-500', border:'border-l-emerald-500', selectBg:'bg-emerald-100 text-emerald-800 dark:bg-emerald-900/50 dark:text-emerald-200' },
-  progress:   { label:'In Progress', icon:'fa-hourglass-half',order:2, badge:'bg-amber-100 text-amber-800 dark:bg-amber-900/50 dark:text-amber-200',       dot:'bg-amber-500',   border:'border-l-amber-500',   selectBg:'bg-amber-100 text-amber-800 dark:bg-amber-900/50 dark:text-amber-200' },
-  todo:       { label:'To Do',       icon:'fa-circle',        order:3, badge:'bg-slate-100 text-slate-700 dark:bg-slate-700 dark:text-slate-200',       dot:'bg-slate-400',   border:'border-l-slate-300 dark:border-l-slate-600', selectBg:'bg-slate-100 text-slate-700 dark:bg-slate-700 dark:text-slate-200' },
-  ineligible: { label:'Not Eligible',icon:'fa-circle-xmark',  order:4, badge:'bg-red-100 text-red-800 dark:bg-red-900/50 dark:text-red-200',           dot:'bg-red-500',     border:'border-l-red-500',     selectBg:'bg-red-100 text-red-800 dark:bg-red-900/50 dark:text-red-200' },
-  rejected:   { label:'Rejected',    icon:'fa-ban',           order:5, badge:'bg-red-200 text-red-900 dark:bg-red-800 dark:text-red-100',               dot:'bg-red-700',     border:'border-l-red-700',     selectBg:'bg-red-200 text-red-900 dark:bg-red-800 dark:text-red-100' },
-  duplicate:  { label:'Duplicate',   icon:'fa-clone',         order:6, badge:'bg-violet-100 text-violet-800 dark:bg-violet-900/50 dark:text-violet-200', dot:'bg-violet-500', border:'border-l-violet-500', selectBg:'bg-violet-100 text-violet-800 dark:bg-violet-900/50 dark:text-violet-200' }
+  applied: { label: 'Applied', icon: 'fa-circle-check', order: 1, badge: 'bg-emerald-100 text-emerald-800 dark:bg-emerald-900/50 dark:text-emerald-200', dot: 'bg-emerald-500', border: 'border-l-emerald-500', selectBg: 'bg-emerald-100 text-emerald-800 dark:bg-emerald-900/50 dark:text-emerald-200' },
+  progress: { label: 'In Progress', icon: 'fa-hourglass-half', order: 2, badge: 'bg-amber-100 text-amber-800 dark:bg-amber-900/50 dark:text-amber-200', dot: 'bg-amber-500', border: 'border-l-amber-500', selectBg: 'bg-amber-100 text-amber-800 dark:bg-amber-900/50 dark:text-amber-200' },
+  todo: { label: 'To Do', icon: 'fa-circle', order: 3, badge: 'bg-slate-100 text-slate-700 dark:bg-slate-700 dark:text-slate-200', dot: 'bg-slate-400', border: 'border-l-slate-300 dark:border-l-slate-600', selectBg: 'bg-slate-100 text-slate-700 dark:bg-slate-700 dark:text-slate-200' },
+  ineligible: { label: 'Not Eligible', icon: 'fa-circle-xmark', order: 4, badge: 'bg-red-100 text-red-800 dark:bg-red-900/50 dark:text-red-200', dot: 'bg-red-500', border: 'border-l-red-500', selectBg: 'bg-red-100 text-red-800 dark:bg-red-900/50 dark:text-red-200' },
+  rejected: { label: 'Rejected', icon: 'fa-ban', order: 5, badge: 'bg-red-200 text-red-900 dark:bg-red-800 dark:text-red-100', dot: 'bg-red-700', border: 'border-l-red-700', selectBg: 'bg-red-200 text-red-900 dark:bg-red-800 dark:text-red-100' },
+  'not-applying': { label: 'Not Applying', icon: 'fa-circle-minus', order: 6, badge: 'bg-stone-200 text-stone-700 dark:bg-stone-700 dark:text-stone-300', dot: 'bg-stone-500', border: 'border-l-stone-500', selectBg: 'bg-stone-200 text-stone-700 dark:bg-stone-700 dark:text-stone-300' }
 };
 
-const METHOD_LABEL = { portal:'Portal', 'uni-assist':'uni-assist', 'vpd-portal':'VPD + Portal', consortium:'Consortium', direct:'Direct' };
-const METHOD_ICON  = { portal:'fa-globe', 'uni-assist':'fa-building-columns', 'vpd-portal':'fa-file-shield', consortium:'fa-handshake', direct:'fa-envelope' };
+const METHOD_LABEL = { portal: 'Portal', 'uni-assist': 'uni-assist', 'vpd-portal': 'VPD + Portal', consortium: 'Consortium', direct: 'Direct' };
+const METHOD_ICON = { portal: 'fa-globe', 'uni-assist': 'fa-building-columns', 'vpd-portal': 'fa-file-shield', consortium: 'fa-handshake', direct: 'fa-envelope' };
 const METHOD_BADGE = {
-  portal:       'bg-blue-50 text-blue-700 dark:bg-blue-900/40 dark:text-blue-300',
+  portal: 'bg-blue-50 text-blue-700 dark:bg-blue-900/40 dark:text-blue-300',
   'uni-assist': 'bg-purple-50 text-purple-700 dark:bg-purple-900/40 dark:text-purple-300',
   'vpd-portal': 'bg-cyan-50 text-cyan-700 dark:bg-cyan-900/40 dark:text-cyan-300',
-  consortium:   'bg-orange-50 text-orange-700 dark:bg-orange-900/40 dark:text-orange-300',
-  direct:       'bg-teal-50 text-teal-700 dark:bg-teal-900/40 dark:text-teal-300'
+  consortium: 'bg-orange-50 text-orange-700 dark:bg-orange-900/40 dark:text-orange-300',
+  direct: 'bg-teal-50 text-teal-700 dark:bg-teal-900/40 dark:text-teal-300'
 };
 
 /* ---------------- data normalisation ---------------- */
@@ -78,7 +78,12 @@ function loadState() {
     if (raw) {
       const parsed = JSON.parse(raw);
       if (parsed && Array.isArray(parsed.records)) {
-        state.records = parsed.records.map(r => ({ note: '', ...r }));
+        state.records = parsed.records.map(r => {
+          const rec = { note: '', ...r };
+          if (rec._status === 'duplicate') rec._status = 'ineligible';
+          if (!STATUS[rec._status]) rec._status = 'todo';
+          return rec;
+        });
         if (parsed.sort && SORT_KEYS.includes(parsed.sort.key)) state.sort = parsed.sort;
         state.lastSavedAt = parsed.savedAt || null;
         return;
@@ -134,40 +139,40 @@ function timeAgo(ts) {
 }
 
 /* ---------------- utilities ---------------- */
-const $  = (sel, root=document) => root.querySelector(sel);
-const $$ = (sel, root=document) => Array.from(root.querySelectorAll(sel));
+const $ = (sel, root = document) => root.querySelector(sel);
+const $$ = (sel, root = document) => Array.from(root.querySelectorAll(sel));
 function esc(s) {
-  return String(s ?? '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+  return String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 }
-function isoToday() { return new Date().toISOString().slice(0,10); }
+function isoToday() { return new Date().toISOString().slice(0, 10); }
 function daysUntil(d) {
   if (!d || d === 'Not confirmed' || !/^\d{4}-\d{2}-\d{2}/.test(d)) return null;
   const t = new Date(d + 'T00:00:00').getTime();
   if (isNaN(t)) return null;
-  return Math.round((t - new Date(isoToday()+'T00:00:00').getTime()) / 86400000);
+  return Math.round((t - new Date(isoToday() + 'T00:00:00').getTime()) / 86400000);
 }
 function dateColor(d) {
   const n = daysUntil(d);
   if (n === null) return 'text-slate-400 dark:text-slate-500';
-  if (n < 0)  return 'text-red-600 dark:text-red-400';
+  if (n < 0) return 'text-red-600 dark:text-red-400';
   if (n <= 30) return 'text-amber-600 dark:text-amber-400';
   return 'text-slate-700 dark:text-slate-200';
 }
 function dateIcon(d) {
   const n = daysUntil(d);
   if (n === null) return 'fa-calendar-xmark';
-  if (n < 0)  return 'fa-triangle-exclamation';
+  if (n < 0) return 'fa-triangle-exclamation';
   if (n <= 30) return 'fa-clock';
   return 'fa-calendar';
 }
 function daysPill(d) {
   const n = daysUntil(d);
   if (n === null) return null;
-  if (n < 0)  return { text: `${Math.abs(n)}d overdue`, cls: 'bg-red-100 text-red-700 dark:bg-red-900/50 dark:text-red-300' };
+  if (n < 0) return { text: `${Math.abs(n)}d overdue`, cls: 'bg-red-100 text-red-700 dark:bg-red-900/50 dark:text-red-300' };
   if (n === 0) return { text: 'Today', cls: 'bg-red-100 text-red-700 dark:bg-red-900/50 dark:text-red-300' };
   if (n <= 30) return { text: `in ${n}d`, cls: 'bg-amber-100 text-amber-700 dark:bg-amber-900/50 dark:text-amber-300' };
-  if (n <= 90) return { text: `in ${Math.round(n/30)}mo`, cls: 'bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-300' };
-  return { text: `in ${Math.round(n/30)}mo`, cls: 'bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-300' };
+  if (n <= 90) return { text: `in ${Math.round(n / 30)}mo`, cls: 'bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-300' };
+  return { text: `in ${Math.round(n / 30)}mo`, cls: 'bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-300' };
 }
 function fmtDate(d) {
   if (!d || d === 'Not confirmed') return '—';
@@ -175,7 +180,7 @@ function fmtDate(d) {
   if (!m) return d;
   const dt = new Date(d + 'T00:00:00');
   if (isNaN(dt.getTime())) return d;
-  const months = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+  const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
   return `${dt.getDate()} ${months[dt.getMonth()]} ${dt.getFullYear()}`;
 }
 function ieltsNum(s) {
@@ -195,7 +200,7 @@ function gradeNum(s) {
   if (!m) return 999;
   return parseFloat(m[0].replace(',', '.'));
 }
-function toast(msg, kind='ok') {
+function toast(msg, kind = 'ok') {
   const el = document.createElement('div');
   const base = 'fixed bottom-5 right-5 z-[100] px-4 py-3 rounded-xl shadow-2xl text-sm font-semibold flex items-center gap-2 toast-anim';
   const styles = kind === 'warn' ? 'bg-red-600 text-white' : 'bg-slate-900 dark:bg-white text-white dark:text-slate-900';
@@ -236,7 +241,7 @@ function portalChip(url, label) {
 
 /* ---------------- badge helpers ---------------- */
 function statusBadge(id) {
-  const s = STATUS[id];
+  const s = STATUS[id] || STATUS.todo;
   return `<span class="inline-flex items-center gap-1.5 px-2 py-1 rounded-md text-[11px] font-semibold ${s.badge}">
     <i class="fa-solid ${s.icon} text-[9px] opacity-90"></i>${s.label}
   </span>`;
@@ -267,7 +272,7 @@ function matches(r) {
       r.portalSystem, r.applicationRoute, r.intakeSemester,
       r.primaryApplicationPortalUrl, r.universityPortalUrlSecondStageIfSeparate,
       r.portalLinkNotesVerificationStatus, r.uniAssistVpdRoute,
-      r.note   /* NEW: searchable note */
+      r.note
     ].join(' ').toLowerCase();
     if (!hay.includes(s)) return false;
   }
@@ -283,17 +288,17 @@ function sortList(arr) {
   copy.sort((a, b) => {
     let av, bv;
     switch (key) {
-      case 'status':   av = STATUS[a._status]?.order ?? 99; bv = STATUS[b._status]?.order ?? 99; break;
-      case 'uni':      av = (a.university || '').toLowerCase(); bv = (b.university || '').toLowerCase(); break;
-      case 'prog':     av = (a.programmeTrack || '').toLowerCase(); bv = (b.programmeTrack || '').toLowerCase(); break;
+      case 'status': av = STATUS[a._status]?.order ?? 99; bv = STATUS[b._status]?.order ?? 99; break;
+      case 'uni': av = (a.university || '').toLowerCase(); bv = (b.university || '').toLowerCase(); break;
+      case 'prog': av = (a.programmeTrack || '').toLowerCase(); bv = (b.programmeTrack || '').toLowerCase(); break;
       case 'deadline': av = (a.deadlineDate && a.deadlineDate !== 'Not confirmed') ? a.deadlineDate : '9999'; bv = (b.deadlineDate && b.deadlineDate !== 'Not confirmed') ? b.deadlineDate : '9999'; break;
-      case 'ielts':    av = ieltsNum(a.englishLanguageRequirement) ?? 99; bv = ieltsNum(b.englishLanguageRequirement) ?? 99; break;
-      case 'grade':    av = gradeNum(a.gradeSelectionCriteria); bv = gradeNum(b.gradeSelectionCriteria); break;
-      case 'method':   av = a._method; bv = b._method; break;
-      default:         av = String(a[key] || '').toLowerCase(); bv = String(b[key] || '').toLowerCase();
+      case 'ielts': av = ieltsNum(a.englishLanguageRequirement) ?? 99; bv = ieltsNum(b.englishLanguageRequirement) ?? 99; break;
+      case 'grade': av = gradeNum(a.gradeSelectionCriteria); bv = gradeNum(b.gradeSelectionCriteria); break;
+      case 'method': av = a._method; bv = b._method; break;
+      default: av = String(a[key] || '').toLowerCase(); bv = String(b[key] || '').toLowerCase();
     }
     if (av < bv) return -1 * mul;
-    if (av > bv) return  1 * mul;
+    if (av > bv) return 1 * mul;
     return (a.programmeTrack || '').localeCompare(b.programmeTrack || '');
   });
   return copy;
@@ -307,7 +312,7 @@ function renderApp() {
   app.innerHTML = `
     ${renderHeader()}
     <main class="max-w-[1600px] mx-auto px-4 pb-16 pt-5 space-y-4">
-      ${renderProgress()}
+      ${renderOverview()}
       ${renderToolbar()}
       ${renderStatusPills()}
       <div id="resultCount" class="text-xs font-semibold text-slate-500 dark:text-slate-400 flex items-center gap-2"></div>
@@ -346,10 +351,6 @@ function updateSortDirIcon() {
 
 function renderHeader() {
   const total = state.records.length;
-  const applied = state.records.filter(r => r._status === 'applied').length;
-  const progress = state.records.filter(r => r._status === 'progress').length;
-  const todo = state.records.filter(r => r._status === 'todo').length;
-  const inel = state.records.filter(r => r._status === 'ineligible').length;
   return `
     <header class="sticky top-0 z-30 bg-white/85 dark:bg-slate-900/85 backdrop-blur-xl border-b border-slate-200 dark:border-slate-800">
       <div class="max-w-[1600px] mx-auto px-4 h-16 flex items-center gap-3">
@@ -368,26 +369,6 @@ function renderHeader() {
           </div>
         </div>
         <div class="ml-auto flex items-center gap-2">
-          <div class="hidden md:flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-emerald-50 dark:bg-emerald-900/40 border border-emerald-200 dark:border-emerald-800">
-            <i class="fa-solid fa-circle-check text-emerald-600 dark:text-emerald-400 text-xs"></i>
-            <span class="text-xs font-bold text-emerald-700 dark:text-emerald-300">${applied}</span>
-            <span class="text-[10px] text-emerald-600 dark:text-emerald-400 font-medium">applied</span>
-          </div>
-          <div class="hidden md:flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-amber-50 dark:bg-amber-900/40 border border-amber-200 dark:border-amber-800">
-            <i class="fa-solid fa-hourglass-half text-amber-600 dark:text-amber-400 text-xs"></i>
-            <span class="text-xs font-bold text-amber-700 dark:text-amber-300">${progress}</span>
-            <span class="text-[10px] text-amber-600 dark:text-amber-400 font-medium">in progress</span>
-          </div>
-          <div class="hidden md:flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700">
-            <i class="fa-solid fa-circle text-slate-400 text-[8px]"></i>
-            <span class="text-xs font-bold text-slate-700 dark:text-slate-300">${todo}</span>
-            <span class="text-[10px] text-slate-500 dark:text-slate-400 font-medium">to do</span>
-          </div>
-          <div class="hidden md:flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-red-50 dark:bg-red-900/40 border border-red-200 dark:border-red-800">
-            <i class="fa-solid fa-circle-xmark text-red-600 dark:text-red-400 text-xs"></i>
-            <span class="text-xs font-bold text-red-700 dark:text-red-300">${inel}</span>
-            <span class="text-[10px] text-red-600 dark:text-red-400 font-medium">ineligible</span>
-          </div>
           <div id="saveStatus" class="hidden sm:flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 text-[10px] font-semibold text-slate-600 dark:text-slate-400 cursor-help">
             <i class="fa-solid fa-floppy-disk text-emerald-500 text-[10px]"></i>
             <span>Saved</span>
@@ -402,31 +383,54 @@ function renderHeader() {
   `;
 }
 
-function renderProgress() {
-  const actionable = state.records.filter(r => ['applied','progress','todo'].includes(r._status));
-  const counts = { applied:0, progress:0, todo:0 };
-  actionable.forEach(r => { counts[r._status] = (counts[r._status] || 0) + 1; });
-  const total = actionable.length || 1;
-  const pct = Math.round(counts.applied / total * 100);
-  return `
-    <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 shadow-sm">
-      <div class="flex items-center justify-between mb-3">
+/* ---------------- NEW: Overview card ---------------- */
+function renderOverview() {
+  const total = state.records.length;
+  const counts = {};
+  Object.keys(STATUS).forEach(k => counts[k] = 0);
+  state.records.forEach(r => { if (counts[r._status] !== undefined) counts[r._status]++; });
+
+  const tileColors = {
+    applied: 'bg-emerald-50/80 dark:bg-emerald-900/25 border-emerald-200 dark:border-emerald-800/50 text-emerald-700 dark:text-emerald-300',
+    progress: 'bg-amber-50/80 dark:bg-amber-900/25 border-amber-200 dark:border-amber-800/50 text-amber-700 dark:text-amber-300',
+    todo: 'bg-slate-50 dark:bg-slate-800/40 border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300',
+    ineligible: 'bg-red-50/80 dark:bg-red-900/25 border-red-200 dark:border-red-800/50 text-red-700 dark:text-red-300',
+    rejected: 'bg-red-100/80 dark:bg-red-900/40 border-red-300 dark:border-red-800 text-red-800 dark:text-red-200',
+    'not-applying': 'bg-stone-50 dark:bg-stone-800/40 border-stone-200 dark:border-stone-700 text-stone-600 dark:text-stone-300'
+  };
+
+  const tiles = Object.entries(STATUS).map(([id, s]) => {
+    const count = counts[id] || 0;
+    const on = state.filters.statuses.includes(id);
+    return `
+      <button data-chip="${id}" class="group rounded-xl border ${tileColors[id]} p-2.5 text-left transition-all hover:shadow-md hover:-translate-y-0.5 ${on ? 'ring-2 ring-indigo-500 ring-offset-1 dark:ring-offset-slate-900' : ''}">
         <div class="flex items-center gap-2">
-          <i class="fa-solid fa-chart-line text-indigo-500"></i>
-          <h2 class="font-bold text-sm">Application Progress</h2>
+          <i class="fa-solid ${s.icon} text-base opacity-90 flex-none"></i>
+          <div class="min-w-0">
+            <div class="text-base font-extrabold tabular-nums leading-none">${count}</div>
+            <div class="text-[9.5px] font-bold uppercase tracking-wide opacity-70 mt-1 truncate">${s.label}</div>
+          </div>
         </div>
-        <span class="text-2xl font-extrabold text-indigo-600 dark:text-indigo-400 tabular-nums">${pct}<span class="text-sm opacity-60">%</span></span>
+      </button>
+    `;
+  }).join('');
+
+  return `
+    <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm p-4">
+      <div class="flex items-center gap-3 mb-3">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-indigo-500 to-sky-500 flex items-center justify-center text-white shadow-lg shadow-indigo-500/30 flex-none">
+          <i class="fa-solid fa-chart-pie text-base"></i>
+        </div>
+        <div class="min-w-0">
+          <div class="text-sm font-bold leading-tight">Overview</div>
+          <div class="text-[11px] text-slate-500 dark:text-slate-400">
+            <b class="text-slate-900 dark:text-white">${total}</b> programmes tracked
+          </div>
+        </div>
+      
       </div>
-      <div class="h-2.5 rounded-full bg-slate-100 dark:bg-slate-800 overflow-hidden flex mb-2">
-        <div class="bg-emerald-500 h-full transition-all duration-700 ease-out" style="width:${(counts.applied/total*100)}%"></div>
-        <div class="bg-amber-500 h-full transition-all duration-700 ease-out" style="width:${(counts.progress/total*100)}%"></div>
-        <div class="bg-slate-300 dark:bg-slate-600 h-full transition-all duration-700 ease-out" style="width:${(counts.todo/total*100)}%"></div>
-      </div>
-      <div class="flex flex-wrap gap-x-5 gap-y-1 text-xs text-slate-600 dark:text-slate-400">
-        <span class="inline-flex items-center gap-1.5"><i class="fa-solid fa-circle text-[7px] text-emerald-500"></i><b class="text-slate-900 dark:text-white">${counts.applied}</b> submitted</span>
-        <span class="inline-flex items-center gap-1.5"><i class="fa-solid fa-circle text-[7px] text-amber-500"></i><b class="text-slate-900 dark:text-white">${counts.progress}</b> in progress</span>
-        <span class="inline-flex items-center gap-1.5"><i class="fa-solid fa-circle text-[7px] text-slate-400"></i><b class="text-slate-900 dark:text-white">${counts.todo}</b> to do</span>
-        <span class="ml-auto text-slate-500">of <b class="text-slate-900 dark:text-white">${actionable.length}</b> actionable</span>
+      <div class="grid grid-cols-2 sm:grid-cols-1 md:grid-cols-3 gap-6">
+        ${tiles}
       </div>
     </div>
   `;
@@ -530,7 +534,7 @@ function renderContent() {
 
 function renderCards(list) {
   const cards = list.map((r, idx) => {
-    const st = STATUS[r._status];
+    const st = STATUS[r._status] || STATUS.todo;
     const dcls = dateColor(r.deadlineDate);
     const di = dateIcon(r.deadlineDate);
     const pill = daysPill(r.deadlineDate);
@@ -592,7 +596,6 @@ function renderCards(list) {
             </div>
           </div>
         </div>
-
         ${hasNote ? `
           <div class="mx-4 mb-3 px-3 py-2 rounded-lg bg-amber-50 dark:bg-amber-900/20 border border-amber-200 dark:border-amber-800/50">
             <div class="flex items-start gap-2">
@@ -604,7 +607,6 @@ function renderCards(list) {
             </div>
           </div>
         ` : ''}
-
         ${r.nextActionFromSource ? `
           <div class="px-4 py-2.5 border-t border-slate-100 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-800/30">
             <div class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed line-clamp-2">
@@ -769,10 +771,10 @@ function openEdit(record) {
   $('#fUni').value = record?.university || '';
   $('#fProg').value = record?.programmeTrack || '';
   $('#fNote').value = record?.note || '';
-  $('#fStatus').value = record?._status || 'todo';
+  $('#fStatus').value = (record?._status && STATUS[record._status]) ? record._status : 'todo';
   $('#fMethod').value = record?._method || 'portal';
   $('#fPortalSystem').value = record?.portalSystem || '';
-  $('#fDeadline').value = (/^\d{4}-\d{2}-\d{2}/.test(record?.deadlineDate || '') ? record.deadlineDate.slice(0,10) : '');
+  $('#fDeadline').value = (/^\d{4}-\d{2}-\d{2}/.test(record?.deadlineDate || '') ? record.deadlineDate.slice(0, 10) : '');
   $('#fIntake').value = record?.intakeSemester || '';
   $('#fIelts').value = record?.englishLanguageRequirement || '';
   $('#fLanguage').value = record?.languageOfInstruction || '';
@@ -1010,7 +1012,7 @@ function wireEvents() {
   $('#themeBtn')?.addEventListener('click', () => {
     const cur = document.documentElement.classList.contains('dark');
     document.documentElement.classList.toggle('dark', !cur);
-    try { localStorage.setItem(THEME_KEY, !cur ? 'dark' : 'light'); } catch (e) {}
+    try { localStorage.setItem(THEME_KEY, !cur ? 'dark' : 'light'); } catch (e) { }
   });
 
   $('#search')?.addEventListener('input', e => { state.filters.search = e.target.value; renderContent(); });
@@ -1067,7 +1069,7 @@ function wireEvents() {
 
   document.addEventListener('keydown', e => {
     if (e.key === 'Escape') { closeEdit(); closeDetail(); }
-    if (e.key === '/' && !['INPUT','TEXTAREA','SELECT'].includes(e.target.tagName)) {
+    if (e.key === '/' && !['INPUT', 'TEXTAREA', 'SELECT'].includes(e.target.tagName)) {
       e.preventDefault(); $('#search')?.focus();
     }
   });
@@ -1114,13 +1116,17 @@ function importJSON(file) {
     try {
       const data = JSON.parse(reader.result);
       if (!data || !Array.isArray(data.records)) throw new Error('Invalid');
-      state.records = data.records.map(r => ({
-        note: '',
-        ...r,
-        _id: r._id || 'I' + Math.random().toString(36).slice(2, 9),
-        _status: r._status || 'todo',
-        _method: r._method || 'portal'
-      }));
+      state.records = data.records.map(r => {
+        const rec = {
+          note: '',
+          ...r,
+          _id: r._id || 'I' + Math.random().toString(36).slice(2, 9),
+          _method: r._method || 'portal'
+        };
+        rec._status = r._status === 'duplicate' ? 'ineligible' : (r._status || 'todo');
+        if (!STATUS[rec._status]) rec._status = 'todo';
+        return rec;
+      });
       if (data.sort && SORT_KEYS.includes(data.sort.key)) state.sort = data.sort;
       state.autoSaveEnabled = true;
       saveState();
@@ -1149,7 +1155,7 @@ function initTheme() {
     if (saved === 'dark') document.documentElement.classList.add('dark');
     else if (saved === 'light') document.documentElement.classList.remove('dark');
     else if (window.matchMedia?.('(prefers-color-scheme: dark)').matches) document.documentElement.classList.add('dark');
-  } catch (e) {}
+  } catch (e) { }
 }
 
 function init() {
