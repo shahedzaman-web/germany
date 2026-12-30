@@ -1,6 +1,7 @@
 /**
  * Germany Master's Programme Tracker — app.js
- * Card/grid UI. Font Awesome icons. localStorage auto-save + manual controls.
+ * Card/grid UI. Font Awesome icons. localStorage auto-save.
+ * Fixed: filter/sort persistence across re-renders.
  */
 import { sheets, metadata } from './Germany_Masters_Programme_Database.js';
 
@@ -9,6 +10,8 @@ import { sheets, metadata } from './Germany_Masters_Programme_Database.js';
 /* ------------------------------------------------------------------ */
 const STORAGE_KEY = 'germany-masters-tracker-v4';
 const THEME_KEY = 'germany-masters-theme';
+
+const SORT_KEYS = ['status', 'deadline', 'uni', 'prog', 'ielts', 'method', 'grade'];
 
 const STATUS = {
   applied: { label: 'Applied', icon: 'fa-circle-check', order: 1, badge: 'bg-emerald-100 text-emerald-800 dark:bg-emerald-900/50 dark:text-emerald-200', dot: 'bg-emerald-500', border: 'border-l-emerald-500', selectBg: 'bg-emerald-100 text-emerald-800 dark:bg-emerald-900/50 dark:text-emerald-200' },
@@ -83,31 +86,20 @@ function loadState() {
       const parsed = JSON.parse(raw);
       if (parsed && Array.isArray(parsed.records)) {
         state.records = parsed.records;
-        if (parsed.sort) state.sort = parsed.sort;
+        if (parsed.sort && SORT_KEYS.includes(parsed.sort.key)) state.sort = parsed.sort;
         state.lastSavedAt = parsed.savedAt || null;
         return;
       }
     }
-  } catch (e) {
-    console.warn('Failed to load saved state:', e);
-  }
+  } catch (e) { console.warn('Failed to load saved state:', e); }
   state.records = rawRows.map(normalize);
   saveState();
 }
 
-/**
- * Save current state to localStorage.
- * @param {boolean} silent - skip the toast notification
- * @returns {boolean} - true on success
- */
 function saveState(silent = true) {
   if (!state.autoSaveEnabled && silent) return false;
   try {
-    const payload = {
-      savedAt: Date.now(),
-      records: state.records,
-      sort: state.sort
-    };
+    const payload = { savedAt: Date.now(), records: state.records, sort: state.sort };
     localStorage.setItem(STORAGE_KEY, JSON.stringify(payload));
     state.lastSavedAt = payload.savedAt;
     refreshSaveIndicator();
@@ -132,9 +124,8 @@ function refreshSaveIndicator() {
       <span class="hidden sm:inline">${ago}</span>
       <span class="hidden lg:inline text-slate-400 dark:text-slate-500">· ${kb} KB</span>
     `;
-    el.title = `Auto-saves to browser localStorage\nKey: ${STORAGE_KEY}\nSize: ${kb} KB\nClick "Save now" to force a save.`;
   } catch (e) {
-    el.innerHTML = '<i class="fa-solid fa-triangle-exclamation text-amber-500"></i><span>Storage unavailable</span>';
+    el.innerHTML = '<i class="fa-solid fa-triangle-exclamation text-amber-500"></i>';
   }
 }
 
@@ -146,8 +137,7 @@ function timeAgo(ts) {
   if (m < 60) return `Saved ${m}m ago`;
   const h = Math.floor(m / 60);
   if (h < 24) return `Saved ${h}h ago`;
-  const d = Math.floor(h / 24);
-  return `Saved ${d}d ago`;
+  return `Saved ${Math.floor(h / 24)}d ago`;
 }
 
 /* ------------------------------------------------------------------ */
@@ -202,6 +192,23 @@ function ieltsNum(s) {
   const m = String(s).match(/\d+(\.\d+)?/);
   return m ? parseFloat(m[0]) : null;
 }
+/**
+ * Extract numeric German-grade threshold from gradeSelectionCriteria text.
+ * Returns 999 when the text expresses no numeric requirement
+ * ("No minimum", "No strict 2.5", "TBD", "Competitive", etc.).
+ */
+function gradeNum(s) {
+  if (!s) return 999;
+  const str = String(s).trim();
+  if (/no\s+(minimum|strict|fixed|numeric|cutoff|admission|upper|min)/i.test(str)) return 999;
+  if (/\btbd\b/i.test(str)) return 999;
+  if (/\bcompetitive\b/i.test(str)) return 999;
+  if (/\bnot\s+stated\b/i.test(str)) return 999;
+  if (/\babove-average\b/i.test(str)) return 999;
+  const m = str.match(/\d+(?:[.,]\d+)?/);
+  if (!m) return 999;
+  return parseFloat(m[0].replace(',', '.'));
+}
 function toast(msg, kind = 'ok') {
   const el = document.createElement('div');
   const base = 'fixed bottom-5 right-5 z-[100] px-4 py-3 rounded-xl shadow-2xl text-sm font-semibold flex items-center gap-2 toast-anim';
@@ -228,7 +235,7 @@ function hostLabel(url) {
 }
 function portalName(r) {
   const ps = (r.portalSystem || '').trim();
-  const isGeneric = /^(university portal|portal|hu application|heidelberg|freiburg portal|jgu applicant portal|tu dortmund portal|university portal)$/i.test(ps);
+  const isGeneric = /^(university portal|portal|hu application|heidelberg|freiburg portal|jgu applicant portal|tu dortmund portal)$/i.test(ps);
   if (ps && !isGeneric) return ps;
   try { return new URL(r.primaryApplicationPortalUrl).hostname.replace(/^www\./, ''); }
   catch { return 'Portal'; }
@@ -300,6 +307,7 @@ function sortList(arr) {
       case 'prog': av = (a.programmeTrack || '').toLowerCase(); bv = (b.programmeTrack || '').toLowerCase(); break;
       case 'deadline': av = (a.deadlineDate && a.deadlineDate !== 'Not confirmed') ? a.deadlineDate : '9999'; bv = (b.deadlineDate && b.deadlineDate !== 'Not confirmed') ? b.deadlineDate : '9999'; break;
       case 'ielts': av = ieltsNum(a.englishLanguageRequirement) ?? 99; bv = ieltsNum(b.englishLanguageRequirement) ?? 99; break;
+      case 'grade': av = gradeNum(a.gradeSelectionCriteria); bv = gradeNum(b.gradeSelectionCriteria); break;
       case 'method': av = a._method; bv = b._method; break;
       default: av = String(a[key] || '').toLowerCase(); bv = String(b[key] || '').toLowerCase();
     }
@@ -329,9 +337,39 @@ function renderApp() {
     ${renderEditModal()}
     ${renderDetailModal()}
   `;
+  populateFilters();
+  restoreControlValues();
   renderContent();
   refreshSaveIndicator();
   wireEvents();
+}
+
+/**
+ * Re-apply filter/sort values from state after a full re-render
+ * (fixes dropdowns appearing empty and sort reverting to first option).
+ */
+function restoreControlValues() {
+  const search = $('#search');
+  if (search) search.value = state.filters.search || '';
+  const method = $('#filterMethod');
+  if (method) method.value = state.filters.method || '';
+  const intake = $('#filterIntake');
+  if (intake) intake.value = state.filters.intake || '';
+  const sort = $('#sortSelect');
+  if (sort) {
+    const opt = sort.querySelector(`option[value="${state.sort.key}"]`);
+    sort.value = opt ? state.sort.key : 'status';
+  }
+  updateSortDirIcon();
+}
+
+function updateSortDirIcon() {
+  const icon = $('#sortDirIcon');
+  if (!icon) return;
+  const asc = state.sort.dir === 'asc';
+  icon.className = `fa-solid ${asc ? 'fa-arrow-down-short-wide' : 'fa-arrow-up-wide-short'} text-xs`;
+  const btn = $('#sortDirBtn');
+  if (btn) btn.title = asc ? 'Ascending — click to reverse' : 'Descending — click to reverse';
 }
 
 function renderHeader() {
@@ -344,9 +382,11 @@ function renderHeader() {
     <header class="sticky top-0 z-30 bg-white/85 dark:bg-slate-900/85 backdrop-blur-xl border-b border-slate-200 dark:border-slate-800">
       <div class="max-w-[1600px] mx-auto px-4 h-16 flex items-center gap-3">
         <div class="flex items-center gap-3 min-w-0">
+        <a href="./index.html" class="flex items-center gap-2">
           <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-indigo-500 via-indigo-600 to-sky-500 flex items-center justify-center text-white shadow-lg shadow-indigo-500/30 flex-none">
             <i class="fa-solid fa-graduation-cap text-lg"></i>
           </div>
+          </a>
           <div class="min-w-0">
             <h1 class="font-bold text-sm sm:text-base leading-tight truncate">Germany Master's Tracker</h1>
             <div class="text-[11px] text-slate-500 dark:text-slate-400 flex items-center gap-1.5">
@@ -378,7 +418,6 @@ function renderHeader() {
             <span class="text-xs font-bold text-red-700 dark:text-red-300">${inel}</span>
             <span class="text-[10px] text-red-600 dark:text-red-400 font-medium">ineligible</span>
           </div>
-          <!-- Save status badge -->
           <div id="saveStatus" class="hidden sm:flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 text-[10px] font-semibold text-slate-600 dark:text-slate-400 cursor-help">
             <i class="fa-solid fa-floppy-disk text-emerald-500 text-[10px]"></i>
             <span>Saved</span>
@@ -444,8 +483,12 @@ function renderToolbar() {
         <option value="uni">Sort: University</option>
         <option value="prog">Sort: Programme</option>
         <option value="ielts">Sort: IELTS</option>
+        <option value="grade">Sort: Grade</option>
         <option value="method">Sort: Method</option>
       </select>
+      <button id="sortDirBtn" class="w-9 h-9 rounded-lg border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 flex items-center justify-center transition-colors" title="Toggle sort direction">
+        <i id="sortDirIcon" class="fa-solid fa-arrow-down-short-wide text-xs"></i>
+      </button>
       <div class="ml-auto flex gap-1.5 flex-wrap">
         <button id="addBtn" class="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-semibold rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white shadow-sm shadow-indigo-500/30 transition-colors">
           <i class="fa-solid fa-plus text-[10px]"></i>Add
@@ -460,7 +503,7 @@ function renderToolbar() {
           <i class="fa-solid fa-upload text-xs"></i>
         </button>
         <input id="importFile" type="file" accept="application/json" class="hidden" />
-        <button id="clearStorageBtn" class="w-9 h-9 rounded-lg border border-slate-200 dark:border-slate-700 hover:bg-amber-50 dark:hover:bg-amber-900/30 text-slate-500 dark:text-slate-400 hover:text-amber-700 dark:hover:text-amber-400 flex items-center justify-center transition-colors" title="Clear browser data (keeps current view)">
+        <button id="clearStorageBtn" class="w-9 h-9 rounded-lg border border-slate-200 dark:border-slate-700 hover:bg-amber-50 dark:hover:bg-amber-900/30 text-slate-500 dark:text-slate-400 hover:text-amber-700 dark:hover:text-amber-400 flex items-center justify-center transition-colors" title="Clear browser data">
           <i class="fa-solid fa-broom text-xs"></i>
         </button>
         <button id="resetBtn" class="w-9 h-9 rounded-lg border border-red-200 dark:border-red-800 text-red-600 dark:text-red-400 hover:bg-red-50 dark:hover:bg-red-900/30 flex items-center justify-center transition-colors" title="Reset to seed data">
@@ -499,9 +542,10 @@ function renderContent() {
   if (countEl) {
     const total = state.records.length;
     const shown = list.length;
-    countEl.innerHTML = shown === total
-      ? `<i class="fa-solid fa-layer-group text-[10px]"></i>Showing all <b class="text-slate-900 dark:text-white">${total}</b> programmes`
-      : `<i class="fa-solid fa-filter text-[10px]"></i>Showing <b class="text-slate-900 dark:text-white">${shown}</b> of ${total} programmes`;
+    const bits = [];
+    if (shown !== total) bits.push(`<b class="text-slate-900 dark:text-white">${shown}</b> of ${total}`);
+    else bits.push(`all <b class="text-slate-900 dark:text-white">${total}</b>`);
+    countEl.innerHTML = `<i class="fa-solid fa-${shown !== total ? 'filter' : 'layer-group'} text-[10px]"></i>Showing ${bits[0]} programmes`;
   }
   if (!list.length) {
     el.innerHTML = `
@@ -523,17 +567,12 @@ function renderCards(list) {
     const dcls = dateColor(r.deadlineDate);
     const di = dateIcon(r.deadlineDate);
     const pill = daysPill(r.deadlineDate);
-    const primaryPortal = r.primaryApplicationPortalUrl
-      ? portalChip(r.primaryApplicationPortalUrl, portalName(r))
-      : '';
-    const secondPortal = r.universityPortalUrlSecondStageIfSeparate
-      ? portalChip(r.universityPortalUrlSecondStageIfSeparate, hostLabel(r.universityPortalUrlSecondStageIfSeparate))
-      : '';
+    const primaryPortal = r.primaryApplicationPortalUrl ? portalChip(r.primaryApplicationPortalUrl, portalName(r)) : '';
+    const secondPortal = r.universityPortalUrlSecondStageIfSeparate ? portalChip(r.universityPortalUrlSecondStageIfSeparate, hostLabel(r.universityPortalUrlSecondStageIfSeparate)) : '';
 
     return `
       <article data-id="${esc(r._id)}" class="card-anim group relative bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 shadow-sm hover:shadow-xl hover:border-slate-300 dark:hover:border-slate-700 transition-all duration-200 cursor-pointer overflow-hidden" style="animation-delay:${Math.min(idx * 8, 120)}ms">
         <div class="absolute left-0 top-0 bottom-0 w-1 ${st.dot}"></div>
-
         <div class="px-4 pt-4 pb-3">
           <div class="flex items-center justify-between gap-2 mb-3">
             <div class="flex items-center gap-2 min-w-0">${statusBadge(r._status)}</div>
@@ -546,18 +585,15 @@ function renderCards(list) {
               </button>
             </div>
           </div>
-
           <div class="mb-3">
             <div class="text-[11px] font-semibold text-slate-500 dark:text-slate-400 mb-0.5 line-clamp-2 leading-tight">${esc(r.university || '—')}</div>
             <h3 class="text-base font-bold leading-snug line-clamp-2 text-slate-900 dark:text-white">${esc(r.programmeTrack || '—')}</h3>
           </div>
-
           <div class="flex flex-wrap items-center gap-1.5 mb-3">
             ${methodBadge(r._method)}
             ${primaryPortal}
             ${secondPortal}
           </div>
-
           <div class="flex items-center justify-between gap-2 pb-3 mb-3 border-b border-slate-100 dark:border-slate-800">
             <span class="inline-flex items-center gap-1.5 text-xs font-semibold ${dcls}">
               <i class="fa-solid ${di} text-[10px]"></i>
@@ -565,7 +601,6 @@ function renderCards(list) {
             </span>
             ${pill ? `<span class="px-1.5 py-0.5 rounded text-[10px] font-bold ${pill.cls}">${pill.text}</span>` : ''}
           </div>
-
           <div class="grid grid-cols-2 gap-x-4 gap-y-1.5 text-xs">
             <div class="flex items-center gap-1.5 min-w-0">
               <i class="fa-solid fa-language text-slate-400 text-[10px] w-3 flex-none"></i>
@@ -589,7 +624,6 @@ function renderCards(list) {
             </div>
           </div>
         </div>
-
         ${r.nextActionFromSource ? `
           <div class="px-4 py-2.5 border-t border-slate-100 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-800/30">
             <div class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed line-clamp-2">
@@ -891,14 +925,12 @@ function openDetail(record) {
         <h3 class="text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-2 flex items-center gap-2">
           <i class="fa-solid fa-link text-indigo-500"></i>Application Portals
         </h3>
-
         ${record.primaryApplicationPortalUrl || record.universityPortalUrlSecondStageIfSeparate ? `
           <div class="flex flex-wrap gap-2 mb-3">
             ${linkBtn(record.primaryApplicationPortalUrl, portalName(record) + ' — primary portal')}
             ${linkBtn(record.universityPortalUrlSecondStageIfSeparate, hostLabel(record.universityPortalUrlSecondStageIfSeparate) + ' — second stage')}
           </div>
         ` : ''}
-
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
           ${field('Portal system', record.portalSystem, { icon: 'fa-globe' })}
           ${field('uni-assist / VPD route', record.uniAssistVpdRoute, { icon: 'fa-file-shield' })}
@@ -989,6 +1021,12 @@ function wireEvents() {
   $('#sortSelect')?.addEventListener('change', e => {
     state.sort.key = e.target.value; state.sort.dir = 'asc'; saveState(); renderContent();
   });
+  $('#sortDirBtn')?.addEventListener('click', () => {
+    state.sort.dir = state.sort.dir === 'asc' ? 'desc' : 'asc';
+    saveState();
+    updateSortDirIcon();
+    renderContent();
+  });
 
   $$('[data-chip]').forEach(chip => {
     chip.addEventListener('click', () => {
@@ -1001,32 +1039,20 @@ function wireEvents() {
   });
 
   $('#addBtn')?.addEventListener('click', () => openEdit(null));
-
-  // Manual save
-  $('#saveBtn')?.addEventListener('click', () => {
-    const ok = saveState(false);
-    if (ok) refreshSaveIndicator();
-  });
-
-  // Clear browser storage only (does not touch current view)
+  $('#saveBtn')?.addEventListener('click', () => { const ok = saveState(false); if (ok) refreshSaveIndicator(); });
   $('#clearStorageBtn')?.addEventListener('click', () => {
-    if (!confirm('Clear saved data from browser storage?\n\nYour current view stays, but changes will NOT persist after reload. Use "Save now" afterwards to re-enable persistence.')) return;
+    if (!confirm('Clear saved data from browser storage?')) return;
     try {
       localStorage.removeItem(STORAGE_KEY);
       state.lastSavedAt = null;
       state.autoSaveEnabled = false;
       refreshSaveIndicator();
       toast('Browser storage cleared');
-    } catch (e) {
-      toast('Clear failed: ' + e.message, 'warn');
-    }
+    } catch (e) { toast('Clear failed: ' + e.message, 'warn'); }
   });
-
   $('#exportBtn')?.addEventListener('click', exportJSON);
   $('#importBtn')?.addEventListener('click', () => $('#importFile')?.click());
-  $('#importFile')?.addEventListener('change', e => {
-    if (e.target.files?.[0]) { importJSON(e.target.files[0]); e.target.value = ''; }
-  });
+  $('#importFile')?.addEventListener('change', e => { if (e.target.files?.[0]) { importJSON(e.target.files[0]); e.target.value = ''; } });
   $('#resetBtn')?.addEventListener('click', resetAll);
 
   $('#saveEdit')?.addEventListener('click', saveEdit);
@@ -1059,18 +1085,12 @@ function wireEvents() {
       const actEl = e.target.closest('[data-act]');
       if (actEl) {
         const act = actEl.dataset.act;
-        if (act === 'edit') {
-          e.stopPropagation();
-          openEdit(state.records.find(r => r._id === id));
-          return;
-        }
+        if (act === 'edit') { e.stopPropagation(); openEdit(state.records.find(r => r._id === id)); return; }
         if (act === 'delete') {
           e.stopPropagation();
           if (confirm('Delete this programme?')) {
             state.records = state.records.filter(r => r._id !== id);
-            saveState();
-            renderApp();
-            toast('Programme deleted');
+            saveState(); renderApp(); toast('Programme deleted');
           }
           return;
         }
@@ -1085,18 +1105,11 @@ function wireEvents() {
 /* Export / import / reset                                             */
 /* ------------------------------------------------------------------ */
 function exportJSON() {
-  const blob = new Blob([JSON.stringify({
-    exportedAt: new Date().toISOString(),
-    records: state.records,
-    sort: state.sort
-  }, null, 2)], { type: 'application/json' });
+  const blob = new Blob([JSON.stringify({ exportedAt: new Date().toISOString(), records: state.records, sort: state.sort }, null, 2)], { type: 'application/json' });
   const url = URL.createObjectURL(blob);
   const a = document.createElement('a');
-  a.href = url;
-  a.download = `germany-masters-${isoToday()}.json`;
-  document.body.appendChild(a);
-  a.click();
-  a.remove();
+  a.href = url; a.download = `germany-masters-${isoToday()}.json`;
+  document.body.appendChild(a); a.click(); a.remove();
   setTimeout(() => URL.revokeObjectURL(url), 1000);
   toast(`Exported ${state.records.length} programmes`);
 }
@@ -1113,14 +1126,12 @@ function importJSON(file) {
         _status: r._status || 'todo',
         _method: r._method || 'portal'
       }));
-      if (data.sort) state.sort = data.sort;
+      if (data.sort && SORT_KEYS.includes(data.sort.key)) state.sort = data.sort;
       state.autoSaveEnabled = true;
       saveState();
       renderApp();
       toast(`Imported ${state.records.length} programmes`);
-    } catch (e) {
-      toast('Invalid JSON file', 'warn');
-    }
+    } catch (e) { toast('Invalid JSON file', 'warn'); }
   };
   reader.readAsText(file);
 }
@@ -1144,9 +1155,7 @@ function initTheme() {
     const saved = localStorage.getItem(THEME_KEY);
     if (saved === 'dark') document.documentElement.classList.add('dark');
     else if (saved === 'light') document.documentElement.classList.remove('dark');
-    else if (window.matchMedia?.('(prefers-color-scheme: dark)').matches) {
-      document.documentElement.classList.add('dark');
-    }
+    else if (window.matchMedia?.('(prefers-color-scheme: dark)').matches) document.documentElement.classList.add('dark');
   } catch (e) { }
 }
 
@@ -1154,11 +1163,6 @@ function init() {
   initTheme();
   loadState();
   renderApp();
-  populateFilters();
-  const sortSel = $('#sortSelect');
-  if (sortSel) sortSel.value = state.sort.key;
-
-  // Refresh the "saved X ago" indicator every 30 seconds
   setInterval(refreshSaveIndicator, 30000);
 }
 
