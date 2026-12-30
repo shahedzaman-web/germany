@@ -532,92 +532,240 @@ function renderContent() {
   el.innerHTML = renderCards(list);
 }
 
+
 function renderCards(list) {
   const cards = list.map((r, idx) => {
     const st = STATUS[r._status] || STATUS.todo;
-    const dcls = dateColor(r.deadlineDate);
-    const di = dateIcon(r.deadlineDate);
-    const pill = daysPill(r.deadlineDate);
-    const primaryPortal = r.primaryApplicationPortalUrl ? portalChip(r.primaryApplicationPortalUrl, portalName(r)) : '';
-    const secondPortal = r.universityPortalUrlSecondStageIfSeparate ? portalChip(r.universityPortalUrlSecondStageIfSeparate, hostLabel(r.universityPortalUrlSecondStageIfSeparate)) : '';
-    const hasNote = r.note && String(r.note).trim().length > 0;
+    const deadlineText = fmtDate(r.deadlineDate);
+    const deadlineTone = dateColor(r.deadlineDate);
+    const deadlineIcon = dateIcon(r.deadlineDate);
+    const countdown = daysPill(r.deadlineDate);
+    const hasNote = Boolean(String(r.note || '').trim());
+    const nextAction = String(r.nextActionFromSource || '').trim();
+    const university = r.university || 'University not specified';
+    const programme = r.programmeTrack || 'Programme not specified';
+    const subject = r.subjectArea || r.degree || 'Master’s programme';
+
+    const primaryPortal = r.primaryApplicationPortalUrl
+      ? portalChip(r.primaryApplicationPortalUrl, portalName(r))
+      : '';
+    const secondPortal = r.universityPortalUrlSecondStageIfSeparate
+      ? portalChip(
+          r.universityPortalUrlSecondStageIfSeparate,
+          hostLabel(r.universityPortalUrlSecondStageIfSeparate)
+        )
+      : '';
+
+    const info = [
+      {
+        icon: 'fa-language',
+        label: 'English requirement',
+        value: ieltsBadge(r.englishLanguageRequirement)
+      },
+      {
+        icon: 'fa-comments',
+        label: 'Teaching language',
+        value: esc(r.languageOfInstruction || 'Not listed')
+      },
+      {
+        icon: 'fa-award',
+        label: 'Grade / selection',
+        value: esc(r.gradeSelectionCriteria || 'Not listed')
+      },
+      {
+        icon: 'fa-calendar-days',
+        label: 'Intake',
+        value: esc(r.intakeSemester || 'Not listed')
+      }
+    ];
 
     return `
-      <article data-id="${esc(r._id)}" class="card-anim group relative bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 shadow-sm hover:shadow-xl hover:border-slate-300 dark:hover:border-slate-700 transition-all duration-200 cursor-pointer overflow-hidden" style="animation-delay:${Math.min(idx * 8, 120)}ms">
-        <div class="absolute left-0 top-0 bottom-0 w-1 ${st.dot}"></div>
-        <div class="px-4 pt-4 pb-3">
-          <div class="flex items-center justify-between gap-2 mb-3">
-            <div class="flex items-center gap-2 min-w-0">${statusBadge(r._status)}</div>
-            <div class="flex items-center gap-1 opacity-0 group-hover:opacity-100 focus-within:opacity-100 transition-opacity">
-              <button data-act="edit" title="Edit" class="w-7 h-7 rounded-md hover:bg-indigo-50 dark:hover:bg-indigo-900/30 text-slate-400 hover:text-indigo-600 dark:hover:text-indigo-400 flex items-center justify-center transition-colors">
-                <i class="fa-solid fa-pen text-[10px]"></i>
-              </button>
-              <button data-act="delete" title="Delete" class="w-7 h-7 rounded-md hover:bg-red-50 dark:hover:bg-red-900/30 text-slate-400 hover:text-red-600 dark:hover:text-red-400 flex items-center justify-center transition-colors">
-                <i class="fa-solid fa-trash text-[10px]"></i>
-              </button>
+      <article
+        data-id="${esc(r._id)}"
+        tabindex="0"
+        role="group"
+        aria-label="${esc(`${programme} at ${university}. Press Enter to view details.`)}"
+        class="group relative flex h-full min-h-[390px] flex-col overflow-hidden
+          rounded-2xl border border-l-4 ${st.border} border-slate-200/90
+          bg-white shadow-sm transition-all duration-200
+          hover:-translate-y-0.5 hover:border-indigo-300 hover:shadow-lg
+          focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500
+          focus-visible:ring-offset-2 dark:border-slate-700 dark:bg-slate-900
+          dark:hover:border-indigo-700 dark:focus-visible:ring-offset-slate-950
+          cursor-pointer card-anim"
+        style="animation-delay:${Math.min(idx * 8, 120)}ms"
+      >
+        <div class="h-1 w-full ${st.dot} opacity-80"></div>
+
+        <div class="flex flex-1 flex-col p-4 sm:p-5">
+          <!-- Status and quick actions -->
+          <div class="mb-4 flex items-center justify-between gap-3">
+            <div class="flex min-w-0 flex-wrap items-center gap-2">
+              ${statusBadge(r._status)}
+              ${methodBadge(r._method)}
+            </div>
+            <div class="flex flex-none items-center gap-1">
+              <button
+                data-act="edit"
+                title="Edit application"
+                aria-label="Edit application"
+                class="flex h-8 w-8 items-center justify-center rounded-lg text-slate-400
+                  transition-colors hover:bg-indigo-50 hover:text-indigo-600
+                  dark:hover:bg-indigo-900/30 dark:hover:text-indigo-300"
+              ><i class="fa-solid fa-pen-to-square text-xs"></i></button>
+              <button
+                data-act="delete"
+                title="Delete application"
+                aria-label="Delete application"
+                class="flex h-8 w-8 items-center justify-center rounded-lg text-slate-400
+                  transition-colors hover:bg-red-50 hover:text-red-600
+                  dark:hover:bg-red-900/30 dark:hover:text-red-300"
+              ><i class="fa-solid fa-trash-can text-xs"></i></button>
             </div>
           </div>
-          <div class="mb-3">
-            <div class="text-[11px] font-semibold text-slate-500 dark:text-slate-400 mb-0.5 line-clamp-2 leading-tight">${esc(r.university || '—')}</div>
-            <h3 class="text-base font-bold leading-snug line-clamp-2 text-slate-900 dark:text-white">${esc(r.programmeTrack || '—')}</h3>
-          </div>
-          <div class="flex flex-wrap items-center gap-1.5 mb-3">
-            ${methodBadge(r._method)}
-            ${primaryPortal}
-            ${secondPortal}
-          </div>
-          <div class="flex items-center justify-between gap-2 pb-3 mb-3 border-b border-slate-100 dark:border-slate-800">
-            <span class="inline-flex items-center gap-1.5 text-xs font-semibold ${dcls}">
-              <i class="fa-solid ${di} text-[10px]"></i>
-              ${fmtDate(r.deadlineDate)}
-            </span>
-            ${pill ? `<span class="px-1.5 py-0.5 rounded text-[10px] font-bold ${pill.cls}">${pill.text}</span>` : ''}
-          </div>
-          <div class="grid grid-cols-2 gap-x-4 gap-y-1.5 text-xs">
-            <div class="flex items-center gap-1.5 min-w-0">
-              <i class="fa-solid fa-language text-slate-400 text-[10px] w-3 flex-none"></i>
-              <span class="text-slate-500 dark:text-slate-400 flex-none">IELTS</span>
-              <span class="truncate">${ieltsBadge(r.englishLanguageRequirement)}</span>
+
+          <!-- University and programme identity -->
+          <div class="mb-4 min-w-0">
+            <div class="mb-2 flex min-w-0 items-center gap-2.5">
+              <span class="flex h-9 w-9 flex-none items-center justify-center rounded-xl
+                bg-indigo-50 text-indigo-600 ring-1 ring-indigo-100
+                dark:bg-indigo-900/30 dark:text-indigo-300 dark:ring-indigo-800/60">
+                <i class="fa-solid fa-building-columns text-sm"></i>
+              </span>
+              <div class="min-w-0">
+                <p class="truncate text-xs font-semibold text-slate-600 dark:text-slate-300"
+                  title="${esc(university)}">${esc(university)}</p>
+                <p class="mt-0.5 truncate text-[10px] font-medium uppercase tracking-[0.12em]
+                  text-slate-400 dark:text-slate-500" title="${esc(subject)}">${esc(subject)}</p>
+              </div>
             </div>
-            <div class="flex items-center gap-1.5 min-w-0">
-              <i class="fa-solid fa-comment text-slate-400 text-[10px] w-3 flex-none"></i>
-              <span class="text-slate-500 dark:text-slate-400 flex-none">Lang</span>
-              <span class="font-medium truncate text-slate-700 dark:text-slate-200">${esc(r.languageOfInstruction || '—')}</span>
+            <h3 class="line-clamp-2 min-h-[3.25rem] text-[17px] font-bold leading-snug
+              tracking-tight text-slate-900 dark:text-white" title="${esc(programme)}">
+              ${esc(programme)}
+            </h3>
+            ${r.intakeSemester ? `
+              <div class="mt-2 inline-flex items-center gap-1.5 rounded-full
+                bg-slate-100 px-2.5 py-1 text-[10px] font-semibold text-slate-600
+                dark:bg-slate-800 dark:text-slate-300">
+                <i class="fa-solid fa-calendar-days text-[9px] text-slate-400"></i>
+                ${esc(r.intakeSemester)}
+              </div>
+            ` : ''}
+          </div>
+
+          <!-- Deadline highlight -->
+          <div class="mb-4 rounded-xl border border-slate-200 bg-slate-50/90 p-3.5
+            dark:border-slate-700 dark:bg-slate-800/60">
+            <div class="flex items-center justify-between gap-3">
+              <div class="flex min-w-0 items-center gap-3">
+                <span class="flex h-10 w-10 flex-none items-center justify-center rounded-xl
+                  bg-white text-slate-500 shadow-sm ring-1 ring-slate-200
+                  dark:bg-slate-700 dark:text-slate-300 dark:ring-slate-600">
+                  <i class="fa-solid ${deadlineIcon} ${deadlineTone} text-sm"></i>
+                </span>
+                <div class="min-w-0">
+                  <p class="text-[10px] font-bold uppercase tracking-[0.13em]
+                    text-slate-400 dark:text-slate-500">Application deadline</p>
+                  <p class="mt-0.5 truncate text-sm font-bold ${deadlineTone}"
+                    title="${esc(deadlineText)}">${esc(deadlineText)}</p>
+                </div>
+              </div>
+              ${countdown ? `
+                <span class="flex-none rounded-lg px-2.5 py-1.5 text-[10px]
+                  font-bold tabular-nums ${countdown.cls}">${esc(countdown.text)}</span>
+              ` : `
+                <span class="flex-none rounded-lg bg-slate-200/70 px-2.5 py-1.5
+                  text-[10px] font-semibold text-slate-500 dark:bg-slate-700
+                  dark:text-slate-300">Check date</span>
+              `}
             </div>
-            <div class="flex items-center gap-1.5 min-w-0">
-              <i class="fa-solid fa-award text-slate-400 text-[10px] w-3 flex-none"></i>
-              <span class="text-slate-500 dark:text-slate-400 flex-none">Grade</span>
-              <span class="font-medium truncate text-slate-700 dark:text-slate-200">${esc(r.gradeSelectionCriteria || '—')}</span>
+          </div>
+
+          <!-- Key requirements -->
+          <div class="mb-4">
+            <div class="mb-2.5 flex items-center justify-between">
+              <p class="text-[10px] font-bold uppercase tracking-[0.14em]
+                text-slate-400 dark:text-slate-500">Key requirements</p>
+              <i class="fa-solid fa-list-check text-xs text-slate-300 dark:text-slate-600"></i>
             </div>
-            <div class="flex items-center gap-1.5 min-w-0">
-              <i class="fa-solid fa-calendar-days text-slate-400 text-[10px] w-3 flex-none"></i>
-              <span class="text-slate-500 dark:text-slate-400 flex-none">Intake</span>
-              <span class="font-medium truncate text-slate-700 dark:text-slate-200">${esc(r.intakeSemester || '—')}</span>
+            <div class="grid grid-cols-2 gap-2">
+              ${info.map(item => `
+                <div class="min-w-0 rounded-xl border border-slate-100 bg-white p-2.5
+                  dark:border-slate-800 dark:bg-slate-800/50">
+                  <div class="mb-1.5 flex items-center gap-1.5">
+                    <i class="fa-solid ${item.icon} flex-none text-[10px] text-indigo-500"></i>
+                    <span class="truncate text-[10px] font-medium text-slate-400
+                      dark:text-slate-500">${item.label}</span>
+                  </div>
+                  <div class="line-clamp-2 break-words text-[11px] font-semibold
+                    leading-snug text-slate-700 dark:text-slate-200">
+                    ${item.value}
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+
+          <!-- Personal note -->
+          ${hasNote ? `
+            <div class="mb-3 rounded-xl border border-amber-200/80 bg-amber-50/70 p-3
+              dark:border-amber-800/50 dark:bg-amber-900/15">
+              <div class="mb-1 flex items-center gap-1.5 text-[10px] font-bold
+                uppercase tracking-wider text-amber-700 dark:text-amber-400">
+                <i class="fa-solid fa-note-sticky"></i>Your note
+              </div>
+              <p class="line-clamp-2 text-xs leading-relaxed text-amber-900
+                dark:text-amber-100">${esc(r.note)}</p>
+            </div>
+          ` : ''}
+
+          <!-- Next action -->
+          ${nextAction ? `
+            <div class="mb-3 flex gap-2.5 rounded-xl bg-indigo-50/80 p-3
+              dark:bg-indigo-950/30">
+              <span class="flex h-7 w-7 flex-none items-center justify-center rounded-lg
+                bg-indigo-100 text-indigo-600 dark:bg-indigo-900/70 dark:text-indigo-300">
+                <i class="fa-solid fa-arrow-right text-[10px]"></i>
+              </span>
+              <div class="min-w-0">
+                <p class="mb-0.5 text-[10px] font-bold uppercase tracking-wider
+                  text-indigo-600 dark:text-indigo-400">Next action</p>
+                <p class="line-clamp-2 text-xs font-medium leading-relaxed
+                  text-slate-700 dark:text-slate-200">${esc(nextAction)}</p>
+              </div>
+            </div>
+          ` : ''}
+
+          <!-- Portal links and detail affordance -->
+          <div class="mt-auto border-t border-slate-100 pt-3 dark:border-slate-800">
+            <div class="flex min-h-6 flex-wrap items-center gap-1.5">
+              ${primaryPortal || secondPortal
+                ? `${primaryPortal}${secondPortal}`
+                : `<span class="text-[10px] text-slate-400 dark:text-slate-500">
+                    <i class="fa-solid fa-link mr-1"></i>No portal link added
+                  </span>`}
+            </div>
+            <div class="mt-3 flex items-center justify-between gap-2">
+              <span class="text-[10px] font-medium text-slate-400 dark:text-slate-500">
+                ${esc(r._id || 'Programme record')}
+              </span>
+              <span class="inline-flex items-center gap-1.5 text-[11px] font-bold
+                text-indigo-600 transition-colors group-hover:text-indigo-700
+                dark:text-indigo-400 dark:group-hover:text-indigo-300">
+                View full details <i class="fa-solid fa-arrow-right text-[9px]"></i>
+              </span>
             </div>
           </div>
         </div>
-        ${hasNote ? `
-          <div class="mx-4 mb-3 px-3 py-2 rounded-lg bg-amber-50 dark:bg-amber-900/20 border border-amber-200 dark:border-amber-800/50">
-            <div class="flex items-start gap-2">
-              <i class="fa-solid fa-note-sticky text-amber-600 dark:text-amber-400 text-[11px] mt-0.5 flex-none"></i>
-              <div class="min-w-0 flex-1">
-                <div class="text-[9px] font-bold uppercase tracking-wider text-amber-700 dark:text-amber-400 mb-0.5">Note</div>
-                <div class="text-xs text-amber-900 dark:text-amber-100 leading-relaxed line-clamp-3">${esc(r.note)}</div>
-              </div>
-            </div>
-          </div>
-        ` : ''}
-        ${r.nextActionFromSource ? `
-          <div class="px-4 py-2.5 border-t border-slate-100 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-800/30">
-            <div class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed line-clamp-2">
-              <i class="fa-solid fa-arrow-right text-indigo-500 text-[9px] mr-1"></i>
-              <b class="text-slate-900 dark:text-white">Next:</b> ${esc(r.nextActionFromSource)}
-            </div>
-          </div>
-        ` : ''}
-      </article>`;
+      </article>
+    `;
   }).join('');
-  return `<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">${cards}</div>`;
+
+  return `
+    <div class="grid grid-cols-1 items-stretch gap-4 md:grid-cols-2 xl:gap-5 2xl:grid-cols-3">
+      ${cards}
+    </div>
+  `;
 }
 
 /* ---------------- modals ---------------- */
@@ -739,28 +887,89 @@ function renderEditModal() {
 
 function renderDetailModal() {
   return `
-    <div id="detailModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-900/60 backdrop-blur-sm">
-      <div class="modal-anim bg-white dark:bg-slate-900 rounded-2xl shadow-2xl max-w-3xl w-full max-h-[90vh] overflow-hidden border border-slate-200 dark:border-slate-800">
-        <div class="flex items-center justify-between px-6 py-4 border-b border-slate-200 dark:border-slate-800">
-          <h2 id="detailTitle" class="text-base font-bold flex items-center gap-2 min-w-0">
-            <i class="fa-solid fa-graduation-cap text-indigo-500 flex-none"></i>
-            <span class="truncate">Programme detail</span>
-          </h2>
-          <button id="detailCloseX" class="w-8 h-8 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 flex items-center justify-center text-slate-500 flex-none">
-            <i class="fa-solid fa-xmark"></i>
-          </button>
-        </div>
-        <div id="detailBody" class="p-6 overflow-y-auto max-h-[calc(90vh-140px)]"></div>
-        <div class="flex items-center justify-end gap-2 px-6 py-4 border-t border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-800/50">
-          <button id="detailClose" class="px-4 py-2 text-sm font-semibold rounded-lg border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">Close</button>
-          <button id="detailEdit" class="inline-flex items-center gap-1.5 px-4 py-2 text-sm font-semibold rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white shadow-sm shadow-indigo-500/30 transition-colors">
-            <i class="fa-solid fa-pen text-[10px]"></i>Edit
-          </button>
-        </div>
+    <div id="detailModal"
+      class="fixed inset-0 z-[60] hidden items-center justify-center
+      bg-slate-950/65 backdrop-blur-md p-0 sm:p-4 lg:p-6"
+      role="dialog" aria-modal="true" aria-labelledby="detailTitle">
+
+      <div class="modal-anim relative flex w-full max-w-5xl h-full max-h-[96vh]
+        sm:h-auto sm:max-h-[92vh] flex-col overflow-hidden
+        bg-slate-50 dark:bg-slate-950
+        sm:rounded-3xl border border-white/30 dark:border-slate-700
+        shadow-2xl shadow-slate-950/30">
+
+        <!-- Modal header -->
+        <header class="relative z-10 flex-none border-b border-slate-200
+          dark:border-slate-800 bg-white/95 dark:bg-slate-900/95
+          backdrop-blur-xl">
+          <div class="flex items-center justify-between gap-4 px-4 sm:px-6 py-3.5">
+            <div class="flex items-center gap-3 min-w-0">
+              <div class="w-10 h-10 rounded-xl bg-indigo-600 text-white
+                flex items-center justify-center shadow-lg shadow-indigo-600/20 flex-none">
+                <i class="fa-solid fa-graduation-cap text-base"></i>
+              </div>
+              <div class="min-w-0">
+                <div class="text-[10px] font-bold uppercase tracking-[.16em]
+                  text-indigo-600 dark:text-indigo-400">Programme record</div>
+                <h2 id="detailTitle" class="text-sm sm:text-base font-bold
+                  text-slate-900 dark:text-white truncate">
+                  Programme detail
+                </h2>
+              </div>
+            </div>
+
+            <div class="flex items-center gap-2 flex-none">
+              <button id="detailCloseX" type="button"
+                class="w-9 h-9 rounded-xl border border-slate-200 dark:border-slate-700
+                bg-white dark:bg-slate-800 text-slate-500 dark:text-slate-300
+                hover:bg-slate-100 dark:hover:bg-slate-700 hover:text-slate-900
+                dark:hover:text-white transition-colors"
+                title="Close details" aria-label="Close details">
+                <i class="fa-solid fa-xmark"></i>
+              </button>
+            </div>
+          </div>
+        </header>
+
+        <!-- Scrollable detail content -->
+        <main id="detailBody"
+          class="flex-1 min-h-0 overflow-y-auto overscroll-contain
+          px-4 py-5 sm:px-6 sm:py-6 lg:px-8
+          bg-slate-50 dark:bg-slate-950">
+        </main>
+
+        <!-- Sticky footer -->
+        <footer class="relative z-10 flex-none flex items-center justify-between gap-3
+          px-4 sm:px-6 py-3.5 border-t border-slate-200 dark:border-slate-800
+          bg-white/95 dark:bg-slate-900/95 backdrop-blur-xl">
+          <div class="hidden sm:flex items-center gap-2 text-[11px]
+            text-slate-400 dark:text-slate-500">
+            <i class="fa-solid fa-circle-info"></i>
+            <span>Review official sources before applying</span>
+          </div>
+          <div class="ml-auto flex items-center gap-2">
+            <button id="detailClose" type="button"
+              class="px-4 py-2.5 text-xs font-semibold rounded-xl
+              border border-slate-200 dark:border-slate-700
+              text-slate-600 dark:text-slate-300
+              hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">
+              Close
+            </button>
+            <button id="detailEdit" type="button"
+              class="inline-flex items-center gap-2 px-4 py-2.5 text-xs
+              font-semibold rounded-xl bg-indigo-600 hover:bg-indigo-700
+              text-white shadow-lg shadow-indigo-600/20 transition-all
+              hover:-translate-y-0.5">
+              <i class="fa-solid fa-pen-to-square text-[10px]"></i>
+              Edit programme
+            </button>
+          </div>
+        </footer>
       </div>
     </div>
   `;
 }
+
 
 function openEdit(record) {
   const modal = $('#editModal');
@@ -854,141 +1063,289 @@ function saveEdit() {
 function openDetail(record) {
   if (!record) return;
   const modal = $('#detailModal');
-  if (!modal) return;
+  const body = $('#detailBody');
+  if (!modal || !body) return;
+
   state.detailId = record._id;
-  $('#detailTitle').innerHTML = `<i class="fa-solid fa-graduation-cap text-indigo-500 flex-none"></i><span class="truncate">${esc(record.university)} — ${esc(record.programmeTrack)}</span>`;
+  $('#detailTitle').textContent = `${record.university || 'University'} — ${record.programmeTrack || 'Programme'}`;
 
-  const field = (label, val, opts = {}) => {
-    const { icon = '', full = false, html = false } = opts;
-    const content = (val && String(val).trim() && !/^—$/.test(String(val)))
-      ? (html ? val : esc(val))
-      : '<span class="text-slate-400">—</span>';
-    return `<div class="${full ? 'sm:col-span-2' : ''}">
-      <dt class="text-[10px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1 flex items-center gap-1.5">
-        ${icon ? `<i class="fa-solid ${icon} text-[9px]"></i>` : ''}${label}
-      </dt>
-      <dd class="text-xs text-slate-900 dark:text-slate-100 leading-relaxed">${content}</dd>
-    </div>`;
+  const present = value => value !== null && value !== undefined &&
+    String(value).trim() !== '' && String(value).trim() !== '—' &&
+    !/^tbd$/i.test(String(value).trim());
+
+  const safeUrl = value => {
+    if (!present(value)) return '';
+    try {
+      const parsed = new URL(String(value).trim());
+      return ['http:', 'https:'].includes(parsed.protocol) ? parsed.href : '';
+    } catch {
+      return '';
+    }
   };
 
-  const urlField = (label, url, icon) => {
-    if (!url) return '';
-    return `<div class="sm:col-span-2">
-      <dt class="text-[10px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1 flex items-center gap-1.5">
-        <i class="fa-solid ${icon} text-[9px]"></i>${label}
-      </dt>
-      <dd>
-        <a href="${esc(url)}" target="_blank" rel="noopener" class="inline-flex items-center gap-1.5 text-xs text-indigo-600 dark:text-indigo-400 hover:text-indigo-800 dark:hover:text-indigo-300 hover:underline break-all font-medium">
-          <i class="fa-solid fa-arrow-up-right-from-square text-[9px] flex-none"></i>
-          <span>${esc(url)}</span>
-        </a>
-      </dd>
-    </div>`;
+  const sectionTone = {
+    indigo: 'bg-indigo-50 dark:bg-indigo-900/25 text-indigo-600 dark:text-indigo-400',
+    amber: 'bg-amber-50 dark:bg-amber-900/25 text-amber-600 dark:text-amber-400'
   };
 
-  const linkBtn = (url, label) => {
-    if (!url) return '';
-    return `<a href="${esc(url)}" target="_blank" rel="noopener"
-      class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-semibold border border-indigo-200 dark:border-indigo-800 bg-indigo-50 dark:bg-indigo-900/30 text-indigo-700 dark:text-indigo-300 hover:bg-indigo-100 dark:hover:bg-indigo-900/60 transition-colors">
-      <i class="fa-solid fa-arrow-up-right-from-square text-[9px]"></i>
-      <span>${esc(label)}</span>
-    </a>`;
+  const section = (icon, title, subtitle, content, accent = 'indigo') => `
+    <section class="overflow-hidden rounded-2xl border border-slate-200
+      dark:border-slate-800 bg-white dark:bg-slate-900 shadow-sm">
+      <div class="flex items-center gap-3 px-4 sm:px-5 py-3.5
+        border-b border-slate-100 dark:border-slate-800">
+        <div class="w-9 h-9 rounded-xl flex items-center justify-center flex-none
+          ${sectionTone[accent] || sectionTone.indigo}">
+          <i class="fa-solid ${icon} text-sm"></i>
+        </div>
+        <div class="min-w-0">
+          <h3 class="text-sm font-bold text-slate-900 dark:text-white">${title}</h3>
+          ${subtitle ? `<p class="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">${subtitle}</p>` : ''}
+        </div>
+      </div>
+      <div class="p-4 sm:p-5">${content}</div>
+    </section>`;
+
+  const field = (label, value, icon = '', opts = {}) => {
+    const { full = false, emphasis = false, preserve = false } = opts;
+    const hasValue = present(value);
+    return `
+      <div class="${full ? 'sm:col-span-2' : ''} min-w-0 rounded-xl
+        border border-slate-100 dark:border-slate-800
+        bg-slate-50/80 dark:bg-slate-800/35 p-3.5">
+        <dt class="flex items-center gap-1.5 mb-2 text-[10px] font-bold
+          uppercase tracking-wider text-slate-400 dark:text-slate-500">
+          ${icon ? `<i class="fa-solid ${icon} text-indigo-500"></i>` : ''}
+          ${label}
+        </dt>
+        <dd class="${emphasis ? 'text-sm font-bold' : 'text-xs font-medium'}
+          text-slate-800 dark:text-slate-200 leading-relaxed
+          ${preserve ? 'whitespace-pre-wrap' : 'break-words'}">
+          ${hasValue ? esc(value) : '<span class="text-slate-400 dark:text-slate-600 font-normal">Not provided</span>'}
+        </dd>
+      </div>`;
   };
 
-  const hasNote = record.note && String(record.note).trim().length > 0;
+  const urlCard = (label, url, icon, description = '') => {
+    const href = safeUrl(url);
+    if (!href) return '';
+    let host = '';
+    try { host = new URL(href).hostname.replace(/^www\./, ''); } catch {}
+    return `
+      <a href="${esc(href)}" target="_blank" rel="noopener noreferrer"
+        class="group flex items-start gap-3 rounded-xl border border-slate-200
+        dark:border-slate-700 bg-white dark:bg-slate-800/70 p-3.5
+        hover:border-indigo-300 dark:hover:border-indigo-700
+        hover:bg-indigo-50/50 dark:hover:bg-indigo-900/15 transition-all min-w-0">
+        <span class="w-9 h-9 rounded-lg bg-indigo-50 dark:bg-indigo-900/40
+          text-indigo-600 dark:text-indigo-400 flex items-center justify-center flex-none">
+          <i class="fa-solid ${icon} text-xs"></i>
+        </span>
+        <span class="min-w-0 flex-1">
+          <span class="block text-xs font-bold text-slate-800 dark:text-slate-100
+            group-hover:text-indigo-700 dark:group-hover:text-indigo-300">${label}</span>
+          ${description ? `<span class="block mt-0.5 text-[10px] text-slate-500 dark:text-slate-400">${description}</span>` : ''}
+          <span class="block mt-1 text-[10px] text-slate-400 dark:text-slate-500 truncate">${esc(host)}</span>
+        </span>
+        <i class="fa-solid fa-arrow-up-right-from-square text-[10px]
+          text-slate-400 group-hover:text-indigo-500 mt-1 flex-none"></i>
+      </a>`;
+  };
 
-  $('#detailBody').innerHTML = `
-    <div class="space-y-5">
-      ${hasNote ? `
-        <div class="rounded-xl bg-amber-50 dark:bg-amber-900/20 border border-amber-200 dark:border-amber-800/50 p-3.5">
-          <div class="flex items-start gap-2.5">
-            <i class="fa-solid fa-note-sticky text-amber-600 dark:text-amber-400 text-sm mt-0.5 flex-none"></i>
-            <div class="min-w-0 flex-1">
-              <div class="text-[10px] font-bold uppercase tracking-wider text-amber-700 dark:text-amber-400 mb-1">Personal note</div>
-              <div class="text-sm text-amber-900 dark:text-amber-100 leading-relaxed whitespace-pre-wrap">${esc(record.note)}</div>
+  const deadlinePill = daysPill(record.deadlineDate);
+  const deadlineTone = dateColor(record.deadlineDate);
+  const deadlineText = fmtDate(record.deadlineDate);
+  const status = STATUS[record._status] || STATUS.todo;
+  const portalCards = [
+    urlCard('Primary application portal', record.primaryApplicationPortalUrl,
+      'fa-arrow-up-right-from-square', portalName(record)),
+    urlCard('Second-stage university portal', record.universityPortalUrlSecondStageIfSeparate,
+      'fa-building-columns', 'Separate university application stage'),
+    urlCard('Official programme page', record.officialProgrammeUrl,
+      'fa-graduation-cap', 'Programme information and admission rules'),
+    urlCard('Additional application link', record.additionalOfficialApplicationUrl,
+      'fa-file-lines', 'Additional official application resource')
+  ].filter(Boolean).join('');
+
+  const noteBlock = present(record.note) ? `
+    <div class="rounded-2xl border border-amber-200 dark:border-amber-800/60
+      bg-amber-50 dark:bg-amber-950/30 p-4 sm:p-5">
+      <div class="flex items-center gap-2 mb-2">
+        <span class="w-8 h-8 rounded-lg bg-amber-100 dark:bg-amber-900/50
+          text-amber-700 dark:text-amber-300 flex items-center justify-center">
+          <i class="fa-solid fa-note-sticky text-xs"></i>
+        </span>
+        <div>
+          <div class="text-xs font-bold text-amber-900 dark:text-amber-200">Personal note</div>
+          <div class="text-[10px] text-amber-700/70 dark:text-amber-400/70">Private tracker note</div>
+        </div>
+      </div>
+      <p class="text-xs sm:text-sm leading-relaxed text-amber-950
+        dark:text-amber-100 whitespace-pre-wrap">${esc(record.note)}</p>
+    </div>` : '';
+
+  const nextAction = present(record.nextActionFromSource) ? `
+    <div class="rounded-2xl border border-indigo-200 dark:border-indigo-800/60
+      bg-indigo-50/70 dark:bg-indigo-950/30 p-4 sm:p-5">
+      <div class="flex items-start gap-3">
+        <span class="w-9 h-9 rounded-xl bg-indigo-100 dark:bg-indigo-900/60
+          text-indigo-700 dark:text-indigo-300 flex items-center justify-center flex-none">
+          <i class="fa-solid fa-list-check text-sm"></i>
+        </span>
+        <div class="min-w-0">
+          <div class="text-[10px] font-bold uppercase tracking-wider
+            text-indigo-600 dark:text-indigo-400 mb-1">Recommended next action</div>
+          <p class="text-sm font-semibold leading-relaxed text-indigo-950
+            dark:text-indigo-100 whitespace-pre-wrap">${esc(record.nextActionFromSource)}</p>
+        </div>
+      </div>
+    </div>` : '';
+
+  body.innerHTML = `
+    <div class="max-w-4xl mx-auto space-y-4 sm:space-y-5">
+
+      <!-- Programme hero -->
+      <section class="relative overflow-hidden rounded-2xl bg-slate-900
+        dark:bg-indigo-950 text-white shadow-lg">
+        <div class="absolute -right-12 -top-16 w-56 h-56 rounded-full
+          bg-indigo-500/20 blur-2xl pointer-events-none"></div>
+        <div class="absolute right-20 -bottom-24 w-48 h-48 rounded-full
+          bg-sky-400/10 blur-2xl pointer-events-none"></div>
+        <div class="relative p-5 sm:p-6">
+          <div class="flex flex-wrap items-center gap-2 mb-4">
+            ${statusBadge(record._status)}
+            ${methodBadge(record._method)}
+            ${present(record.intakeSemester) ? `<span class="inline-flex items-center gap-1.5 rounded-lg bg-white/10 border border-white/10 px-2.5 py-1 text-[10px] font-semibold text-white/85"><i class="fa-solid fa-calendar-days text-[9px]"></i>${esc(record.intakeSemester)}</span>` : ''}
+          </div>
+
+          <div class="max-w-3xl">
+            <div class="text-xs font-semibold text-indigo-200/80 mb-2">
+              <i class="fa-solid fa-building-columns mr-1.5"></i>
+              ${esc(record.university || 'University not specified')}
+            </div>
+            <h1 class="text-xl sm:text-2xl lg:text-3xl font-extrabold
+              leading-tight tracking-tight text-white">
+              ${esc(record.programmeTrack || 'Programme not specified')}
+            </h1>
+            ${present(record.subjectArea) || present(record.degree) ? `
+              <p class="mt-2 text-xs sm:text-sm text-indigo-100/75">
+                ${present(record.degree) ? esc(record.degree) : ''}
+                ${present(record.degree) && present(record.subjectArea) ? ' · ' : ''}
+                ${present(record.subjectArea) ? esc(record.subjectArea) : ''}
+              </p>` : ''}
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 mt-5">
+            <div class="rounded-xl bg-white/10 border border-white/10 p-3">
+              <div class="text-[9px] font-bold uppercase tracking-wider text-indigo-200/70 mb-1">Application deadline</div>
+              <div class="text-sm font-bold ${deadlineTone}">${esc(deadlineText)}</div>
+              ${deadlinePill ? `<div class="mt-1.5 inline-flex rounded-md px-2 py-0.5 text-[9px] font-bold ${deadlinePill.cls}">${deadlinePill.text}</div>` : ''}
+            </div>
+            <div class="rounded-xl bg-white/10 border border-white/10 p-3">
+              <div class="text-[9px] font-bold uppercase tracking-wider text-indigo-200/70 mb-1">Application route</div>
+              <div class="text-sm font-bold text-white">${METHOD_LABEL[record._method] || 'Portal'}</div>
+              <div class="text-[10px] text-indigo-100/65 mt-1">${esc(record.portalSystem || 'Portal system not specified')}</div>
+            </div>
+            <div class="rounded-xl bg-white/10 border border-white/10 p-3">
+              <div class="text-[9px] font-bold uppercase tracking-wider text-indigo-200/70 mb-1">Verification</div>
+              <div class="text-sm font-bold text-white">${esc(record.verificationStatus || 'Not specified')}</div>
+              <div class="text-[10px] text-indigo-100/65 mt-1">${present(record.lastChecked) ? `Checked ${esc(record.lastChecked)}` : 'Check date not available'}</div>
             </div>
           </div>
         </div>
-      ` : ''}
+      </section>
 
-      <div>
-        <h3 class="text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-2 flex items-center gap-2">
-          <i class="fa-solid fa-circle-info text-indigo-500"></i>Overview
-        </h3>
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-          ${field('Status', statusBadge(record._status), { html: true })}
-          ${field('Application method', methodBadge(record._method), { html: true })}
-          ${field('Portal / system', record.portalSystem, { icon: 'fa-globe' })}
-          ${field('Intake', record.intakeSemester, { icon: 'fa-calendar-days' })}
-          ${field('Deadline', fmtDate(record.deadlineDate), { icon: 'fa-calendar' })}
-          ${field('Last checked', record.lastChecked, { icon: 'fa-clock-rotate-left' })}
-        </div>
-      </div>
+      ${nextAction}
+      ${noteBlock}
 
-      <div class="pt-5 border-t border-slate-200 dark:border-slate-800">
-        <h3 class="text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-2 flex items-center gap-2">
-          <i class="fa-solid fa-link text-indigo-500"></i>Application Portals
-        </h3>
-        ${record.primaryApplicationPortalUrl || record.universityPortalUrlSecondStageIfSeparate ? `
-          <div class="flex flex-wrap gap-2 mb-3">
-            ${linkBtn(record.primaryApplicationPortalUrl, portalName(record) + ' — primary portal')}
-            ${linkBtn(record.universityPortalUrlSecondStageIfSeparate, hostLabel(record.universityPortalUrlSecondStageIfSeparate) + ' — second stage')}
-          </div>
-        ` : ''}
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-          ${field('Portal system', record.portalSystem, { icon: 'fa-globe' })}
-          ${field('uni-assist / VPD route', record.uniAssistVpdRoute, { icon: 'fa-file-shield' })}
-          ${urlField('Primary application portal URL', record.primaryApplicationPortalUrl, 'fa-arrow-up-right-from-square')}
-          ${urlField('Second stage / university portal URL', record.universityPortalUrlSecondStageIfSeparate, 'fa-arrow-right-to-bracket')}
-          ${urlField('Official programme URL', record.officialProgrammeUrl, 'fa-graduation-cap')}
-          ${urlField('Additional application URL', record.additionalOfficialApplicationUrl, 'fa-file-lines')}
-          ${field('Verification status', record.verificationStatus, { full: true, icon: 'fa-shield-halved' })}
-          ${record.portalLinkNotesVerificationStatus ? `
-            <div class="sm:col-span-2">
-              <dt class="text-[10px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1 flex items-center gap-1.5">
-                <i class="fa-solid fa-circle-info text-[9px]"></i>Portal verification notes
-              </dt>
-              <dd class="text-xs text-slate-700 dark:text-slate-300 leading-relaxed bg-slate-50 dark:bg-slate-800/50 rounded-lg p-2.5">
-                ${esc(record.portalLinkNotesVerificationStatus)}
-              </dd>
-            </div>
-          ` : ''}
-        </div>
-      </div>
+      <!-- Application overview -->
+      ${section('fa-circle-info', 'Application overview', 'Status, intake and submission route', `
+        <dl class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5">
+          ${field('Application status', status.label, 'fa-circle-check', { emphasis: true })}
+          ${field('Application method', METHOD_LABEL[record._method] || record._method, 'fa-route')}
+          ${field('Portal / system', record.portalSystem, 'fa-globe')}
+          ${field('Intake semester', record.intakeSemester, 'fa-calendar-days')}
+          ${field('Deadline', deadlineText, 'fa-calendar', { emphasis: true })}
+          ${field('Last checked', record.lastChecked, 'fa-clock-rotate-left')}
+          ${field('Application status from source', record.applicationStatus, 'fa-clipboard-check')}
+          ${field('Source priority', record.sourcePriority, 'fa-flag')}
+          ${field('Record ID', record.recordId || record._id, 'fa-hashtag')}
+        </dl>
+      `)}
 
-      <div class="pt-5 border-t border-slate-200 dark:border-slate-800">
-        <h3 class="text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-2 flex items-center gap-2">
-          <i class="fa-solid fa-clipboard-check text-indigo-500"></i>Requirements
-        </h3>
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-          ${field('IELTS / English', record.englishLanguageRequirement, { icon: 'fa-language' })}
-          ${field('Language of instruction', record.languageOfInstruction, { icon: 'fa-comment' })}
-          ${field('Grade / selection', record.gradeSelectionCriteria, { icon: 'fa-award' })}
-          ${field('Fee / tuition', record.tuitionSemesterCosts, { icon: 'fa-euro-sign' })}
-          ${field('Academic requirement', record.subjectPrerequisitesCreditThresholds, { full: true, icon: 'fa-book' })}
-        </div>
-      </div>
+      <!-- Requirements -->
+      ${section('fa-clipboard-check', 'Admission requirements', 'Language, academic profile and selection criteria', `
+        <dl class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+          ${field('IELTS / English requirement', record.englishLanguageRequirement, 'fa-language', { emphasis: true })}
+          ${field('Language of instruction', record.languageOfInstruction, 'fa-comments')}
+          ${field('German language requirement', record.germanLanguageRequirement, 'fa-language')}
+          ${field('Grade / selection criteria', record.gradeSelectionCriteria, 'fa-award', { emphasis: true })}
+          ${field('Entry degree requirement', record.entryDegreeRequirement, 'fa-graduation-cap', { full: true })}
+          ${field('Subject prerequisites / credit thresholds', record.subjectPrerequisitesCreditThresholds, 'fa-book-open', { full: true, preserve: true })}
+          ${field('GRE / other tests', record.greOtherTests, 'fa-file-circle-check')}
+          ${field('Duration / ECTS', record.durationEcts, 'fa-hourglass-half')}
+          ${field('Candidate fit / relevance', record.candidateFitRelevance, 'fa-user-check', { full: true, preserve: true })}
+        </dl>
+      `)}
 
-      <div class="pt-5 border-t border-slate-200 dark:border-slate-800">
-        <h3 class="text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-2 flex items-center gap-2">
-          <i class="fa-solid fa-list-check text-indigo-500"></i>Notes
-        </h3>
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-          ${field('Next step', record.nextActionFromSource, { full: true, icon: 'fa-arrow-right' })}
-          ${field('Eligibility risks / caveats', record.eligibilityRisksKeyCaveats, { full: true, icon: 'fa-triangle-exclamation' })}
+      <!-- Application links -->
+      ${section('fa-link', 'Application portals & official links', 'Open the relevant university and application websites', `
+        ${portalCards ? `<div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">${portalCards}</div>` :
+          `<div class="rounded-xl border border-dashed border-slate-300 dark:border-slate-700
+            p-5 text-center text-xs text-slate-500 dark:text-slate-400">
+            <i class="fa-solid fa-link text-lg mb-2 block opacity-40"></i>
+            No portal URLs have been added to this record.
+          </div>`}
+        <dl class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 mt-3">
+          ${field('uni-assist / VPD route', record.uniAssistVpdRoute, 'fa-file-shield', { full: true, preserve: true })}
+          ${field('Portal verification notes', record.portalLinkNotesVerificationStatus, 'fa-shield-halved', { full: true, preserve: true })}
+        </dl>
+      `)}
+
+      <!-- Fees and costs -->
+      ${section('fa-euro-sign', 'Fees & study costs', 'Tuition, semester contribution and processing charges', `
+        <dl class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+          ${field('Tuition / semester costs', record.tuitionSemesterCosts, 'fa-euro-sign', { emphasis: true })}
+          ${field('Application processing fee', record.applicationProcessingFee, 'fa-receipt')}
+        </dl>
+      `)}
+
+      <!-- Documents and caveats -->
+      ${section('fa-folder-open', 'Documents & eligibility notes', 'Programme-specific documents and important caveats', `
+        <dl class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+          ${field('Programme-specific documents', record.programmeSpecificDocumentsListed, 'fa-file-lines', { full: true, preserve: true })}
+          ${field('Eligibility risks / caveats', record.eligibilityRisksKeyCaveats, 'fa-triangle-exclamation', { full: true, preserve: true })}
+          ${field('Original source status / notes', record.originalSourceStatusNotes, 'fa-bookmark', { full: true, preserve: true })}
+          ${field('Source record reference', record.sourceRecordIdS, 'fa-database')}
+        </dl>
+      `, 'amber')}
+
+      <!-- Next steps -->
+      ${section('fa-list-check', 'Action plan', 'What needs to happen next', `
+        <div class="rounded-xl border border-indigo-100 dark:border-indigo-900/60
+          bg-indigo-50/50 dark:bg-indigo-950/20 p-4">
+          <div class="text-[10px] font-bold uppercase tracking-wider
+            text-indigo-600 dark:text-indigo-400 mb-2">Next step</div>
+          <p class="text-sm leading-relaxed font-semibold text-slate-800
+            dark:text-slate-100 whitespace-pre-wrap">
+            ${present(record.nextActionFromSource) ? esc(record.nextActionFromSource) : 'No next action has been recorded.'}
+          </p>
         </div>
-      </div>
+      `)}
     </div>
   `;
 
   modal.classList.remove('hidden');
   modal.classList.add('flex');
+  document.body.classList.add('overflow-hidden');
+  $('#detailCloseX')?.focus();
 }
+
 function closeDetail() {
   const modal = $('#detailModal');
   if (!modal) return;
   modal.classList.add('hidden');
   modal.classList.remove('flex');
+  document.body.classList.remove('overflow-hidden');
   state.detailId = null;
 }
 
@@ -1095,6 +1452,14 @@ function wireEvents() {
       }
       if (e.target.closest('select, button, input, a')) return;
       openDetail(state.records.find(r => r._id === id));
+    });
+
+    content.addEventListener('keydown', e => {
+      const card = e.target.closest('[data-id]');
+      if (!card || e.target !== card || !['Enter', ' '].includes(e.key)) return;
+      e.preventDefault();
+      const record = state.records.find(r => r._id === card.dataset.id);
+      if (record) openDetail(record);
     });
   }
 }
