@@ -782,7 +782,7 @@ export const sheets = {
         "_excelRow": 19
       },
       {
-        "recordId": "P016",
+
         "university": "RPTU Kaiserslautern-Landau",
         "programmeTrack": "M.Sc. Advanced Quantum Physics",
         "subjectArea": "Physics",
@@ -3220,6 +3220,45 @@ export const sheets = {
         "universityPortalUrlSecondStageIfSeparate": null,
         "portalLinkNotesVerificationStatus": "Direct university application portal verified; VPD applicability is applicant/country-specific. Submit the Master's application through TUMonline. Check the current country-specific application instructions to determine whether a uni-assist VPD is required for the specific prior degree. Evidence: https://www.tum.de/en/studies/application/master/application-master/",
         "_excelRow": 80
+      }, {
+        "recordId": "P077",
+        "university": "University of Tübingen",
+        "programmeTrack": "M.Sc. Physik",
+        "subjectArea": "Astro/Particle",
+        "degree": "Master of Science (M.Sc.)",
+        "intakeSemester": "Summer 2027",
+        "deadlineDate": "2027-01-15",
+        "deadlineWindowApplicantGroup": "Non-EU applicants; Summer 2027 deadline 15 January",
+        "deadlineVerification": "Verified on official Tübingen programme page",
+        "applicationRoute": "Direct university portal",
+        "portalSystem": "ALMA/MoveON",
+        "uniAssistVpdRoute": "Not indicated in uploaded source; verify for non-EU applicants",
+        "entryDegreeRequirement": "BSc Physics/comparable; German grade 2.5 or better",
+        "subjectPrerequisitesCreditThresholds": "BSc Physics or comparable; demonstrate theoretical Physics, experimental Physics and laboratory practical knowledge relevant to Astrophysics and Particle Physics.",
+        "gradeSelectionCriteria": "Bachelor's degree in Physics or comparable, with German grade 2.5 or better (or international equivalent); knowledge in theoretical Physics, experimental Physics and laboratory practicals required.",
+        "languageOfInstruction": "English",
+        "englishLanguageRequirement": "English B2 CEFR; MOI/English-taught Bachelor's can be accepted as proof according to official information.",
+        "germanLanguageRequirement": "No German admission requirement stated for English-taught programme; basic German useful for daily life.",
+        "greOtherTests": "No additional test confirmed; check current regulations",
+        "durationEcts": "4 semesters; 120 ECTS.",
+        "tuitionSemesterCosts": "Not stated / verify",
+        "applicationProcessingFee": "Not stated / verify",
+        "programmeSpecificDocumentsListed": "Use the General Document Checklist sheet; confirm the programme-specific list in the current portal.",
+        "candidateFitRelevance": "Strong subject alignment with BSc Physics; formal credit thresholds, grade equivalence and language evidence must be checked.",
+        "sourcePriority": "Applied",
+        "applicationStatus": "Applied – result/status not stated in source",
+        "nextActionFromSource": "Already applied. Check application status; the 2.5 German-grade threshold is a major risk and the official conversion must be verified.",
+        "eligibilityRisksKeyCaveats": "Non-EU Summer deadline is 15 January. The German-grade threshold of 2.5 or better is a major risk; the user's 2.45/4.00 CGPA must be converted using the university's official method and must not be compared directly. Tuition applies to many non-EU students in Baden-Württemberg.",
+        "officialProgrammeUrl": "https://uni-tuebingen.de/en/faculties/faculty-of-science/departments/physics/studies/study-programs/msc-astro-and-particle-physics/",
+        "additionalOfficialApplicationUrl": "https://uni-tuebingen.de/en/study/finding-a-course/degree-programs-available/detail/course/astro-and-particle-physics-master/",
+        "verificationStatus": "Yes – official Tübingen Astro and Particle Physics pages checked",
+        "sourceRecordIdS": "46",
+        "originalSourceStatusNotes": "Original status: applied; Original note: Already applied",
+        "lastChecked": "2026-12-30",
+        "primaryApplicationPortalUrl": "https://alma.uni-tuebingen.de/",
+        "universityPortalUrlSecondStageIfSeparate": null,
+        "portalLinkNotesVerificationStatus": "Direct portal verified. ALMA is the University's Master's application portal. Evidence: https://uni-tuebingen.de/en/international/study-in-tuebingen/degree-seeking-students/application-and-admission-of-international-students/masters-courses/",
+        "_excelRow": 53
       }
     ]
   },
@@ -6815,6 +6854,19 @@ export const sheets = {
         "officialEvidenceApplicationGuidanceUrl": "https://www.tum.de/en/studies/application/master/application-master/",
         "checkedDate": "2026-12-30",
         "_excelRow": 80
+      }, {
+        "recordId": "P077",
+        "university": "University of Tübingen",
+        "programmeTrack": "M.Sc. Physik",
+        "applicationRoute": "Direct university portal",
+        "portalSystem": "ALMA/MoveON",
+        "primaryApplicationPortalUrl": "https://alma.uni-tuebingen.de/",
+        "universityPortalUrlSecondStageIfSeparate": null,
+        "portalRouteNotes": "ALMA is the University's Master's application portal.",
+        "linkVerificationStatus": "Direct portal verified",
+        "officialEvidenceApplicationGuidanceUrl": "https://uni-tuebingen.de/en/international/study-in-tuebingen/degree-seeking-students/application-and-admission-of-international-students/masters-courses/",
+        "checkedDate": "2026-12-30",
+        "_excelRow": 53
       }
     ]
   }
@@ -9860,6 +9912,45 @@ export const programmes = [
     "universityPortalUrlSecondStageIfSeparate": null,
     "portalLinkNotesVerificationStatus": "Direct university application portal verified; VPD applicability is applicant/country-specific. Submit the Master's application through TUMonline. Check the current country-specific application instructions to determine whether a uni-assist VPD is required for the specific prior degree. Evidence: https://www.tum.de/en/studies/application/master/application-master/",
     "_excelRow": 80
+  }, {
+    "recordId": "P077",
+    "university": "University of Tübingen",
+    "programmeTrack": "M.Sc. Physik",
+    "subjectArea": "Astro/Particle",
+    "degree": "Master of Science (M.Sc.)",
+    "intakeSemester": "Summer 2027",
+    "deadlineDate": "2027-01-15",
+    "deadlineWindowApplicantGroup": "Non-EU applicants; Summer 2027 deadline 15 January",
+    "deadlineVerification": "Verified on official Tübingen programme page",
+    "applicationRoute": "Direct university portal",
+    "portalSystem": "ALMA/MoveON",
+    "uniAssistVpdRoute": "Not indicated in uploaded source; verify for non-EU applicants",
+    "entryDegreeRequirement": "BSc Physics/comparable; German grade 2.5 or better",
+    "subjectPrerequisitesCreditThresholds": "BSc Physics or comparable; demonstrate theoretical Physics, experimental Physics and laboratory practical knowledge relevant to Astrophysics and Particle Physics.",
+    "gradeSelectionCriteria": "Bachelor's degree in Physics or comparable, with German grade 2.5 or better (or international equivalent); knowledge in theoretical Physics, experimental Physics and laboratory practicals required.",
+    "languageOfInstruction": "English",
+    "englishLanguageRequirement": "English B2 CEFR; MOI/English-taught Bachelor's can be accepted as proof according to official information.",
+    "germanLanguageRequirement": "No German admission requirement stated for English-taught programme; basic German useful for daily life.",
+    "greOtherTests": "No additional test confirmed; check current regulations",
+    "durationEcts": "4 semesters; 120 ECTS.",
+    "tuitionSemesterCosts": "Not stated / verify",
+    "applicationProcessingFee": "Not stated / verify",
+    "programmeSpecificDocumentsListed": "Use the General Document Checklist sheet; confirm the programme-specific list in the current portal.",
+    "candidateFitRelevance": "Strong subject alignment with BSc Physics; formal credit thresholds, grade equivalence and language evidence must be checked.",
+    "sourcePriority": "Applied",
+    "applicationStatus": "Applied – result/status not stated in source",
+    "nextActionFromSource": "Already applied. Check application status; the 2.5 German-grade threshold is a major risk and the official conversion must be verified.",
+    "eligibilityRisksKeyCaveats": "Non-EU Summer deadline is 15 January. The German-grade threshold of 2.5 or better is a major risk; the user's 2.45/4.00 CGPA must be converted using the university's official method and must not be compared directly. Tuition applies to many non-EU students in Baden-Württemberg.",
+    "officialProgrammeUrl": "https://uni-tuebingen.de/en/faculties/faculty-of-science/departments/physics/studies/study-programs/msc-astro-and-particle-physics/",
+    "additionalOfficialApplicationUrl": "https://uni-tuebingen.de/en/study/finding-a-course/degree-programs-available/detail/course/astro-and-particle-physics-master/",
+    "verificationStatus": "Yes – official Tübingen Astro and Particle Physics pages checked",
+    "sourceRecordIdS": "46",
+    "originalSourceStatusNotes": "Original status: applied; Original note: Already applied",
+    "lastChecked": "2026-12-30",
+    "primaryApplicationPortalUrl": "https://alma.uni-tuebingen.de/",
+    "universityPortalUrlSecondStageIfSeparate": null,
+    "portalLinkNotesVerificationStatus": "Direct portal verified. ALMA is the University's Master's application portal. Evidence: https://uni-tuebingen.de/en/international/study-in-tuebingen/degree-seeking-students/application-and-admission-of-international-students/masters-courses/",
+    "_excelRow": 53
   }
 ];
 
@@ -12759,7 +12850,7 @@ export const applicationPortalLinks = [
     "checkedDate": "2026-12-30",
     "_excelRow": 80
   },
-    {
+  {
     "recordId": "P077",
     "university": "University of Tübingen",
     "programmeTrack": "M.Sc. Physik",
