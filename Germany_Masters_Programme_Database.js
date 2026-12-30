@@ -20,6 +20,7 @@ export const metadata = {
   "snapshotDate": "2026-12-30",
   "candidateProfile": "B.Sc. (Honours) Physics, University of Chittagong; 2.45/4.00 CGPA; 148/160 institutional credits; proportional ECTS planning estimate 222 (not official); IELTS Academic 6.5.",
   "programmeRecordCount": 76,
+  "applicationPortalLinkRecordCount": 76,
   "sourceWorkbook": "Germany_Masters_Programme_Database_Consolidated.xlsx",
   "importantCaveat": "Deadline, tuition, entry requirements and language requirements can change. Use the verificationStatus and official URLs on each record; re-check before applying."
 };
@@ -28,7 +29,7 @@ export const sheets = {
   "programmesMaster": {
     "name": "Programmes Master",
     "title": "GERMANY MASTER'S PROGRAMME DATABASE – CONSOLIDATED",
-    "description": "76 distinct programme/track records | 30 Dec 2026 snapshot | duplicate entries merged, distinct degree tracks separated | see Verification Status before relying on a deadline",
+    "description": "76 distinct programme/track records | 30 Dec 2026 snapshot | duplicate entries consolidated | direct application portal links added in columns AI–AK and the Application Portal Links sheet",
     "headers": [
       {
         "key": "recordId",
@@ -165,6 +166,18 @@ export const sheets = {
       {
         "key": "lastChecked",
         "label": "Last checked"
+      },
+      {
+        "key": "primaryApplicationPortalUrl",
+        "label": "Primary Application Portal URL"
+      },
+      {
+        "key": "universityPortalUrlSecondStageIfSeparate",
+        "label": "University Portal URL (second stage / if separate)"
+      },
+      {
+        "key": "portalLinkNotesVerificationStatus",
+        "label": "Portal link notes / verification status"
       }
     ],
     "rows": [
@@ -203,6 +216,9 @@ export const sheets = {
         "sourceRecordIdS": "1",
         "originalSourceStatusNotes": "Original status: todo; Original note: Already applied? No.",
         "lastChecked": "2026-12-30",
+        "primaryApplicationPortalUrl": "https://www.tucan.tu-darmstadt.de/",
+        "universityPortalUrlSecondStageIfSeparate": null,
+        "portalLinkNotesVerificationStatus": "Direct portal verified. TUCaN direct application portal Evidence: https://www.tu-darmstadt.de/studieren/studieninteressierte/bewerbung_zulassung_tu/online_bewerbung/index.en.jsp",
         "_excelRow": 5
       },
       {
@@ -240,6 +256,9 @@ export const sheets = {
         "sourceRecordIdS": "2",
         "originalSourceStatusNotes": "Original status: todo; Original note: NOT in user's already-applied list",
         "lastChecked": "2026-12-30",
+        "primaryApplicationPortalUrl": "https://my.uni-assist.de/",
+        "universityPortalUrlSecondStageIfSeparate": "https://my.fu-berlin.de/",
+        "portalLinkNotesVerificationStatus": "Two-stage route; My assist and FU account portal listed. Submit the FU-specific VPD in My assist first; then continue in the FU Application and Enrollment Portal. Check the FU portal instructions before account creation. Evidence: https://www.fu-berlin.de/en/studium/bewerbung/bewerbungsportal/index.html",
         "_excelRow": 6
       },
       {
@@ -277,6 +296,9 @@ export const sheets = {
         "sourceRecordIdS": "3",
         "originalSourceStatusNotes": "Original status: todo; Original note: User has applied Cologne Physics only",
         "lastChecked": "Not independently checked",
+        "primaryApplicationPortalUrl": "https://my.uni-assist.de/",
+        "universityPortalUrlSecondStageIfSeparate": "https://klips2.uni-koeln.de/",
+        "portalLinkNotesVerificationStatus": "Two-stage route verified. Obtain the Cologne-specific VPD through My assist, then apply in KLIPS 2.0. External applicants create a base account. Evidence: https://wiso.uni-koeln.de/en/studies/application/master/application-portal-klips",
         "_excelRow": 7
       },
       {
@@ -314,6 +336,9 @@ export const sheets = {
         "sourceRecordIdS": "4",
         "originalSourceStatusNotes": "Original status: todo; Original note: Verify current intake route",
         "lastChecked": "Not independently checked",
+        "primaryApplicationPortalUrl": "https://agnes.hu-berlin.de/elsa/pages/login_hub.faces",
+        "universityPortalUrlSecondStageIfSeparate": null,
+        "portalLinkNotesVerificationStatus": "Direct portal verified. AGNES Bewerber:innen login. Create the applicant account before starting the application. Evidence: https://agnes.hu-berlin.de/elsa/pages/login_hub.faces",
         "_excelRow": 8
       },
       {
@@ -351,6 +376,9 @@ export const sheets = {
         "sourceRecordIdS": "5",
         "originalSourceStatusNotes": "Original status: todo; Original note: IELTS 6.5 > 6.0",
         "lastChecked": "2026-12-30",
+        "primaryApplicationPortalUrl": "https://my.uni-assist.de/",
+        "universityPortalUrlSecondStageIfSeparate": null,
+        "portalLinkNotesVerificationStatus": "My assist route verified for foreign Bachelor's. For a Bachelor's degree obtained abroad, BTU says Master's applications generally go through My assist; myBTU is for exceptions / applicants with German degrees. Evidence: https://www.b-tu.de/en/study/before-studying/application-admission-enrollment/master-degree-programmes",
         "_excelRow": 9
       },
       {
@@ -388,6 +416,9 @@ export const sheets = {
         "sourceRecordIdS": "6",
         "originalSourceStatusNotes": "Original status: todo; Original note: Top actionable option",
         "lastChecked": "2026-12-30",
+        "primaryApplicationPortalUrl": "https://my.uni-assist.de/",
+        "universityPortalUrlSecondStageIfSeparate": null,
+        "portalLinkNotesVerificationStatus": "My assist route verified. International applicants with foreign prior qualifications apply via uni-assist, according to Rostock's official instructions. Evidence: https://www.uni-rostock.de/en/study/international-students/degree-students/application-for-non-german-prospective-students-via-uni-assist/",
         "_excelRow": 10
       },
       {
@@ -425,6 +456,9 @@ export const sheets = {
         "sourceRecordIdS": "6",
         "originalSourceStatusNotes": "Original status: todo; Original note: Top actionable option",
         "lastChecked": "2026-12-30",
+        "primaryApplicationPortalUrl": "https://my.uni-assist.de/",
+        "universityPortalUrlSecondStageIfSeparate": null,
+        "portalLinkNotesVerificationStatus": "My assist route verified. International applicants with foreign prior qualifications apply via uni-assist, according to Rostock's official instructions. Evidence: https://www.uni-rostock.de/en/study/international-students/degree-students/application-for-non-german-prospective-students-via-uni-assist/",
         "_excelRow": 11
       },
       {
@@ -462,6 +496,9 @@ export const sheets = {
         "sourceRecordIdS": "7",
         "originalSourceStatusNotes": "Original status: todo; Original note: Joint with HS Emden/Leer",
         "lastChecked": "2026-12-30",
+        "primaryApplicationPortalUrl": "https://my.uni-assist.de/",
+        "universityPortalUrlSecondStageIfSeparate": null,
+        "portalLinkNotesVerificationStatus": "My assist route verified. Oldenburg directs international applicants with foreign prior education through uni-assist. Evidence: https://uol.de/en/study-in-oldenburg/application",
         "_excelRow": 12
       },
       {
@@ -499,6 +536,9 @@ export const sheets = {
         "sourceRecordIdS": "8; 63",
         "originalSourceStatusNotes": "Original status: todo; Original note: Merged source record 63 ('Physics/Quantum') as a duplicate label for this same M.Sc. Physics entry.",
         "lastChecked": "Not independently checked",
+        "primaryApplicationPortalUrl": "https://sim.uni-saarland.de/bewerbung",
+        "universityPortalUrlSecondStageIfSeparate": null,
+        "portalLinkNotesVerificationStatus": "Direct portal verified. SIM Saarland online application portal. Evidence: https://www.uni-saarland.de/en/study/programmes/master/physics.html",
         "_excelRow": 13
       },
       {
@@ -536,6 +576,9 @@ export const sheets = {
         "sourceRecordIdS": "9",
         "originalSourceStatusNotes": "Original status: todo; Original note: Very promising: direct TUCaN, no NC",
         "lastChecked": "2026-12-30",
+        "primaryApplicationPortalUrl": "https://www.tucan.tu-darmstadt.de/",
+        "universityPortalUrlSecondStageIfSeparate": null,
+        "portalLinkNotesVerificationStatus": "Direct portal verified. TUCaN is the direct application portal for TU Darmstadt. Evidence: https://www.tu-darmstadt.de/studieren/studieninteressierte/bewerbung_zulassung_tu/online_bewerbung/index.en.jsp",
         "_excelRow": 14
       },
       {
@@ -573,6 +616,9 @@ export const sheets = {
         "sourceRecordIdS": "10",
         "originalSourceStatusNotes": "Original status: todo; Original note: TOP NEW OPTION: direct portal, tuition-free, IELTS 5.5",
         "lastChecked": "2026-12-30",
+        "primaryApplicationPortalUrl": "https://jguinone.uni-mainz.de/qisserver/pages/cs/sys/portal/hisinOneStartPage.faces",
+        "universityPortalUrlSecondStageIfSeparate": null,
+        "portalLinkNotesVerificationStatus": "Direct portal verified; new system for SS 2027. JGU's new JGUin1 application portal is specified for applications from Summer Semester 2027. Evidence: https://info.jogustine.en.uni-mainz.de/applicants/",
         "_excelRow": 15
       },
       {
@@ -610,6 +656,9 @@ export const sheets = {
         "sourceRecordIdS": "11",
         "originalSourceStatusNotes": "Original status: todo; Original note: MSE EN accessible; verify materials prereqs",
         "lastChecked": "2026-12-30",
+        "primaryApplicationPortalUrl": "https://vibs.uni-augsburg.de/",
+        "universityPortalUrlSecondStageIfSeparate": null,
+        "portalLinkNotesVerificationStatus": "Direct portal verified. VIBS applicant portal; applicant registration is required. Evidence: https://www.uni-augsburg.de/en/studium/bewerbung/bewerbung/",
         "_excelRow": 16
       },
       {
@@ -647,6 +696,9 @@ export const sheets = {
         "sourceRecordIdS": "12",
         "originalSourceStatusNotes": "Original status: todo; Original note: TOP NEW WINTER OPTION: direct STiNE",
         "lastChecked": "2026-12-30",
+        "primaryApplicationPortalUrl": "https://www.stine.uni-hamburg.de/",
+        "universityPortalUrlSecondStageIfSeparate": null,
+        "portalLinkNotesVerificationStatus": "Direct portal verified. STiNE is the University of Hamburg's online application portal. It may be unavailable during scheduled maintenance. Evidence: https://www.uni-hamburg.de/en/campuscenter/bewerbung/master/online-bewerbung.html",
         "_excelRow": 17
       },
       {
@@ -684,6 +736,9 @@ export const sheets = {
         "sourceRecordIdS": "13",
         "originalSourceStatusNotes": "Original status: todo; Original note: TOP NEW WINTER OPTION: tuition-free, direct portal",
         "lastChecked": "Not independently checked",
+        "primaryApplicationPortalUrl": "https://www.gradschool.physics.uni-bonn.de/applying/applying-for-msc-university-of-bonn",
+        "universityPortalUrlSecondStageIfSeparate": null,
+        "portalLinkNotesVerificationStatus": "Programme application page; live form seasonal. Bonn Physics / Astrophysics M.Sc. uses the department's own online application procedure. The portal link is announced on this page and opens only a few weeks before the deadline. Evidence: https://www.gradschool.physics.uni-bonn.de/applying/applying-for-msc-university-of-bonn",
         "_excelRow": 18
       },
       {
@@ -721,6 +776,9 @@ export const sheets = {
         "sourceRecordIdS": "14",
         "originalSourceStatusNotes": "Original status: todo; Original note: TOP NEW WINTER OPTION: direct unisono",
         "lastChecked": "2026-12-30",
+        "primaryApplicationPortalUrl": "https://unisono.uni-siegen.de/qisserver/pages/cs/sys/portal/hisinoneStartPage.faces",
+        "universityPortalUrlSecondStageIfSeparate": null,
+        "portalLinkNotesVerificationStatus": "Direct portal verified. UNISONO online application portal; applicants create an account before submitting. Evidence: https://www.uni-siegen.de/en/studsek/online-services",
         "_excelRow": 19
       },
       {
@@ -758,6 +816,9 @@ export const sheets = {
         "sourceRecordIdS": "15",
         "originalSourceStatusNotes": "Original status: todo; Original note: STRONG NEW WINTER OPTION: conditional ≤30 ECTS",
         "lastChecked": "2026-12-30",
+        "primaryApplicationPortalUrl": "https://apply.physik.rptu.de/",
+        "universityPortalUrlSecondStageIfSeparate": null,
+        "portalLinkNotesVerificationStatus": "Direct programme portal verified. Dedicated international application platform for Advanced Quantum Physics. Evidence: https://apply.physik.rptu.de/",
         "_excelRow": 20
       },
       {
@@ -795,6 +856,9 @@ export const sheets = {
         "sourceRecordIdS": "16",
         "originalSourceStatusNotes": "Original status: todo; Original note: Strong Winter option: direct TUNE",
         "lastChecked": "2026-12-30",
+        "primaryApplicationPortalUrl": "https://tune.tuhh.de/",
+        "universityPortalUrlSecondStageIfSeparate": null,
+        "portalLinkNotesVerificationStatus": "Portal named in source; URL should be rechecked. TUHH TUNE applicant and campus-management portal. Confirm the current programme-specific route before submission. Evidence: https://www.tuhh.de/tuhh/en/studying",
         "_excelRow": 21
       },
       {
@@ -832,6 +896,9 @@ export const sheets = {
         "sourceRecordIdS": "17",
         "originalSourceStatusNotes": "Original status: todo; Original note: Intake & language suitability need checking",
         "lastChecked": "Not independently checked",
+        "primaryApplicationPortalUrl": "https://my.uni-assist.de/",
+        "universityPortalUrlSecondStageIfSeparate": null,
+        "portalLinkNotesVerificationStatus": "My assist route; programme-level portal link not separate. International applicants with foreign qualifications apply through uni-assist. Evidence: https://www.hs-emden-leer.de/en/current-students/degree-courses/all-study-programmes/translate-to-english-engineering-physics-msc",
         "_excelRow": 22
       },
       {
@@ -869,6 +936,9 @@ export const sheets = {
         "sourceRecordIdS": "18",
         "originalSourceStatusNotes": "Original status: todo; Original note: Strong option: Physics match, grade ≤3.0",
         "lastChecked": "2026-12-30",
+        "primaryApplicationPortalUrl": "https://my.uni-assist.de/",
+        "universityPortalUrlSecondStageIfSeparate": "https://digstu.hhu.de/",
+        "portalLinkNotesVerificationStatus": "Two-stage route; direct HHU portal identified. VPD / uni-assist first, followed by the HHU digital application portal (digstu / HISinOne). Verify programme-specific sequence in HHU instructions. Evidence: https://www.hhu.de/en/studies/application-and-enrolment/translate-to-english-bewerbungsportal",
         "_excelRow": 23
       },
       {
@@ -906,6 +976,9 @@ export const sheets = {
         "sourceRecordIdS": "19",
         "originalSourceStatusNotes": "Original status: todo; Original note: Strong Winter option: IELTS 6.5 exceeds 5.5",
         "lastChecked": "2026-12-30",
+        "primaryApplicationPortalUrl": "https://my.uni-assist.de/",
+        "universityPortalUrlSecondStageIfSeparate": null,
+        "portalLinkNotesVerificationStatus": "My assist route verified for non-EU applicants. For non-EU applicants with foreign qualifications, TU Dresden's general guidance directs applications through uni-assist; SELMA is for specified applicant categories. Evidence: https://tu-dresden.de/studium/vor-dem-studium/ressourcen/dateien/internationales/informationen-fuer-internationale-bewerber?lang=en",
         "_excelRow": 24
       },
       {
@@ -943,6 +1016,9 @@ export const sheets = {
         "sourceRecordIdS": "20",
         "originalSourceStatusNotes": "Original status: todo; Original note: Materials has no GRE note",
         "lastChecked": "Not independently checked",
+        "primaryApplicationPortalUrl": "https://my.uni-assist.de/",
+        "universityPortalUrlSecondStageIfSeparate": null,
+        "portalLinkNotesVerificationStatus": "My assist route from programme record; recheck course-specific instructions. Application route in the programme record is uni-assist; PAUL is not substituted for the Bangladesh/foreign-degree route. Evidence: https://www.uni-assist.de/en/",
         "_excelRow": 25
       },
       {
@@ -980,6 +1056,9 @@ export const sheets = {
         "sourceRecordIdS": "21",
         "originalSourceStatusNotes": "Original status: todo; Original note: Skip M.Sc. Physics unless fluent in German",
         "lastChecked": "Not independently checked",
+        "primaryApplicationPortalUrl": "https://my.uni-assist.de/",
+        "universityPortalUrlSecondStageIfSeparate": "https://puls.uni-potsdam.de/qisserver/pages/cs/sys/portal/hisinoneStartPage.faces?page=1&sessionlanguage=en",
+        "portalLinkNotesVerificationStatus": "Two-stage route; PULS direct portal verified. VPD via My assist first, followed by PULS if the programme's admission procedure requires it. Evidence: https://puls.uni-potsdam.de/qisserver/pages/cs/sys/portal/hisinoneStartPage.faces?page=1&sessionlanguage=en",
         "_excelRow": 26
       },
       {
@@ -1017,6 +1096,9 @@ export const sheets = {
         "sourceRecordIdS": "21",
         "originalSourceStatusNotes": "Original status: todo; Original note: Skip M.Sc. Physics unless fluent in German",
         "lastChecked": "2026-12-30",
+        "primaryApplicationPortalUrl": "https://my.uni-assist.de/",
+        "universityPortalUrlSecondStageIfSeparate": "https://puls.uni-potsdam.de/qisserver/pages/cs/sys/portal/hisinoneStartPage.faces?page=1&sessionlanguage=en",
+        "portalLinkNotesVerificationStatus": "Two-stage route; PULS direct portal verified. VPD via My assist first, followed by PULS if required by the Astrophysics programme. Evidence: https://puls.uni-potsdam.de/qisserver/pages/cs/sys/portal/hisinoneStartPage.faces?page=1&sessionlanguage=en",
         "_excelRow": 27
       },
       {
@@ -1054,6 +1136,9 @@ export const sheets = {
         "sourceRecordIdS": "22",
         "originalSourceStatusNotes": "Original status: todo; Original note: AFM explicitly accepts BSc Physics",
         "lastChecked": "2026-12-30",
+        "primaryApplicationPortalUrl": "https://my.uni-assist.de/",
+        "universityPortalUrlSecondStageIfSeparate": null,
+        "portalLinkNotesVerificationStatus": "Route requires programme-specific confirmation. The programme record allows uni-assist or EduApplication; the official international application guidance points most foreign applicants to uni-assist. Confirm Advanced Functional Materials route before paying. Evidence: https://www.tu-chemnitz.de/study-in-chemnitz/studium-in-chemnitz/bewerben.html.en",
         "_excelRow": 28
       },
       {
@@ -1091,6 +1176,9 @@ export const sheets = {
         "sourceRecordIdS": "23",
         "originalSourceStatusNotes": "Original status: todo; Original note: CSiS attractive Winter computational option",
         "lastChecked": "2026-12-30",
+        "primaryApplicationPortalUrl": "https://my.uni-assist.de/",
+        "universityPortalUrlSecondStageIfSeparate": null,
+        "portalLinkNotesVerificationStatus": "My assist route from programme record. The source record specifies uni-assist for this programme. Evidence: https://www.uni-assist.de/en/",
         "_excelRow": 29
       },
       {
@@ -1128,6 +1216,9 @@ export const sheets = {
         "sourceRecordIdS": "24",
         "originalSourceStatusNotes": "Original status: todo; Original note: Grade/selection and non-EU tuition are obstacles",
         "lastChecked": "Not independently checked",
+        "primaryApplicationPortalUrl": "https://campus.uni-stuttgart.de/",
+        "universityPortalUrlSecondStageIfSeparate": null,
+        "portalLinkNotesVerificationStatus": "Direct portal verified. C@MPUS is the mandatory online application system for all University of Stuttgart applicants. Evidence: https://www.uni-stuttgart.de/en/study/application/online/",
         "_excelRow": 30
       },
       {
@@ -1165,6 +1256,9 @@ export const sheets = {
         "sourceRecordIdS": "25",
         "originalSourceStatusNotes": "Original status: todo; Original note: Electronics/EE prerequisites may be gaps",
         "lastChecked": "Not independently checked",
+        "primaryApplicationPortalUrl": "https://sim.uni-saarland.de/bewerbung",
+        "universityPortalUrlSecondStageIfSeparate": null,
+        "portalLinkNotesVerificationStatus": "Direct portal verified. SIM Saarland online application portal. Evidence: https://www.uni-saarland.de/en/study/programmes/master/quantum-engineering.html",
         "_excelRow": 31
       },
       {
@@ -1202,6 +1296,9 @@ export const sheets = {
         "sourceRecordIdS": "26",
         "originalSourceStatusNotes": "Original status: todo; Original note: Competitive academic assessment",
         "lastChecked": "Not independently checked",
+        "primaryApplicationPortalUrl": "https://heico.uni-heidelberg.de/",
+        "universityPortalUrlSecondStageIfSeparate": null,
+        "portalLinkNotesVerificationStatus": "Portal identified; programme route should be checked. heiCO campus / application system. Confirm the Physics Master's programme's route and current admission statute on the official application page. Evidence: https://www.uni-heidelberg.de/en/study/application-enrolment",
         "_excelRow": 32
       },
       {
@@ -1239,6 +1336,9 @@ export const sheets = {
         "sourceRecordIdS": "27",
         "originalSourceStatusNotes": "Original status: todo; Original note: Earth science/geophysics coursework may be missing",
         "lastChecked": "Not independently checked",
+        "primaryApplicationPortalUrl": "https://www.uni-kiel.de/en/studium/application",
+        "universityPortalUrlSecondStageIfSeparate": null,
+        "portalLinkNotesVerificationStatus": "Official application guidance page; direct portal not confirmed. Official Kiel application and admission guidance. A programme-specific login destination was not independently verified in this pass. Evidence: https://www.uni-kiel.de/en/studium/application",
         "_excelRow": 33
       },
       {
@@ -1276,6 +1376,9 @@ export const sheets = {
         "sourceRecordIdS": "28",
         "originalSourceStatusNotes": "Original status: todo; Original note: Merged note from source record 57: an unverified social-list lead mentioned 'Photonics / Materials / Energy-related Physics'; no separate programme was established by the supplied source. Do not treat this as an additional degree.",
         "lastChecked": "Not independently checked",
+        "primaryApplicationPortalUrl": "https://campus.uni-freiburg.de/qisserver/pages/cs/sys/portal/subMenu.faces?navigationPosition=hisinoneapp_studi_no_login",
+        "universityPortalUrlSecondStageIfSeparate": null,
+        "portalLinkNotesVerificationStatus": "Direct portal verified. University of Freiburg HISinOne online application portal. Evidence: https://uni-freiburg.de/en/studies/applying/how-do-i-apply/index.html",
         "_excelRow": 34
       },
       {
@@ -1313,6 +1416,9 @@ export const sheets = {
         "sourceRecordIdS": "29",
         "originalSourceStatusNotes": "Original status: todo; Original note: Likely not eligible if 2.9 threshold applies",
         "lastChecked": "Not independently checked",
+        "primaryApplicationPortalUrl": "https://international.tu-dortmund.de/en/international-applicants/application/master/",
+        "universityPortalUrlSecondStageIfSeparate": null,
+        "portalLinkNotesVerificationStatus": "Official route page; exact submission portal depends on applicant group. Official Master's application route page for international applicants. Applicant category determines the portal and process; follow the relevant non-EU instructions on this page. Evidence: https://international.tu-dortmund.de/en/international-applicants/application/master/",
         "_excelRow": 35
       },
       {
@@ -1350,6 +1456,9 @@ export const sheets = {
         "sourceRecordIdS": "30",
         "originalSourceStatusNotes": "Original status: todo; Original note: Merged note from source record 57: the broad 'Photonics / Materials / Energy-related Physics' social-list wording was not a verified standalone programme.",
         "lastChecked": "Not independently checked",
+        "primaryApplicationPortalUrl": "https://campus.uni-freiburg.de/qisserver/pages/cs/sys/portal/subMenu.faces?navigationPosition=hisinoneapp_studi_no_login",
+        "universityPortalUrlSecondStageIfSeparate": null,
+        "portalLinkNotesVerificationStatus": "Direct portal verified. University of Freiburg HISinOne online application portal. Evidence: https://uni-freiburg.de/en/studies/applying/how-do-i-apply/index.html",
         "_excelRow": 36
       },
       {
@@ -1387,6 +1496,9 @@ export const sheets = {
         "sourceRecordIdS": "31",
         "originalSourceStatusNotes": "Original status: todo; Original note: Chemistry credit shortfall likely",
         "lastChecked": "Not independently checked",
+        "primaryApplicationPortalUrl": "https://www.stine.uni-hamburg.de/",
+        "universityPortalUrlSecondStageIfSeparate": null,
+        "portalLinkNotesVerificationStatus": "Direct portal verified. STiNE is the University of Hamburg's online application portal. Evidence: https://www.uni-hamburg.de/en/campuscenter/bewerbung/master/online-bewerbung.html",
         "_excelRow": 37
       },
       {
@@ -1424,6 +1536,9 @@ export const sheets = {
         "sourceRecordIdS": "32",
         "originalSourceStatusNotes": "Original status: todo; Original note: Skip German M.Sc. Physics",
         "lastChecked": "Not independently checked",
+        "primaryApplicationPortalUrl": "https://campusonline.uni-bayreuth.de/",
+        "universityPortalUrlSecondStageIfSeparate": null,
+        "portalLinkNotesVerificationStatus": "Direct portal identified; start from official application page if redirect fails. CAMPUSonline is the University of Bayreuth's direct application and enrolment portal. Evidence: https://www.studierendenkanzlei.uni-bayreuth.de/en/prospective-students/application-enrolment/index.html",
         "_excelRow": 38
       },
       {
@@ -1461,6 +1576,9 @@ export const sheets = {
         "sourceRecordIdS": "32",
         "originalSourceStatusNotes": "Original status: todo; Original note: Skip German M.Sc. Physics",
         "lastChecked": "2026-12-30",
+        "primaryApplicationPortalUrl": "https://campusonline.uni-bayreuth.de/",
+        "universityPortalUrlSecondStageIfSeparate": null,
+        "portalLinkNotesVerificationStatus": "Direct portal identified; start from official application page if redirect fails. CAMPUSonline is the University of Bayreuth's direct application and enrolment portal. Evidence: https://www.studierendenkanzlei.uni-bayreuth.de/en/prospective-students/application-enrolment/index.html",
         "_excelRow": 39
       },
       {
@@ -1498,6 +1616,9 @@ export const sheets = {
         "sourceRecordIdS": "33",
         "originalSourceStatusNotes": "Original status: todo; Original note: No standalone M.Sc. Photonics found",
         "lastChecked": "Not independently checked",
+        "primaryApplicationPortalUrl": "https://my.uni-assist.de/",
+        "universityPortalUrlSecondStageIfSeparate": "https://www.tu-ilmenau.de/apply",
+        "portalLinkNotesVerificationStatus": "Primary route My assist; second-step route needs course-specific check. The record indicates uni-assist plus university application information. Use My assist as the initial foreign-qualification route and confirm whether a later university portal step is required. Evidence: https://www.tu-ilmenau.de/en/study",
         "_excelRow": 40
       },
       {
@@ -1535,6 +1656,9 @@ export const sheets = {
         "sourceRecordIdS": "34",
         "originalSourceStatusNotes": "Original status: todo; Original note: Poor fit for pure Physics",
         "lastChecked": "Not independently checked",
+        "primaryApplicationPortalUrl": "https://my.uni-assist.de/",
+        "universityPortalUrlSecondStageIfSeparate": "https://www.ismll.uni-hildesheim.de/apply/",
+        "portalLinkNotesVerificationStatus": "Two-stage international route; programme system identified. International applicants first use uni-assist; after forwarding, the department provides login details for its Data Analytics / IML application system if required. Evidence: https://www.uni-hildesheim.de/en/international/incoming/international-prospective-students/",
         "_excelRow": 41
       },
       {
@@ -1572,6 +1696,9 @@ export const sheets = {
         "sourceRecordIdS": "35; 71",
         "originalSourceStatusNotes": "Original status: applied; Original note: Already applied",
         "lastChecked": "2026-12-30",
+        "primaryApplicationPortalUrl": "https://my.uni-assist.de/",
+        "universityPortalUrlSecondStageIfSeparate": null,
+        "portalLinkNotesVerificationStatus": "My assist route from programme record. The source record specifies uni-assist for the Physics Master's programme. Evidence: https://www.uni-kassel.de/uni/en/study/application-enrolment/application-and-admission",
         "_excelRow": 42
       },
       {
@@ -1609,6 +1736,9 @@ export const sheets = {
         "sourceRecordIdS": "36",
         "originalSourceStatusNotes": "Original status: applied; Original note: Already applied",
         "lastChecked": "2026-12-30",
+        "primaryApplicationPortalUrl": "https://my.uni-assist.de/",
+        "universityPortalUrlSecondStageIfSeparate": "https://klips2.uni-koeln.de/",
+        "portalLinkNotesVerificationStatus": "Two-stage route verified. Cologne-specific VPD through My assist first, then submit the Master's application in KLIPS 2.0. Evidence: https://physik.uni-koeln.de/studium-lehre/master-of-science/application",
         "_excelRow": 43
       },
       {
@@ -1646,6 +1776,9 @@ export const sheets = {
         "sourceRecordIdS": "37",
         "originalSourceStatusNotes": "Original status: ineligible; Original note: Profile: Physics relevant, but 2.45/4 may not convert",
         "lastChecked": "Not independently checked",
+        "primaryApplicationPortalUrl": "https://my.uni-assist.de/",
+        "universityPortalUrlSecondStageIfSeparate": null,
+        "portalLinkNotesVerificationStatus": "My assist route from programme record. Ulm's application route for this programme is uni-assist for the foreign degree. Evidence: https://www.uni-ulm.de/en/study/application-and-enrolment/masters-programmes/quantum-engineering/",
         "_excelRow": 44
       },
       {
@@ -1683,6 +1816,9 @@ export const sheets = {
         "sourceRecordIdS": "38",
         "originalSourceStatusNotes": "Original status: applied; Original note: Already applied",
         "lastChecked": "2026-12-30",
+        "primaryApplicationPortalUrl": "https://my.uni-assist.de/",
+        "universityPortalUrlSecondStageIfSeparate": "https://almaweb.uni-leipzig.de/",
+        "portalLinkNotesVerificationStatus": "Two-stage / check programme instructions after uni-assist. My assist first for the foreign degree; AlmaWeb is the university applicant portal where applicable after university-side processing. Evidence: https://www.uni-leipzig.de/en/studying/prospective-students/courses-of-study/degree-programme/course/show/physik-m-sc",
         "_excelRow": 45
       },
       {
@@ -1720,6 +1856,9 @@ export const sheets = {
         "sourceRecordIdS": "39",
         "originalSourceStatusNotes": "Original status: applied; Original note: Already applied",
         "lastChecked": "Not independently checked",
+        "primaryApplicationPortalUrl": "https://campus.lmu.de/",
+        "universityPortalUrlSecondStageIfSeparate": null,
+        "portalLinkNotesVerificationStatus": "Direct portal verified. campusLMU is the new LMU application and enrolment platform, launched for Summer Semester 2027. Evidence: https://www.lmu.de/en/study/degree-students/applications-for-admission/",
         "_excelRow": 46
       },
       {
@@ -1757,6 +1896,9 @@ export const sheets = {
         "sourceRecordIdS": "40",
         "originalSourceStatusNotes": "Original status: ineligible; Original note: Likely poor fit",
         "lastChecked": "Not independently checked",
+        "primaryApplicationPortalUrl": "https://almaweb.uni-leipzig.de/",
+        "universityPortalUrlSecondStageIfSeparate": null,
+        "portalLinkNotesVerificationStatus": "Direct portal identified. AlmaWeb is the Leipzig online application portal; check the programme's exact route and eligibility before applying. Evidence: https://almaweb.uni-leipzig.de/",
         "_excelRow": 47
       },
       {
@@ -1794,6 +1936,9 @@ export const sheets = {
         "sourceRecordIdS": "41",
         "originalSourceStatusNotes": "Original status: ineligible; Original note: Low priority",
         "lastChecked": "Not independently checked",
+        "primaryApplicationPortalUrl": "https://heico.uni-heidelberg.de/",
+        "universityPortalUrlSecondStageIfSeparate": null,
+        "portalLinkNotesVerificationStatus": "Portal identified; programme route should be checked. heiCO campus / application system. Confirm this special pathway's eligibility and exact process before applying. Evidence: https://www.uni-heidelberg.de/en/study/application-enrolment",
         "_excelRow": 48
       },
       {
@@ -1831,6 +1976,9 @@ export const sheets = {
         "sourceRecordIdS": "42",
         "originalSourceStatusNotes": "Original status: ineligible; Original note: Self-funded cost concern",
         "lastChecked": "Not independently checked",
+        "primaryApplicationPortalUrl": "https://fusion-ep.eu/application",
+        "universityPortalUrlSecondStageIfSeparate": null,
+        "portalLinkNotesVerificationStatus": "Consortium application page verified. Consortium-specific FUSION-EP application page. Evidence: https://fusion-ep.eu/application",
         "_excelRow": 49
       },
       {
@@ -1868,6 +2016,9 @@ export const sheets = {
         "sourceRecordIdS": "43",
         "originalSourceStatusNotes": "Original status: applied; Original note: Already applied",
         "lastChecked": "Not independently checked",
+        "primaryApplicationPortalUrl": "https://campus.lmu.de/",
+        "universityPortalUrlSecondStageIfSeparate": null,
+        "portalLinkNotesVerificationStatus": "Direct portal verified. campusLMU is the new LMU application and enrolment platform for Summer Semester 2027. Evidence: https://www.lmu.de/en/study/degree-students/applications-for-admission/",
         "_excelRow": 50
       },
       {
@@ -1905,6 +2056,9 @@ export const sheets = {
         "sourceRecordIdS": "44",
         "originalSourceStatusNotes": "Original status: ineligible; Original note: Likely weak: Biology credits",
         "lastChecked": "Not independently checked",
+        "primaryApplicationPortalUrl": "https://sim.uni-saarland.de/bewerbung",
+        "universityPortalUrlSecondStageIfSeparate": null,
+        "portalLinkNotesVerificationStatus": "Direct portal verified. SIM Saarland online application portal. Evidence: https://www.uni-saarland.de/en/study/programmes/master/biophysics.html",
         "_excelRow": 51
       },
       {
@@ -1942,6 +2096,9 @@ export const sheets = {
         "sourceRecordIdS": "45",
         "originalSourceStatusNotes": "Original status: applied; Original note: Merged note from source record 69: 'Physics/Biophysics/Computational' was a broad programme-area label, not a confirmed separate degree title; the known exact Bielefeld programme is Mathematical and Theoretical Physics.",
         "lastChecked": "Not independently checked",
+        "primaryApplicationPortalUrl": "https://www.uni-bielefeld.de/studium/studieninteressierte/bewerbung/master/",
+        "universityPortalUrlSecondStageIfSeparate": null,
+        "portalLinkNotesVerificationStatus": "Official application page; direct login not verified. Official Bielefeld Master's application route page. A stable applicant-login endpoint was not independently confirmed in this pass. Evidence: https://www.uni-bielefeld.de/studium/studieninteressierte/bewerbung/master/",
         "_excelRow": 52
       },
       {
@@ -1979,6 +2136,9 @@ export const sheets = {
         "sourceRecordIdS": "46",
         "originalSourceStatusNotes": "Original status: applied; Original note: Already applied",
         "lastChecked": "2026-12-30",
+        "primaryApplicationPortalUrl": "https://alma.uni-tuebingen.de/",
+        "universityPortalUrlSecondStageIfSeparate": null,
+        "portalLinkNotesVerificationStatus": "Direct portal verified. ALMA is the University's Master's application portal. Evidence: https://uni-tuebingen.de/en/international/study-in-tuebingen/degree-seeking-students/application-and-admission-of-international-students/masters-courses/",
         "_excelRow": 53
       },
       {
@@ -2016,6 +2176,9 @@ export const sheets = {
         "sourceRecordIdS": "47",
         "originalSourceStatusNotes": "Original status: ineligible; Original note: Likely weak: missing Biology",
         "lastChecked": "Not independently checked",
+        "primaryApplicationPortalUrl": "https://my.uni-assist.de/",
+        "universityPortalUrlSecondStageIfSeparate": null,
+        "portalLinkNotesVerificationStatus": "My assist route from programme record. The programme record specifies uni-assist for the foreign-degree route. Evidence: https://www.uni-assist.de/en/",
         "_excelRow": 54
       },
       {
@@ -2053,6 +2216,9 @@ export const sheets = {
         "sourceRecordIdS": "48",
         "originalSourceStatusNotes": "Original status: applied; Original note: Already applied",
         "lastChecked": "2026-12-30",
+        "primaryApplicationPortalUrl": "https://alma.uni-tuebingen.de/",
+        "universityPortalUrlSecondStageIfSeparate": null,
+        "portalLinkNotesVerificationStatus": "Direct portal verified. ALMA is the University's Master's application portal. Evidence: https://uni-tuebingen.de/en/international/study-in-tuebingen/degree-seeking-students/application-and-admission-of-international-students/masters-courses/",
         "_excelRow": 55
       },
       {
@@ -2090,6 +2256,9 @@ export const sheets = {
         "sourceRecordIdS": "49",
         "originalSourceStatusNotes": "Original status: applied; Original note: Already applied",
         "lastChecked": "2026-12-30",
+        "primaryApplicationPortalUrl": "https://moin.uni-bremen.de/scripts/mgrqispi.dll?APPNAME=CampusNet&ARGUMENTS=-N000000000000002,-N000285,-ABUZenStart&PRGNAME=EXTERNALPAGES",
+        "universityPortalUrlSecondStageIfSeparate": null,
+        "portalLinkNotesVerificationStatus": "Direct portal verified. MOIN is the University of Bremen's online application portal for Master's programmes. Evidence: https://moin.uni-bremen.de/scripts/mgrqispi.dll?APPNAME=CampusNet&ARGUMENTS=-N000000000000002,-N000285,-ABUZenStart&PRGNAME=EXTERNALPAGES",
         "_excelRow": 56
       },
       {
@@ -2127,6 +2296,9 @@ export const sheets = {
         "sourceRecordIdS": "50",
         "originalSourceStatusNotes": "Original status: todo; Original note: Overlap with #29 The uploaded record marked this as a duplicate, but it is a distinct university/programme title in this list and has therefore been retained. Retained as a separate Medical Physics degree; not a duplicate of TU Dortmund M.Sc. Physics.",
         "lastChecked": "Not independently checked",
+        "primaryApplicationPortalUrl": "https://international.tu-dortmund.de/en/international-applicants/application/master/",
+        "universityPortalUrlSecondStageIfSeparate": null,
+        "portalLinkNotesVerificationStatus": "Official route page; exact submission portal depends on applicant group. Official Master's application route page for international applicants; follow the non-EU/EEA procedure for the exact portal. Evidence: https://international.tu-dortmund.de/en/international-applicants/application/master/",
         "_excelRow": 57
       },
       {
@@ -2164,6 +2336,9 @@ export const sheets = {
         "sourceRecordIdS": "51",
         "originalSourceStatusNotes": "Original status: applied; Original note: Already applied",
         "lastChecked": "2026-12-30",
+        "primaryApplicationPortalUrl": "https://friedolin2.uni-jena.de/",
+        "universityPortalUrlSecondStageIfSeparate": null,
+        "portalLinkNotesVerificationStatus": "Direct portal verified. Friedolin 2.0 is Jena's external online application portal for Master's programmes. Evidence: https://www.uni-jena.de/en/10495/master-s-application",
         "_excelRow": 58
       },
       {
@@ -2201,6 +2376,9 @@ export const sheets = {
         "sourceRecordIdS": "52",
         "originalSourceStatusNotes": "Original status: applied; Original note: Already applied",
         "lastChecked": "Not independently checked",
+        "primaryApplicationPortalUrl": "https://my.uni-assist.de/",
+        "universityPortalUrlSecondStageIfSeparate": null,
+        "portalLinkNotesVerificationStatus": "My assist route from programme record. The source record specifies uni-assist for international applicants. Evidence: https://www.uni-assist.de/en/",
         "_excelRow": 59
       },
       {
@@ -2238,6 +2416,9 @@ export const sheets = {
         "sourceRecordIdS": "53",
         "originalSourceStatusNotes": "Original status: ineligible; Original note: Barrier: mandatory GRE",
         "lastChecked": "Not independently checked",
+        "primaryApplicationPortalUrl": "https://wuestudy.uni-wuerzburg.de/",
+        "universityPortalUrlSecondStageIfSeparate": null,
+        "portalLinkNotesVerificationStatus": "Direct portal verified. WueStudy is the university's applicant and student portal; registration is required to submit an application. Evidence: https://www.uni-wuerzburg.de/en/study/",
         "_excelRow": 60
       },
       {
@@ -2275,6 +2456,9 @@ export const sheets = {
         "sourceRecordIdS": "54",
         "originalSourceStatusNotes": "Original status: ineligible; Original note: Low priority / poor fit",
         "lastChecked": "Not independently checked",
+        "primaryApplicationPortalUrl": "https://my.uni-assist.de/",
+        "universityPortalUrlSecondStageIfSeparate": null,
+        "portalLinkNotesVerificationStatus": "My assist route from programme record. The source record specifies uni-assist for the foreign-degree route. Evidence: https://www.uni-assist.de/en/",
         "_excelRow": 61
       },
       {
@@ -2312,6 +2496,9 @@ export const sheets = {
         "sourceRecordIdS": "55",
         "originalSourceStatusNotes": "Original status: todo; Original note: Overlap with #4 The uploaded record marked this as a duplicate, but it is a distinct university/programme title in this list and has therefore been retained.",
         "lastChecked": "Not independently checked",
+        "primaryApplicationPortalUrl": "https://hio.ruhr-uni-bochum.de/",
+        "universityPortalUrlSecondStageIfSeparate": null,
+        "portalLinkNotesVerificationStatus": "Direct portal verified. RUB's new HIO application portal. Use the international Master's instructions; Physics is not listed as a faculty-only exception. Evidence: https://studium.ruhr-uni-bochum.de/en/internationals-application-masters-degree",
         "_excelRow": 62
       },
       {
@@ -2349,6 +2536,9 @@ export const sheets = {
         "sourceRecordIdS": "56",
         "originalSourceStatusNotes": "Original status: todo; Original note: Overlap with #5 The uploaded record marked this as a duplicate, but it is a distinct university/programme title in this list and has therefore been retained.",
         "lastChecked": "Not independently checked",
+        "primaryApplicationPortalUrl": "https://campo.fau.de/",
+        "universityPortalUrlSecondStageIfSeparate": null,
+        "portalLinkNotesVerificationStatus": "Direct portal identified; confirm degree-specific application sequence. campo is FAU's online application and campus-management portal. Evidence: https://www.fau.eu/education/",
         "_excelRow": 63
       },
       {
@@ -2386,6 +2576,9 @@ export const sheets = {
         "sourceRecordIdS": "58",
         "originalSourceStatusNotes": "Original status: ineligible; Original note: Weak fit / high barrier",
         "lastChecked": "Not independently checked",
+        "primaryApplicationPortalUrl": "https://my.uni-assist.de/",
+        "universityPortalUrlSecondStageIfSeparate": null,
+        "portalLinkNotesVerificationStatus": "My assist route verified. University of Koblenz requires foreign-degree applicants to use My assist; the university warns not to use its own portal as a substitute for uni-assist. Evidence: https://www.uni-koblenz.de/en/international-relations-office/incomings/degree-seeking-students/apply-now/application-via-uni-assist",
         "_excelRow": 64
       },
       {
@@ -2423,6 +2616,9 @@ export const sheets = {
         "sourceRecordIdS": "59",
         "originalSourceStatusNotes": "Original status: ineligible; Original note: Lower priority",
         "lastChecked": "Not independently checked",
+        "primaryApplicationPortalUrl": "https://campus.uni-stuttgart.de/",
+        "universityPortalUrlSecondStageIfSeparate": null,
+        "portalLinkNotesVerificationStatus": "Direct portal verified. C@MPUS is the mandatory online application portal for University of Stuttgart applicants. Evidence: https://www.uni-stuttgart.de/en/study/application/online/",
         "_excelRow": 65
       },
       {
@@ -2460,6 +2656,9 @@ export const sheets = {
         "sourceRecordIdS": "60",
         "originalSourceStatusNotes": "Original status: ineligible; Original note: Low probability due to grade",
         "lastChecked": "Not independently checked",
+        "primaryApplicationPortalUrl": "https://mss.rub.de/",
+        "universityPortalUrlSecondStageIfSeparate": null,
+        "portalLinkNotesVerificationStatus": "Faculty-specific portal route verified; central HIO not used for programme application. This programme is a faculty-managed application exception. Use the MSS/ICAMS website and its international applicant instructions rather than the general HIO portal. Evidence: https://studienangebot.ruhr-uni-bochum.de/en/materials-science-and-simulation/master-1-subject",
         "_excelRow": 66
       },
       {
@@ -2497,6 +2696,9 @@ export const sheets = {
         "sourceRecordIdS": "61",
         "originalSourceStatusNotes": "Original status: ineligible; Original note: Skip traditional M.Sc. Physics",
         "lastChecked": "Not independently checked",
+        "primaryApplicationPortalUrl": "https://my.uni-assist.de/",
+        "universityPortalUrlSecondStageIfSeparate": null,
+        "portalLinkNotesVerificationStatus": "My assist route from programme record; verify exact programme rule. The source record specifies uni-assist for international applicants. Evidence: https://www.uni-assist.de/en/",
         "_excelRow": 67
       },
       {
@@ -2534,6 +2736,9 @@ export const sheets = {
         "sourceRecordIdS": "61",
         "originalSourceStatusNotes": "Original status: ineligible; Original note: Skip traditional M.Sc. Physics",
         "lastChecked": "2026-12-30",
+        "primaryApplicationPortalUrl": "https://my.uni-assist.de/",
+        "universityPortalUrlSecondStageIfSeparate": null,
+        "portalLinkNotesVerificationStatus": "My assist route from programme record. The source record specifies uni-assist; the programme's GEOMAR page gives the programme-specific application instructions. Evidence: https://www.geomar.de/studieren/msc-climate-physics/how-to-apply",
         "_excelRow": 68
       },
       {
@@ -2571,6 +2776,9 @@ export const sheets = {
         "sourceRecordIdS": "62",
         "originalSourceStatusNotes": "Original status: ineligible; Original note: Barrier: mandatory GRE",
         "lastChecked": "Not independently checked",
+        "primaryApplicationPortalUrl": "https://ecampus.uni-goettingen.de/",
+        "universityPortalUrlSecondStageIfSeparate": null,
+        "portalLinkNotesVerificationStatus": "Portal identified; programme-specific route should be checked. eCampus is the University of Göttingen's online campus portal; verify the Physics Master's non-EU route and mandatory GRE policy on the programme page. Evidence: https://www.uni-goettingen.de/en/study/119.html",
         "_excelRow": 69
       },
       {
@@ -2608,6 +2816,9 @@ export const sheets = {
         "sourceRecordIdS": "64",
         "originalSourceStatusNotes": "Original status: todo; Original note: Overlap with #21 The uploaded record marked this as a duplicate, but it is a distinct university/programme title in this list and has therefore been retained.",
         "lastChecked": "Not independently checked",
+        "primaryApplicationPortalUrl": "https://www.uni-regensburg.de/en/studies/prospective-students/access-application-enrollment/application",
+        "universityPortalUrlSecondStageIfSeparate": null,
+        "portalLinkNotesVerificationStatus": "Official route page; faculty submission route not confirmed. Regensburg states that most Master's applications are handled by the faculty; the central Campusportal may only be needed after faculty admission. Use this official application-procedure page for the Physics-specific route. Evidence: https://www.uni-regensburg.de/en/studies/prospective-students/access-application-enrollment/application",
         "_excelRow": 70
       },
       {
@@ -2645,6 +2856,9 @@ export const sheets = {
         "sourceRecordIdS": "65",
         "originalSourceStatusNotes": "Original status: ineligible; Original note: High grade barrier",
         "lastChecked": "Not independently checked",
+        "primaryApplicationPortalUrl": "https://friedolin2.uni-jena.de/",
+        "universityPortalUrlSecondStageIfSeparate": null,
+        "portalLinkNotesVerificationStatus": "Direct portal verified. Friedolin 2.0 is Jena's external online application portal for Master's programmes. Evidence: https://www.uni-jena.de/en/10495/master-s-application",
         "_excelRow": 71
       },
       {
@@ -2682,6 +2896,9 @@ export const sheets = {
         "sourceRecordIdS": "66",
         "originalSourceStatusNotes": "Original status: ineligible; Original note: Moderate/low priority",
         "lastChecked": "Not independently checked",
+        "primaryApplicationPortalUrl": "https://my.uni-assist.de/",
+        "universityPortalUrlSecondStageIfSeparate": null,
+        "portalLinkNotesVerificationStatus": "My assist route from programme record. The source record specifies uni-assist for foreign-degree applicants. Evidence: https://www.uni-assist.de/en/",
         "_excelRow": 72
       },
       {
@@ -2719,6 +2936,9 @@ export const sheets = {
         "sourceRecordIdS": "67",
         "originalSourceStatusNotes": "Original status: ineligible; Original note: Skip unless German DSH-2",
         "lastChecked": "Not independently checked",
+        "primaryApplicationPortalUrl": "https://my.uni-assist.de/",
+        "universityPortalUrlSecondStageIfSeparate": null,
+        "portalLinkNotesVerificationStatus": "My assist route from programme record. The source record specifies uni-assist for foreign-degree applicants; use the Marburg instructions to confirm the programme-specific route. Evidence: https://www.uni-marburg.de/en/studying",
         "_excelRow": 73
       },
       {
@@ -2756,6 +2976,9 @@ export const sheets = {
         "sourceRecordIdS": "68",
         "originalSourceStatusNotes": "Original status: todo; Original note: Overlap with #8 The uploaded record marked this as a duplicate, but it is a distinct university/programme title in this list and has therefore been retained.",
         "lastChecked": "Not independently checked",
+        "primaryApplicationPortalUrl": "https://studienbewerbung.uni-muenster.de/bewerbungsportal/Start_Page.aspx?lng=en-GB",
+        "universityPortalUrlSecondStageIfSeparate": null,
+        "portalLinkNotesVerificationStatus": "Direct portal verified. University of Münster Online Application Portal. Evidence: https://studienbewerbung.uni-muenster.de/bewerbungsportal/Start_Page.aspx?lng=en-GB",
         "_excelRow": 74
       },
       {
@@ -2793,6 +3016,9 @@ export const sheets = {
         "sourceRecordIdS": "70",
         "originalSourceStatusNotes": "Original status: ineligible; Original note: Verify language first",
         "lastChecked": "Not independently checked",
+        "primaryApplicationPortalUrl": "https://campus.uni-due.de/",
+        "universityPortalUrlSecondStageIfSeparate": null,
+        "portalLinkNotesVerificationStatus": "Direct UDE application portal identified; verify programme-specific route. UDE's international-admissions guidance directs Master's applicants outside its named uni-assist exceptions to the university's own application portal. The Physics Master's route should still be reconfirmed in the current programme call. Evidence: https://www.uni-due.de/international/international-admissions-en.php",
         "_excelRow": 75
       },
       {
@@ -2830,6 +3056,9 @@ export const sheets = {
         "sourceRecordIdS": "72",
         "originalSourceStatusNotes": "Original status: ineligible; Original note: Poor fit",
         "lastChecked": "Not independently checked",
+        "primaryApplicationPortalUrl": "https://porta.uni-trier.de/",
+        "universityPortalUrlSecondStageIfSeparate": null,
+        "portalLinkNotesVerificationStatus": "Direct portal verified. PORTA is the official Trier University online application portal. Evidence: https://www.uni-trier.de/en/studies/application-admission",
         "_excelRow": 76
       },
       {
@@ -2867,6 +3096,9 @@ export const sheets = {
         "sourceRecordIdS": "73",
         "originalSourceStatusNotes": "Original status: ineligible; Original note: Skip: requires German + BW tuition",
         "lastChecked": "Not independently checked",
+        "primaryApplicationPortalUrl": "https://zeus.uni-konstanz.de/",
+        "universityPortalUrlSecondStageIfSeparate": null,
+        "portalLinkNotesVerificationStatus": "Direct portal verified; programme process should be checked. ZEuS is the central student and applicant portal; confirm Physics Master's international application path and language requirements. Evidence: https://www.uni-konstanz.de/en/study/",
         "_excelRow": 77
       },
       {
@@ -2904,6 +3136,9 @@ export const sheets = {
         "sourceRecordIdS": "74",
         "originalSourceStatusNotes": "Original status: ineligible; Original note: Low priority",
         "lastChecked": "Not independently checked",
+        "primaryApplicationPortalUrl": "https://hohcampus.uni-hohenheim.de/qisserver/pages/cs/sys/portal/hisinoneStartPage.faces?init=y&noDBAction=y&page=1",
+        "universityPortalUrlSecondStageIfSeparate": null,
+        "portalLinkNotesVerificationStatus": "Direct portal verified. HohCampus is the official online application portal; the current system page lists the programme. Evidence: https://hohcampus.uni-hohenheim.de/qisserver/pages/cs/sys/portal/hisinoneStartPage.faces?init=y&noDBAction=y&page=1",
         "_excelRow": 78
       },
       {
@@ -2941,6 +3176,9 @@ export const sheets = {
         "sourceRecordIdS": "75",
         "originalSourceStatusNotes": "Original status: ineligible; Original note: Low priority / NOT low-CGPA-friendly",
         "lastChecked": "Not independently checked",
+        "primaryApplicationPortalUrl": "https://campus.tum.de/",
+        "universityPortalUrlSecondStageIfSeparate": null,
+        "portalLinkNotesVerificationStatus": "Direct university application portal verified; VPD applicability is applicant/country-specific. Submit the Master's application through TUMonline. Check the current country-specific application instructions to determine whether a uni-assist VPD is required for the specific prior degree. Evidence: https://www.tum.de/en/studies/application/master/application-master/",
         "_excelRow": 79
       },
       {
@@ -2978,6 +3216,9 @@ export const sheets = {
         "sourceRecordIdS": "76",
         "originalSourceStatusNotes": "Original status: ineligible; Original note: Low priority / NOT low-CGPA-friendly",
         "lastChecked": "Not independently checked",
+        "primaryApplicationPortalUrl": "https://campus.tum.de/",
+        "universityPortalUrlSecondStageIfSeparate": null,
+        "portalLinkNotesVerificationStatus": "Direct university application portal verified; VPD applicability is applicant/country-specific. Submit the Master's application through TUMonline. Check the current country-specific application instructions to determine whether a uni-assist VPD is required for the specific prior degree. Evidence: https://www.tum.de/en/studies/application/master/application-master/",
         "_excelRow": 80
       }
     ]
@@ -5459,6 +5700,1123 @@ export const sheets = {
         "_excelRow": 28
       }
     ]
+  },
+  "applicationPortalLinks": {
+    "name": "Application Portal Links",
+    "title": "UNIVERSITY APPLICATION PORTAL DIRECTORY",
+    "description": "76 programme records. Primary URL is the first submission step; where a separate university portal is needed, it is shown in the second-stage column. Some entries intentionally link to official route guidance rather than a live login form; check the status and notes before applying. URLs checked on 30 Dec 2026.",
+    "headers": [
+      {
+        "key": "recordId",
+        "label": "Record ID"
+      },
+      {
+        "key": "university",
+        "label": "University"
+      },
+      {
+        "key": "programmeTrack",
+        "label": "Programme / Track"
+      },
+      {
+        "key": "applicationRoute",
+        "label": "Application route"
+      },
+      {
+        "key": "portalSystem",
+        "label": "Portal / system"
+      },
+      {
+        "key": "primaryApplicationPortalUrl",
+        "label": "Primary application portal URL"
+      },
+      {
+        "key": "universityPortalUrlSecondStageIfSeparate",
+        "label": "University portal URL (second stage / if separate)"
+      },
+      {
+        "key": "portalRouteNotes",
+        "label": "Portal route notes"
+      },
+      {
+        "key": "linkVerificationStatus",
+        "label": "Link verification status"
+      },
+      {
+        "key": "officialEvidenceApplicationGuidanceUrl",
+        "label": "Official evidence / application guidance URL"
+      },
+      {
+        "key": "checkedDate",
+        "label": "Checked date"
+      }
+    ],
+    "rows": [
+      {
+        "recordId": "P001",
+        "university": "TU Darmstadt",
+        "programmeTrack": "M.Sc. Physics",
+        "applicationRoute": "Direct university portal",
+        "portalSystem": "TUCaN",
+        "primaryApplicationPortalUrl": "https://www.tucan.tu-darmstadt.de/",
+        "universityPortalUrlSecondStageIfSeparate": null,
+        "portalRouteNotes": "TUCaN direct application portal",
+        "linkVerificationStatus": "Direct portal verified",
+        "officialEvidenceApplicationGuidanceUrl": "https://www.tu-darmstadt.de/studieren/studieninteressierte/bewerbung_zulassung_tu/online_bewerbung/index.en.jsp",
+        "checkedDate": "2026-12-30",
+        "_excelRow": 5
+      },
+      {
+        "recordId": "P002",
+        "university": "Freie Universität Berlin",
+        "programmeTrack": "M.Sc. Physics",
+        "applicationRoute": "uni-assist VPD first, then university portal",
+        "portalSystem": "uni-assist VPD + FU portal",
+        "primaryApplicationPortalUrl": "https://my.uni-assist.de/",
+        "universityPortalUrlSecondStageIfSeparate": "https://my.fu-berlin.de/",
+        "portalRouteNotes": "Submit the FU-specific VPD in My assist first; then continue in the FU Application and Enrollment Portal. Check the FU portal instructions before account creation.",
+        "linkVerificationStatus": "Two-stage route; My assist and FU account portal listed",
+        "officialEvidenceApplicationGuidanceUrl": "https://www.fu-berlin.de/en/studium/bewerbung/bewerbungsportal/index.html",
+        "checkedDate": "2026-12-30",
+        "_excelRow": 6
+      },
+      {
+        "recordId": "P003",
+        "university": "University of Cologne",
+        "programmeTrack": "M.Sc. Physics of the Earth and Atmosphere",
+        "applicationRoute": "uni-assist VPD first, then university portal",
+        "portalSystem": "VPD + KLIPS 2.0",
+        "primaryApplicationPortalUrl": "https://my.uni-assist.de/",
+        "universityPortalUrlSecondStageIfSeparate": "https://klips2.uni-koeln.de/",
+        "portalRouteNotes": "Obtain the Cologne-specific VPD through My assist, then apply in KLIPS 2.0. External applicants create a base account.",
+        "linkVerificationStatus": "Two-stage route verified",
+        "officialEvidenceApplicationGuidanceUrl": "https://wiso.uni-koeln.de/en/studies/application/master/application-portal-klips",
+        "checkedDate": "2026-12-30",
+        "_excelRow": 7
+      },
+      {
+        "recordId": "P004",
+        "university": "Humboldt University of Berlin",
+        "programmeTrack": "M.Sc. Optical Sciences",
+        "applicationRoute": "Direct university portal",
+        "portalSystem": "HU application",
+        "primaryApplicationPortalUrl": "https://agnes.hu-berlin.de/elsa/pages/login_hub.faces",
+        "universityPortalUrlSecondStageIfSeparate": null,
+        "portalRouteNotes": "AGNES Bewerber:innen login. Create the applicant account before starting the application.",
+        "linkVerificationStatus": "Direct portal verified",
+        "officialEvidenceApplicationGuidanceUrl": "https://agnes.hu-berlin.de/elsa/pages/login_hub.faces",
+        "checkedDate": "2026-12-30",
+        "_excelRow": 8
+      },
+      {
+        "recordId": "P005",
+        "university": "BTU Cottbus-Senftenberg",
+        "programmeTrack": "M.Sc. Physics",
+        "applicationRoute": "uni-assist application",
+        "portalSystem": "uni-assist",
+        "primaryApplicationPortalUrl": "https://my.uni-assist.de/",
+        "universityPortalUrlSecondStageIfSeparate": null,
+        "portalRouteNotes": "For a Bachelor's degree obtained abroad, BTU says Master's applications generally go through My assist; myBTU is for exceptions / applicants with German degrees.",
+        "linkVerificationStatus": "My assist route verified for foreign Bachelor's",
+        "officialEvidenceApplicationGuidanceUrl": "https://www.b-tu.de/en/study/before-studying/application-admission-enrollment/master-degree-programmes",
+        "checkedDate": "2026-12-30",
+        "_excelRow": 9
+      },
+      {
+        "recordId": "P006",
+        "university": "University of Rostock",
+        "programmeTrack": "M.Sc. Physics",
+        "applicationRoute": "uni-assist application",
+        "portalSystem": "uni-assist",
+        "primaryApplicationPortalUrl": "https://my.uni-assist.de/",
+        "universityPortalUrlSecondStageIfSeparate": null,
+        "portalRouteNotes": "International applicants with foreign prior qualifications apply via uni-assist, according to Rostock's official instructions.",
+        "linkVerificationStatus": "My assist route verified",
+        "officialEvidenceApplicationGuidanceUrl": "https://www.uni-rostock.de/en/study/international-students/degree-students/application-for-non-german-prospective-students-via-uni-assist/",
+        "checkedDate": "2026-12-30",
+        "_excelRow": 10
+      },
+      {
+        "recordId": "P007",
+        "university": "University of Rostock",
+        "programmeTrack": "M.Sc. Computational Science and Engineering (CSE) – Computational Physics specialisation",
+        "applicationRoute": "uni-assist application",
+        "portalSystem": "uni-assist",
+        "primaryApplicationPortalUrl": "https://my.uni-assist.de/",
+        "universityPortalUrlSecondStageIfSeparate": null,
+        "portalRouteNotes": "International applicants with foreign prior qualifications apply via uni-assist, according to Rostock's official instructions.",
+        "linkVerificationStatus": "My assist route verified",
+        "officialEvidenceApplicationGuidanceUrl": "https://www.uni-rostock.de/en/study/international-students/degree-students/application-for-non-german-prospective-students-via-uni-assist/",
+        "checkedDate": "2026-12-30",
+        "_excelRow": 11
+      },
+      {
+        "recordId": "P008",
+        "university": "University of Oldenburg",
+        "programmeTrack": "M.Sc. Engineering Physics",
+        "applicationRoute": "uni-assist application",
+        "portalSystem": "uni-assist",
+        "primaryApplicationPortalUrl": "https://my.uni-assist.de/",
+        "universityPortalUrlSecondStageIfSeparate": null,
+        "portalRouteNotes": "Oldenburg directs international applicants with foreign prior education through uni-assist.",
+        "linkVerificationStatus": "My assist route verified",
+        "officialEvidenceApplicationGuidanceUrl": "https://uol.de/en/study-in-oldenburg/application",
+        "checkedDate": "2026-12-30",
+        "_excelRow": 12
+      },
+      {
+        "recordId": "P009",
+        "university": "Saarland University",
+        "programmeTrack": "M.Sc. Physics",
+        "applicationRoute": "Direct university portal",
+        "portalSystem": "University portal",
+        "primaryApplicationPortalUrl": "https://sim.uni-saarland.de/bewerbung",
+        "universityPortalUrlSecondStageIfSeparate": null,
+        "portalRouteNotes": "SIM Saarland online application portal.",
+        "linkVerificationStatus": "Direct portal verified",
+        "officialEvidenceApplicationGuidanceUrl": "https://www.uni-saarland.de/en/study/programmes/master/physics.html",
+        "checkedDate": "2026-12-30",
+        "_excelRow": 13
+      },
+      {
+        "recordId": "P010",
+        "university": "TU Darmstadt",
+        "programmeTrack": "M.Sc. Materials Science",
+        "applicationRoute": "Direct university portal",
+        "portalSystem": "TUCaN",
+        "primaryApplicationPortalUrl": "https://www.tucan.tu-darmstadt.de/",
+        "universityPortalUrlSecondStageIfSeparate": null,
+        "portalRouteNotes": "TUCaN is the direct application portal for TU Darmstadt.",
+        "linkVerificationStatus": "Direct portal verified",
+        "officialEvidenceApplicationGuidanceUrl": "https://www.tu-darmstadt.de/studieren/studieninteressierte/bewerbung_zulassung_tu/online_bewerbung/index.en.jsp",
+        "checkedDate": "2026-12-30",
+        "_excelRow": 14
+      },
+      {
+        "recordId": "P011",
+        "university": "JGU Mainz",
+        "programmeTrack": "M.Sc. Physics",
+        "applicationRoute": "Direct university portal",
+        "portalSystem": "JGU Applicant Portal",
+        "primaryApplicationPortalUrl": "https://jguinone.uni-mainz.de/qisserver/pages/cs/sys/portal/hisinOneStartPage.faces",
+        "universityPortalUrlSecondStageIfSeparate": null,
+        "portalRouteNotes": "JGU's new JGUin1 application portal is specified for applications from Summer Semester 2027.",
+        "linkVerificationStatus": "Direct portal verified; new system for SS 2027",
+        "officialEvidenceApplicationGuidanceUrl": "https://info.jogustine.en.uni-mainz.de/applicants/",
+        "checkedDate": "2026-12-30",
+        "_excelRow": 15
+      },
+      {
+        "recordId": "P012",
+        "university": "University of Augsburg",
+        "programmeTrack": "M.Sc. Materials Science & Engineering",
+        "applicationRoute": "Direct university portal",
+        "portalSystem": "VIBS",
+        "primaryApplicationPortalUrl": "https://vibs.uni-augsburg.de/",
+        "universityPortalUrlSecondStageIfSeparate": null,
+        "portalRouteNotes": "VIBS applicant portal; applicant registration is required.",
+        "linkVerificationStatus": "Direct portal verified",
+        "officialEvidenceApplicationGuidanceUrl": "https://www.uni-augsburg.de/en/studium/bewerbung/bewerbung/",
+        "checkedDate": "2026-12-30",
+        "_excelRow": 16
+      },
+      {
+        "recordId": "P013",
+        "university": "University of Hamburg",
+        "programmeTrack": "M.Sc. Physics (International Programme)",
+        "applicationRoute": "Direct university portal",
+        "portalSystem": "STiNE",
+        "primaryApplicationPortalUrl": "https://www.stine.uni-hamburg.de/",
+        "universityPortalUrlSecondStageIfSeparate": null,
+        "portalRouteNotes": "STiNE is the University of Hamburg's online application portal. It may be unavailable during scheduled maintenance.",
+        "linkVerificationStatus": "Direct portal verified",
+        "officialEvidenceApplicationGuidanceUrl": "https://www.uni-hamburg.de/en/campuscenter/bewerbung/master/online-bewerbung.html",
+        "checkedDate": "2026-12-30",
+        "_excelRow": 17
+      },
+      {
+        "recordId": "P014",
+        "university": "University of Bonn",
+        "programmeTrack": "M.Sc. Physics",
+        "applicationRoute": "Direct university portal",
+        "portalSystem": "BCGS portal",
+        "primaryApplicationPortalUrl": "https://www.gradschool.physics.uni-bonn.de/applying/applying-for-msc-university-of-bonn",
+        "universityPortalUrlSecondStageIfSeparate": null,
+        "portalRouteNotes": "Bonn Physics / Astrophysics M.Sc. uses the department's own online application procedure. The portal link is announced on this page and opens only a few weeks before the deadline.",
+        "linkVerificationStatus": "Programme application page; live form seasonal",
+        "officialEvidenceApplicationGuidanceUrl": "https://www.gradschool.physics.uni-bonn.de/applying/applying-for-msc-university-of-bonn",
+        "checkedDate": "2026-12-30",
+        "_excelRow": 18
+      },
+      {
+        "recordId": "P015",
+        "university": "University of Siegen",
+        "programmeTrack": "M.Sc. Physics",
+        "applicationRoute": "Direct university portal",
+        "portalSystem": "unisono",
+        "primaryApplicationPortalUrl": "https://unisono.uni-siegen.de/qisserver/pages/cs/sys/portal/hisinoneStartPage.faces",
+        "universityPortalUrlSecondStageIfSeparate": null,
+        "portalRouteNotes": "UNISONO online application portal; applicants create an account before submitting.",
+        "linkVerificationStatus": "Direct portal verified",
+        "officialEvidenceApplicationGuidanceUrl": "https://www.uni-siegen.de/en/studsek/online-services",
+        "checkedDate": "2026-12-30",
+        "_excelRow": 19
+      },
+      {
+        "recordId": "P016",
+        "university": "RPTU Kaiserslautern-Landau",
+        "programmeTrack": "M.Sc. Advanced Quantum Physics",
+        "applicationRoute": "Direct programme/faculty portal",
+        "portalSystem": "apply.physik.rptu.de",
+        "primaryApplicationPortalUrl": "https://apply.physik.rptu.de/",
+        "universityPortalUrlSecondStageIfSeparate": null,
+        "portalRouteNotes": "Dedicated international application platform for Advanced Quantum Physics.",
+        "linkVerificationStatus": "Direct programme portal verified",
+        "officialEvidenceApplicationGuidanceUrl": "https://apply.physik.rptu.de/",
+        "checkedDate": "2026-12-30",
+        "_excelRow": 20
+      },
+      {
+        "recordId": "P017",
+        "university": "TUHH",
+        "programmeTrack": "M.Sc. Materials Science & Engineering",
+        "applicationRoute": "Direct university portal",
+        "portalSystem": "TUNE",
+        "primaryApplicationPortalUrl": "https://tune.tuhh.de/",
+        "universityPortalUrlSecondStageIfSeparate": null,
+        "portalRouteNotes": "TUHH TUNE applicant and campus-management portal. Confirm the current programme-specific route before submission.",
+        "linkVerificationStatus": "Portal named in source; URL should be rechecked",
+        "officialEvidenceApplicationGuidanceUrl": "https://www.tuhh.de/tuhh/en/studying",
+        "checkedDate": "2026-12-30",
+        "_excelRow": 21
+      },
+      {
+        "recordId": "P018",
+        "university": "HS Emden/Leer",
+        "programmeTrack": "M.Sc. Engineering Physics",
+        "applicationRoute": "uni-assist application",
+        "portalSystem": "uni-assist",
+        "primaryApplicationPortalUrl": "https://my.uni-assist.de/",
+        "universityPortalUrlSecondStageIfSeparate": null,
+        "portalRouteNotes": "International applicants with foreign qualifications apply through uni-assist.",
+        "linkVerificationStatus": "My assist route; programme-level portal link not separate",
+        "officialEvidenceApplicationGuidanceUrl": "https://www.hs-emden-leer.de/en/current-students/degree-courses/all-study-programmes/translate-to-english-engineering-physics-msc",
+        "checkedDate": "2026-12-30",
+        "_excelRow": 22
+      },
+      {
+        "recordId": "P019",
+        "university": "HHU Düsseldorf",
+        "programmeTrack": "M.Sc. Physics",
+        "applicationRoute": "uni-assist VPD first, then university portal",
+        "portalSystem": "VPD + HHU portal",
+        "primaryApplicationPortalUrl": "https://my.uni-assist.de/",
+        "universityPortalUrlSecondStageIfSeparate": "https://digstu.hhu.de/",
+        "portalRouteNotes": "VPD / uni-assist first, followed by the HHU digital application portal (digstu / HISinOne). Verify programme-specific sequence in HHU instructions.",
+        "linkVerificationStatus": "Two-stage route; direct HHU portal identified",
+        "officialEvidenceApplicationGuidanceUrl": "https://www.hhu.de/en/studies/application-and-enrolment/translate-to-english-bewerbungsportal",
+        "checkedDate": "2026-12-30",
+        "_excelRow": 23
+      },
+      {
+        "recordId": "P020",
+        "university": "TU Dresden",
+        "programmeTrack": "M.Sc. Physics",
+        "applicationRoute": "uni-assist application",
+        "portalSystem": "uni-assist",
+        "primaryApplicationPortalUrl": "https://my.uni-assist.de/",
+        "universityPortalUrlSecondStageIfSeparate": null,
+        "portalRouteNotes": "For non-EU applicants with foreign qualifications, TU Dresden's general guidance directs applications through uni-assist; SELMA is for specified applicant categories.",
+        "linkVerificationStatus": "My assist route verified for non-EU applicants",
+        "officialEvidenceApplicationGuidanceUrl": "https://tu-dresden.de/studium/vor-dem-studium/ressourcen/dateien/internationales/informationen-fuer-internationale-bewerber?lang=en",
+        "checkedDate": "2026-12-30",
+        "_excelRow": 24
+      },
+      {
+        "recordId": "P021",
+        "university": "Paderborn University",
+        "programmeTrack": "M.Sc. Materials Science",
+        "applicationRoute": "uni-assist application",
+        "portalSystem": "uni-assist",
+        "primaryApplicationPortalUrl": "https://my.uni-assist.de/",
+        "universityPortalUrlSecondStageIfSeparate": null,
+        "portalRouteNotes": "Application route in the programme record is uni-assist; PAUL is not substituted for the Bangladesh/foreign-degree route.",
+        "linkVerificationStatus": "My assist route from programme record; recheck course-specific instructions",
+        "officialEvidenceApplicationGuidanceUrl": "https://www.uni-assist.de/en/",
+        "checkedDate": "2026-12-30",
+        "_excelRow": 25
+      },
+      {
+        "recordId": "P022",
+        "university": "University of Potsdam",
+        "programmeTrack": "M.Sc. Physics",
+        "applicationRoute": "uni-assist VPD first, then university portal",
+        "portalSystem": "VPD + PULS",
+        "primaryApplicationPortalUrl": "https://my.uni-assist.de/",
+        "universityPortalUrlSecondStageIfSeparate": "https://puls.uni-potsdam.de/qisserver/pages/cs/sys/portal/hisinoneStartPage.faces?page=1&sessionlanguage=en",
+        "portalRouteNotes": "VPD via My assist first, followed by PULS if the programme's admission procedure requires it.",
+        "linkVerificationStatus": "Two-stage route; PULS direct portal verified",
+        "officialEvidenceApplicationGuidanceUrl": "https://puls.uni-potsdam.de/qisserver/pages/cs/sys/portal/hisinoneStartPage.faces?page=1&sessionlanguage=en",
+        "checkedDate": "2026-12-30",
+        "_excelRow": 26
+      },
+      {
+        "recordId": "P023",
+        "university": "University of Potsdam",
+        "programmeTrack": "M.Sc. Astrophysics",
+        "applicationRoute": "uni-assist VPD first, then university portal",
+        "portalSystem": "VPD + PULS",
+        "primaryApplicationPortalUrl": "https://my.uni-assist.de/",
+        "universityPortalUrlSecondStageIfSeparate": "https://puls.uni-potsdam.de/qisserver/pages/cs/sys/portal/hisinoneStartPage.faces?page=1&sessionlanguage=en",
+        "portalRouteNotes": "VPD via My assist first, followed by PULS if required by the Astrophysics programme.",
+        "linkVerificationStatus": "Two-stage route; PULS direct portal verified",
+        "officialEvidenceApplicationGuidanceUrl": "https://puls.uni-potsdam.de/qisserver/pages/cs/sys/portal/hisinoneStartPage.faces?page=1&sessionlanguage=en",
+        "checkedDate": "2026-12-30",
+        "_excelRow": 27
+      },
+      {
+        "recordId": "P024",
+        "university": "Chemnitz University of Technology",
+        "programmeTrack": "M.Sc. Advanced Functional Materials",
+        "applicationRoute": "uni-assist application",
+        "portalSystem": "uni-assist or EduApplication",
+        "primaryApplicationPortalUrl": "https://my.uni-assist.de/",
+        "universityPortalUrlSecondStageIfSeparate": null,
+        "portalRouteNotes": "The programme record allows uni-assist or EduApplication; the official international application guidance points most foreign applicants to uni-assist. Confirm Advanced Functional Materials route before paying.",
+        "linkVerificationStatus": "Route requires programme-specific confirmation",
+        "officialEvidenceApplicationGuidanceUrl": "https://www.tu-chemnitz.de/study-in-chemnitz/studium-in-chemnitz/bewerben.html.en",
+        "checkedDate": "2026-12-30",
+        "_excelRow": 28
+      },
+      {
+        "recordId": "P025",
+        "university": "University of Wuppertal",
+        "programmeTrack": "M.Sc. Computer Simulation in Science",
+        "applicationRoute": "uni-assist application",
+        "portalSystem": "uni-assist",
+        "primaryApplicationPortalUrl": "https://my.uni-assist.de/",
+        "universityPortalUrlSecondStageIfSeparate": null,
+        "portalRouteNotes": "The source record specifies uni-assist for this programme.",
+        "linkVerificationStatus": "My assist route from programme record",
+        "officialEvidenceApplicationGuidanceUrl": "https://www.uni-assist.de/en/",
+        "checkedDate": "2026-12-30",
+        "_excelRow": 29
+      },
+      {
+        "recordId": "P026",
+        "university": "University of Stuttgart",
+        "programmeTrack": "M.Sc. Physics",
+        "applicationRoute": "Direct university portal",
+        "portalSystem": "C@MPUS",
+        "primaryApplicationPortalUrl": "https://campus.uni-stuttgart.de/",
+        "universityPortalUrlSecondStageIfSeparate": null,
+        "portalRouteNotes": "C@MPUS is the mandatory online application system for all University of Stuttgart applicants.",
+        "linkVerificationStatus": "Direct portal verified",
+        "officialEvidenceApplicationGuidanceUrl": "https://www.uni-stuttgart.de/en/study/application/online/",
+        "checkedDate": "2026-12-30",
+        "_excelRow": 30
+      },
+      {
+        "recordId": "P027",
+        "university": "Saarland University",
+        "programmeTrack": "M.Sc. Quantum Engineering",
+        "applicationRoute": "Direct university portal",
+        "portalSystem": "University portal",
+        "primaryApplicationPortalUrl": "https://sim.uni-saarland.de/bewerbung",
+        "universityPortalUrlSecondStageIfSeparate": null,
+        "portalRouteNotes": "SIM Saarland online application portal.",
+        "linkVerificationStatus": "Direct portal verified",
+        "officialEvidenceApplicationGuidanceUrl": "https://www.uni-saarland.de/en/study/programmes/master/quantum-engineering.html",
+        "checkedDate": "2026-12-30",
+        "_excelRow": 31
+      },
+      {
+        "recordId": "P028",
+        "university": "Heidelberg University",
+        "programmeTrack": "M.Sc. Physics",
+        "applicationRoute": "Direct university portal",
+        "portalSystem": "Heidelberg",
+        "primaryApplicationPortalUrl": "https://heico.uni-heidelberg.de/",
+        "universityPortalUrlSecondStageIfSeparate": null,
+        "portalRouteNotes": "heiCO campus / application system. Confirm the Physics Master's programme's route and current admission statute on the official application page.",
+        "linkVerificationStatus": "Portal identified; programme route should be checked",
+        "officialEvidenceApplicationGuidanceUrl": "https://www.uni-heidelberg.de/en/study/application-enrolment",
+        "checkedDate": "2026-12-30",
+        "_excelRow": 32
+      },
+      {
+        "recordId": "P029",
+        "university": "Kiel University",
+        "programmeTrack": "M.Sc. Geophysics",
+        "applicationRoute": "Direct university portal",
+        "portalSystem": "University portal",
+        "primaryApplicationPortalUrl": "https://www.uni-kiel.de/en/studium/application",
+        "universityPortalUrlSecondStageIfSeparate": null,
+        "portalRouteNotes": "Official Kiel application and admission guidance. A programme-specific login destination was not independently verified in this pass.",
+        "linkVerificationStatus": "Official application guidance page; direct portal not confirmed",
+        "officialEvidenceApplicationGuidanceUrl": "https://www.uni-kiel.de/en/studium/application",
+        "checkedDate": "2026-12-30",
+        "_excelRow": 33
+      },
+      {
+        "recordId": "P030",
+        "university": "University of Freiburg",
+        "programmeTrack": "M.Sc. Physics",
+        "applicationRoute": "Direct university portal",
+        "portalSystem": "Freiburg portal",
+        "primaryApplicationPortalUrl": "https://campus.uni-freiburg.de/qisserver/pages/cs/sys/portal/subMenu.faces?navigationPosition=hisinoneapp_studi_no_login",
+        "universityPortalUrlSecondStageIfSeparate": null,
+        "portalRouteNotes": "University of Freiburg HISinOne online application portal.",
+        "linkVerificationStatus": "Direct portal verified",
+        "officialEvidenceApplicationGuidanceUrl": "https://uni-freiburg.de/en/studies/applying/how-do-i-apply/index.html",
+        "checkedDate": "2026-12-30",
+        "_excelRow": 34
+      },
+      {
+        "recordId": "P031",
+        "university": "TU Dortmund",
+        "programmeTrack": "M.Sc. Physics",
+        "applicationRoute": "Direct university portal",
+        "portalSystem": "TU Dortmund portal",
+        "primaryApplicationPortalUrl": "https://international.tu-dortmund.de/en/international-applicants/application/master/",
+        "universityPortalUrlSecondStageIfSeparate": null,
+        "portalRouteNotes": "Official Master's application route page for international applicants. Applicant category determines the portal and process; follow the relevant non-EU instructions on this page.",
+        "linkVerificationStatus": "Official route page; exact submission portal depends on applicant group",
+        "officialEvidenceApplicationGuidanceUrl": "https://international.tu-dortmund.de/en/international-applicants/application/master/",
+        "checkedDate": "2026-12-30",
+        "_excelRow": 35
+      },
+      {
+        "recordId": "P032",
+        "university": "University of Freiburg",
+        "programmeTrack": "M.Sc. Applied Physics",
+        "applicationRoute": "Direct university portal",
+        "portalSystem": "Freiburg portal",
+        "primaryApplicationPortalUrl": "https://campus.uni-freiburg.de/qisserver/pages/cs/sys/portal/subMenu.faces?navigationPosition=hisinoneapp_studi_no_login",
+        "universityPortalUrlSecondStageIfSeparate": null,
+        "portalRouteNotes": "University of Freiburg HISinOne online application portal.",
+        "linkVerificationStatus": "Direct portal verified",
+        "officialEvidenceApplicationGuidanceUrl": "https://uni-freiburg.de/en/studies/applying/how-do-i-apply/index.html",
+        "checkedDate": "2026-12-30",
+        "_excelRow": 36
+      },
+      {
+        "recordId": "P033",
+        "university": "University of Hamburg",
+        "programmeTrack": "M.Sc. Physics and Chemistry of Nanomaterials",
+        "applicationRoute": "Direct university portal",
+        "portalSystem": "STiNE",
+        "primaryApplicationPortalUrl": "https://www.stine.uni-hamburg.de/",
+        "universityPortalUrlSecondStageIfSeparate": null,
+        "portalRouteNotes": "STiNE is the University of Hamburg's online application portal.",
+        "linkVerificationStatus": "Direct portal verified",
+        "officialEvidenceApplicationGuidanceUrl": "https://www.uni-hamburg.de/en/campuscenter/bewerbung/master/online-bewerbung.html",
+        "checkedDate": "2026-12-30",
+        "_excelRow": 37
+      },
+      {
+        "recordId": "P034",
+        "university": "University of Bayreuth",
+        "programmeTrack": "M.Sc. Physics",
+        "applicationRoute": "Direct university portal",
+        "portalSystem": "Bayreuth portal",
+        "primaryApplicationPortalUrl": "https://campusonline.uni-bayreuth.de/",
+        "universityPortalUrlSecondStageIfSeparate": null,
+        "portalRouteNotes": "CAMPUSonline is the University of Bayreuth's direct application and enrolment portal.",
+        "linkVerificationStatus": "Direct portal identified; start from official application page if redirect fails",
+        "officialEvidenceApplicationGuidanceUrl": "https://www.studierendenkanzlei.uni-bayreuth.de/en/prospective-students/application-enrolment/index.html",
+        "checkedDate": "2026-12-30",
+        "_excelRow": 38
+      },
+      {
+        "recordId": "P035",
+        "university": "University of Bayreuth",
+        "programmeTrack": "M.Sc. Battery Materials and Technology",
+        "applicationRoute": "Direct university portal",
+        "portalSystem": "Bayreuth portal",
+        "primaryApplicationPortalUrl": "https://campusonline.uni-bayreuth.de/",
+        "universityPortalUrlSecondStageIfSeparate": null,
+        "portalRouteNotes": "CAMPUSonline is the University of Bayreuth's direct application and enrolment portal.",
+        "linkVerificationStatus": "Direct portal identified; start from official application page if redirect fails",
+        "officialEvidenceApplicationGuidanceUrl": "https://www.studierendenkanzlei.uni-bayreuth.de/en/prospective-students/application-enrolment/index.html",
+        "checkedDate": "2026-12-30",
+        "_excelRow": 39
+      },
+      {
+        "recordId": "P036",
+        "university": "TU Ilmenau",
+        "programmeTrack": "M.Sc. Micro- and Nanotechnologies",
+        "applicationRoute": "uni-assist application",
+        "portalSystem": "uni-assist + portal",
+        "primaryApplicationPortalUrl": "https://my.uni-assist.de/",
+        "universityPortalUrlSecondStageIfSeparate": "https://www.tu-ilmenau.de/apply",
+        "portalRouteNotes": "The record indicates uni-assist plus university application information. Use My assist as the initial foreign-qualification route and confirm whether a later university portal step is required.",
+        "linkVerificationStatus": "Primary route My assist; second-step route needs course-specific check",
+        "officialEvidenceApplicationGuidanceUrl": "https://www.tu-ilmenau.de/en/study",
+        "checkedDate": "2026-12-30",
+        "_excelRow": 40
+      },
+      {
+        "recordId": "P037",
+        "university": "University of Hildesheim",
+        "programmeTrack": "M.Sc. Data Analytics",
+        "applicationRoute": "Direct programme/faculty portal",
+        "portalSystem": "Faculty 4 APPLY",
+        "primaryApplicationPortalUrl": "https://my.uni-assist.de/",
+        "universityPortalUrlSecondStageIfSeparate": "https://www.ismll.uni-hildesheim.de/apply/",
+        "portalRouteNotes": "International applicants first use uni-assist; after forwarding, the department provides login details for its Data Analytics / IML application system if required.",
+        "linkVerificationStatus": "Two-stage international route; programme system identified",
+        "officialEvidenceApplicationGuidanceUrl": "https://www.uni-hildesheim.de/en/international/incoming/international-prospective-students/",
+        "checkedDate": "2026-12-30",
+        "_excelRow": 41
+      },
+      {
+        "recordId": "P038",
+        "university": "University of Kassel",
+        "programmeTrack": "M.Sc. Physics",
+        "applicationRoute": "uni-assist application",
+        "portalSystem": "uni-assist",
+        "primaryApplicationPortalUrl": "https://my.uni-assist.de/",
+        "universityPortalUrlSecondStageIfSeparate": null,
+        "portalRouteNotes": "The source record specifies uni-assist for the Physics Master's programme.",
+        "linkVerificationStatus": "My assist route from programme record",
+        "officialEvidenceApplicationGuidanceUrl": "https://www.uni-kassel.de/uni/en/study/application-enrolment/application-and-admission",
+        "checkedDate": "2026-12-30",
+        "_excelRow": 42
+      },
+      {
+        "recordId": "P039",
+        "university": "University of Cologne",
+        "programmeTrack": "M.Sc. Physics",
+        "applicationRoute": "uni-assist VPD first, then university portal",
+        "portalSystem": "VPD + KLIPS 2.0",
+        "primaryApplicationPortalUrl": "https://my.uni-assist.de/",
+        "universityPortalUrlSecondStageIfSeparate": "https://klips2.uni-koeln.de/",
+        "portalRouteNotes": "Cologne-specific VPD through My assist first, then submit the Master's application in KLIPS 2.0.",
+        "linkVerificationStatus": "Two-stage route verified",
+        "officialEvidenceApplicationGuidanceUrl": "https://physik.uni-koeln.de/studium-lehre/master-of-science/application",
+        "checkedDate": "2026-12-30",
+        "_excelRow": 43
+      },
+      {
+        "recordId": "P040",
+        "university": "Ulm University",
+        "programmeTrack": "M.Sc. Quantum Engineering",
+        "applicationRoute": "uni-assist application",
+        "portalSystem": "uni-assist",
+        "primaryApplicationPortalUrl": "https://my.uni-assist.de/",
+        "universityPortalUrlSecondStageIfSeparate": null,
+        "portalRouteNotes": "Ulm's application route for this programme is uni-assist for the foreign degree.",
+        "linkVerificationStatus": "My assist route from programme record",
+        "officialEvidenceApplicationGuidanceUrl": "https://www.uni-ulm.de/en/study/application-and-enrolment/masters-programmes/quantum-engineering/",
+        "checkedDate": "2026-12-30",
+        "_excelRow": 44
+      },
+      {
+        "recordId": "P041",
+        "university": "Leipzig University",
+        "programmeTrack": "M.Sc. Physics",
+        "applicationRoute": "uni-assist application",
+        "portalSystem": "uni-assist / AlmaWeb",
+        "primaryApplicationPortalUrl": "https://my.uni-assist.de/",
+        "universityPortalUrlSecondStageIfSeparate": "https://almaweb.uni-leipzig.de/",
+        "portalRouteNotes": "My assist first for the foreign degree; AlmaWeb is the university applicant portal where applicable after university-side processing.",
+        "linkVerificationStatus": "Two-stage / check programme instructions after uni-assist",
+        "officialEvidenceApplicationGuidanceUrl": "https://www.uni-leipzig.de/en/studying/prospective-students/courses-of-study/degree-programme/course/show/physik-m-sc",
+        "checkedDate": "2026-12-30",
+        "_excelRow": 45
+      },
+      {
+        "recordId": "P042",
+        "university": "LMU Munich",
+        "programmeTrack": "M.Sc. Physics",
+        "applicationRoute": "Direct university portal",
+        "portalSystem": "Faculty + campusLMU",
+        "primaryApplicationPortalUrl": "https://campus.lmu.de/",
+        "universityPortalUrlSecondStageIfSeparate": null,
+        "portalRouteNotes": "campusLMU is the new LMU application and enrolment platform, launched for Summer Semester 2027.",
+        "linkVerificationStatus": "Direct portal verified",
+        "officialEvidenceApplicationGuidanceUrl": "https://www.lmu.de/en/study/degree-students/applications-for-admission/",
+        "checkedDate": "2026-12-30",
+        "_excelRow": 46
+      },
+      {
+        "recordId": "P043",
+        "university": "Leipzig University",
+        "programmeTrack": "M.Sc. International Physics Studies Programme",
+        "applicationRoute": "Direct university portal",
+        "portalSystem": "University portal",
+        "primaryApplicationPortalUrl": "https://almaweb.uni-leipzig.de/",
+        "universityPortalUrlSecondStageIfSeparate": null,
+        "portalRouteNotes": "AlmaWeb is the Leipzig online application portal; check the programme's exact route and eligibility before applying.",
+        "linkVerificationStatus": "Direct portal identified",
+        "officialEvidenceApplicationGuidanceUrl": "https://almaweb.uni-leipzig.de/",
+        "checkedDate": "2026-12-30",
+        "_excelRow": 47
+      },
+      {
+        "recordId": "P044",
+        "university": "Heidelberg University",
+        "programmeTrack": "Physics Fast Track",
+        "applicationRoute": "Direct university portal",
+        "portalSystem": "Heidelberg",
+        "primaryApplicationPortalUrl": "https://heico.uni-heidelberg.de/",
+        "universityPortalUrlSecondStageIfSeparate": null,
+        "portalRouteNotes": "heiCO campus / application system. Confirm this special pathway's eligibility and exact process before applying.",
+        "linkVerificationStatus": "Portal identified; programme route should be checked",
+        "officialEvidenceApplicationGuidanceUrl": "https://www.uni-heidelberg.de/en/study/application-enrolment",
+        "checkedDate": "2026-12-30",
+        "_excelRow": 48
+      },
+      {
+        "recordId": "P045",
+        "university": "FUSION-EP Consortium",
+        "programmeTrack": "European Master in Nuclear Fusion and Engineering Physics",
+        "applicationRoute": "Consortium portal",
+        "portalSystem": "FUSION-EP portal",
+        "primaryApplicationPortalUrl": "https://fusion-ep.eu/application",
+        "universityPortalUrlSecondStageIfSeparate": null,
+        "portalRouteNotes": "Consortium-specific FUSION-EP application page.",
+        "linkVerificationStatus": "Consortium application page verified",
+        "officialEvidenceApplicationGuidanceUrl": "https://fusion-ep.eu/application",
+        "checkedDate": "2026-12-30",
+        "_excelRow": 49
+      },
+      {
+        "recordId": "P046",
+        "university": "LMU Munich",
+        "programmeTrack": "M.Sc. Astrophysics",
+        "applicationRoute": "Direct university portal",
+        "portalSystem": "Faculty + campusLMU",
+        "primaryApplicationPortalUrl": "https://campus.lmu.de/",
+        "universityPortalUrlSecondStageIfSeparate": null,
+        "portalRouteNotes": "campusLMU is the new LMU application and enrolment platform for Summer Semester 2027.",
+        "linkVerificationStatus": "Direct portal verified",
+        "officialEvidenceApplicationGuidanceUrl": "https://www.lmu.de/en/study/degree-students/applications-for-admission/",
+        "checkedDate": "2026-12-30",
+        "_excelRow": 50
+      },
+      {
+        "recordId": "P047",
+        "university": "Saarland University",
+        "programmeTrack": "M.Sc. Biophysics",
+        "applicationRoute": "Direct university portal",
+        "portalSystem": "University portal",
+        "primaryApplicationPortalUrl": "https://sim.uni-saarland.de/bewerbung",
+        "universityPortalUrlSecondStageIfSeparate": null,
+        "portalRouteNotes": "SIM Saarland online application portal.",
+        "linkVerificationStatus": "Direct portal verified",
+        "officialEvidenceApplicationGuidanceUrl": "https://www.uni-saarland.de/en/study/programmes/master/biophysics.html",
+        "checkedDate": "2026-12-30",
+        "_excelRow": 51
+      },
+      {
+        "recordId": "P048",
+        "university": "Bielefeld University",
+        "programmeTrack": "M.Sc. Mathematical and Theoretical Physics",
+        "applicationRoute": "Direct university portal",
+        "portalSystem": "University portal",
+        "primaryApplicationPortalUrl": "https://www.uni-bielefeld.de/studium/studieninteressierte/bewerbung/master/",
+        "universityPortalUrlSecondStageIfSeparate": null,
+        "portalRouteNotes": "Official Bielefeld Master's application route page. A stable applicant-login endpoint was not independently confirmed in this pass.",
+        "linkVerificationStatus": "Official application page; direct login not verified",
+        "officialEvidenceApplicationGuidanceUrl": "https://www.uni-bielefeld.de/studium/studieninteressierte/bewerbung/master/",
+        "checkedDate": "2026-12-30",
+        "_excelRow": 52
+      },
+      {
+        "recordId": "P049",
+        "university": "University of Tübingen",
+        "programmeTrack": "M.Sc. Astro and Particle Physics",
+        "applicationRoute": "Direct university portal",
+        "portalSystem": "ALMA/MoveON",
+        "primaryApplicationPortalUrl": "https://alma.uni-tuebingen.de/",
+        "universityPortalUrlSecondStageIfSeparate": null,
+        "portalRouteNotes": "ALMA is the University's Master's application portal.",
+        "linkVerificationStatus": "Direct portal verified",
+        "officialEvidenceApplicationGuidanceUrl": "https://uni-tuebingen.de/en/international/study-in-tuebingen/degree-seeking-students/application-and-admission-of-international-students/masters-courses/",
+        "checkedDate": "2026-12-30",
+        "_excelRow": 53
+      },
+      {
+        "recordId": "P050",
+        "university": "Ulm University",
+        "programmeTrack": "M.Sc. Biophysics",
+        "applicationRoute": "uni-assist application",
+        "portalSystem": "uni-assist",
+        "primaryApplicationPortalUrl": "https://my.uni-assist.de/",
+        "universityPortalUrlSecondStageIfSeparate": null,
+        "portalRouteNotes": "The programme record specifies uni-assist for the foreign-degree route.",
+        "linkVerificationStatus": "My assist route from programme record",
+        "officialEvidenceApplicationGuidanceUrl": "https://www.uni-assist.de/en/",
+        "checkedDate": "2026-12-30",
+        "_excelRow": 54
+      },
+      {
+        "recordId": "P051",
+        "university": "University of Tübingen",
+        "programmeTrack": "M.Sc. Advanced Quantum Physics",
+        "applicationRoute": "Direct university portal",
+        "portalSystem": "Tübingen portal",
+        "primaryApplicationPortalUrl": "https://alma.uni-tuebingen.de/",
+        "universityPortalUrlSecondStageIfSeparate": null,
+        "portalRouteNotes": "ALMA is the University's Master's application portal.",
+        "linkVerificationStatus": "Direct portal verified",
+        "officialEvidenceApplicationGuidanceUrl": "https://uni-tuebingen.de/en/international/study-in-tuebingen/degree-seeking-students/application-and-admission-of-international-students/masters-courses/",
+        "checkedDate": "2026-12-30",
+        "_excelRow": 55
+      },
+      {
+        "recordId": "P052",
+        "university": "University of Bremen",
+        "programmeTrack": "M.Sc. Physics",
+        "applicationRoute": "Direct university portal",
+        "portalSystem": "MOIN",
+        "primaryApplicationPortalUrl": "https://moin.uni-bremen.de/scripts/mgrqispi.dll?APPNAME=CampusNet&ARGUMENTS=-N000000000000002,-N000285,-ABUZenStart&PRGNAME=EXTERNALPAGES",
+        "universityPortalUrlSecondStageIfSeparate": null,
+        "portalRouteNotes": "MOIN is the University of Bremen's online application portal for Master's programmes.",
+        "linkVerificationStatus": "Direct portal verified",
+        "officialEvidenceApplicationGuidanceUrl": "https://moin.uni-bremen.de/scripts/mgrqispi.dll?APPNAME=CampusNet&ARGUMENTS=-N000000000000002,-N000285,-ABUZenStart&PRGNAME=EXTERNALPAGES",
+        "checkedDate": "2026-12-30",
+        "_excelRow": 56
+      },
+      {
+        "recordId": "P053",
+        "university": "TU Dortmund",
+        "programmeTrack": "M.Sc. Medical Physics",
+        "applicationRoute": "Direct university portal",
+        "portalSystem": "TU Dortmund portal",
+        "primaryApplicationPortalUrl": "https://international.tu-dortmund.de/en/international-applicants/application/master/",
+        "universityPortalUrlSecondStageIfSeparate": null,
+        "portalRouteNotes": "Official Master's application route page for international applicants; follow the non-EU/EEA procedure for the exact portal.",
+        "linkVerificationStatus": "Official route page; exact submission portal depends on applicant group",
+        "officialEvidenceApplicationGuidanceUrl": "https://international.tu-dortmund.de/en/international-applicants/application/master/",
+        "checkedDate": "2026-12-30",
+        "_excelRow": 57
+      },
+      {
+        "recordId": "P054",
+        "university": "Friedrich Schiller University Jena",
+        "programmeTrack": "M.Sc. Physics",
+        "applicationRoute": "Direct university portal",
+        "portalSystem": "University portal",
+        "primaryApplicationPortalUrl": "https://friedolin2.uni-jena.de/",
+        "universityPortalUrlSecondStageIfSeparate": null,
+        "portalRouteNotes": "Friedolin 2.0 is Jena's external online application portal for Master's programmes.",
+        "linkVerificationStatus": "Direct portal verified",
+        "officialEvidenceApplicationGuidanceUrl": "https://www.uni-jena.de/en/10495/master-s-application",
+        "checkedDate": "2026-12-30",
+        "_excelRow": 58
+      },
+      {
+        "recordId": "P055",
+        "university": "Osnabrück University",
+        "programmeTrack": "M.Sc. Physics",
+        "applicationRoute": "uni-assist application",
+        "portalSystem": "uni-assist",
+        "primaryApplicationPortalUrl": "https://my.uni-assist.de/",
+        "universityPortalUrlSecondStageIfSeparate": null,
+        "portalRouteNotes": "The source record specifies uni-assist for international applicants.",
+        "linkVerificationStatus": "My assist route from programme record",
+        "officialEvidenceApplicationGuidanceUrl": "https://www.uni-assist.de/en/",
+        "checkedDate": "2026-12-30",
+        "_excelRow": 59
+      },
+      {
+        "recordId": "P056",
+        "university": "Julius-Maximilians-Universität Würzburg",
+        "programmeTrack": "M.Sc. Physics International",
+        "applicationRoute": "Direct university portal",
+        "portalSystem": "WueStudy",
+        "primaryApplicationPortalUrl": "https://wuestudy.uni-wuerzburg.de/",
+        "universityPortalUrlSecondStageIfSeparate": null,
+        "portalRouteNotes": "WueStudy is the university's applicant and student portal; registration is required to submit an application.",
+        "linkVerificationStatus": "Direct portal verified",
+        "officialEvidenceApplicationGuidanceUrl": "https://www.uni-wuerzburg.de/en/study/",
+        "checkedDate": "2026-12-30",
+        "_excelRow": 60
+      },
+      {
+        "recordId": "P057",
+        "university": "Ulm University",
+        "programmeTrack": "M.Sc. Physics",
+        "applicationRoute": "uni-assist application",
+        "portalSystem": "uni-assist",
+        "primaryApplicationPortalUrl": "https://my.uni-assist.de/",
+        "universityPortalUrlSecondStageIfSeparate": null,
+        "portalRouteNotes": "The source record specifies uni-assist for the foreign-degree route.",
+        "linkVerificationStatus": "My assist route from programme record",
+        "officialEvidenceApplicationGuidanceUrl": "https://www.uni-assist.de/en/",
+        "checkedDate": "2026-12-30",
+        "_excelRow": 61
+      },
+      {
+        "recordId": "P058",
+        "university": "Ruhr University Bochum",
+        "programmeTrack": "M.Sc. Physics",
+        "applicationRoute": "Direct university portal",
+        "portalSystem": "HIO",
+        "primaryApplicationPortalUrl": "https://hio.ruhr-uni-bochum.de/",
+        "universityPortalUrlSecondStageIfSeparate": null,
+        "portalRouteNotes": "RUB's new HIO application portal. Use the international Master's instructions; Physics is not listed as a faculty-only exception.",
+        "linkVerificationStatus": "Direct portal verified",
+        "officialEvidenceApplicationGuidanceUrl": "https://studium.ruhr-uni-bochum.de/en/internationals-application-masters-degree",
+        "checkedDate": "2026-12-30",
+        "_excelRow": 62
+      },
+      {
+        "recordId": "P059",
+        "university": "FAU Erlangen-Nürnberg",
+        "programmeTrack": "M.Sc. Physics",
+        "applicationRoute": "Direct university portal",
+        "portalSystem": "FAU portal",
+        "primaryApplicationPortalUrl": "https://campo.fau.de/",
+        "universityPortalUrlSecondStageIfSeparate": null,
+        "portalRouteNotes": "campo is FAU's online application and campus-management portal.",
+        "linkVerificationStatus": "Direct portal identified; confirm degree-specific application sequence",
+        "officialEvidenceApplicationGuidanceUrl": "https://www.fau.eu/education/",
+        "checkedDate": "2026-12-30",
+        "_excelRow": 63
+      },
+      {
+        "recordId": "P060",
+        "university": "University of Koblenz",
+        "programmeTrack": "M.Sc. Material Science",
+        "applicationRoute": "uni-assist application",
+        "portalSystem": "uni-assist",
+        "primaryApplicationPortalUrl": "https://my.uni-assist.de/",
+        "universityPortalUrlSecondStageIfSeparate": null,
+        "portalRouteNotes": "University of Koblenz requires foreign-degree applicants to use My assist; the university warns not to use its own portal as a substitute for uni-assist.",
+        "linkVerificationStatus": "My assist route verified",
+        "officialEvidenceApplicationGuidanceUrl": "https://www.uni-koblenz.de/en/international-relations-office/incomings/degree-seeking-students/apply-now/application-via-uni-assist",
+        "checkedDate": "2026-12-30",
+        "_excelRow": 64
+      },
+      {
+        "recordId": "P061",
+        "university": "University of Stuttgart",
+        "programmeTrack": "M.Sc. Materials Science",
+        "applicationRoute": "Direct university portal",
+        "portalSystem": "C@MPUS",
+        "primaryApplicationPortalUrl": "https://campus.uni-stuttgart.de/",
+        "universityPortalUrlSecondStageIfSeparate": null,
+        "portalRouteNotes": "C@MPUS is the mandatory online application portal for University of Stuttgart applicants.",
+        "linkVerificationStatus": "Direct portal verified",
+        "officialEvidenceApplicationGuidanceUrl": "https://www.uni-stuttgart.de/en/study/application/online/",
+        "checkedDate": "2026-12-30",
+        "_excelRow": 65
+      },
+      {
+        "recordId": "P062",
+        "university": "Ruhr University Bochum",
+        "programmeTrack": "M.Sc. Materials Science and Simulation",
+        "applicationRoute": "Direct university portal",
+        "portalSystem": "mss.rub.de",
+        "primaryApplicationPortalUrl": "https://mss.rub.de/",
+        "universityPortalUrlSecondStageIfSeparate": null,
+        "portalRouteNotes": "This programme is a faculty-managed application exception. Use the MSS/ICAMS website and its international applicant instructions rather than the general HIO portal.",
+        "linkVerificationStatus": "Faculty-specific portal route verified; central HIO not used for programme application",
+        "officialEvidenceApplicationGuidanceUrl": "https://studienangebot.ruhr-uni-bochum.de/en/materials-science-and-simulation/master-1-subject",
+        "checkedDate": "2026-12-30",
+        "_excelRow": 66
+      },
+      {
+        "recordId": "P063",
+        "university": "Kiel University",
+        "programmeTrack": "M.Sc. Physics",
+        "applicationRoute": "uni-assist application",
+        "portalSystem": "uni-assist",
+        "primaryApplicationPortalUrl": "https://my.uni-assist.de/",
+        "universityPortalUrlSecondStageIfSeparate": null,
+        "portalRouteNotes": "The source record specifies uni-assist for international applicants.",
+        "linkVerificationStatus": "My assist route from programme record; verify exact programme rule",
+        "officialEvidenceApplicationGuidanceUrl": "https://www.uni-assist.de/en/",
+        "checkedDate": "2026-12-30",
+        "_excelRow": 67
+      },
+      {
+        "recordId": "P064",
+        "university": "Kiel University",
+        "programmeTrack": "M.Sc. Climate Physics: Meteorology and Physical Oceanography",
+        "applicationRoute": "uni-assist application",
+        "portalSystem": "uni-assist",
+        "primaryApplicationPortalUrl": "https://my.uni-assist.de/",
+        "universityPortalUrlSecondStageIfSeparate": null,
+        "portalRouteNotes": "The source record specifies uni-assist; the programme's GEOMAR page gives the programme-specific application instructions.",
+        "linkVerificationStatus": "My assist route from programme record",
+        "officialEvidenceApplicationGuidanceUrl": "https://www.geomar.de/studieren/msc-climate-physics/how-to-apply",
+        "checkedDate": "2026-12-30",
+        "_excelRow": 68
+      },
+      {
+        "recordId": "P065",
+        "university": "University of Göttingen",
+        "programmeTrack": "M.Sc. Physics",
+        "applicationRoute": "Direct university portal",
+        "portalSystem": "Göttingen portal",
+        "primaryApplicationPortalUrl": "https://ecampus.uni-goettingen.de/",
+        "universityPortalUrlSecondStageIfSeparate": null,
+        "portalRouteNotes": "eCampus is the University of Göttingen's online campus portal; verify the Physics Master's non-EU route and mandatory GRE policy on the programme page.",
+        "linkVerificationStatus": "Portal identified; programme-specific route should be checked",
+        "officialEvidenceApplicationGuidanceUrl": "https://www.uni-goettingen.de/en/study/119.html",
+        "checkedDate": "2026-12-30",
+        "_excelRow": 69
+      },
+      {
+        "recordId": "P066",
+        "university": "University of Regensburg",
+        "programmeTrack": "M.Sc. Physics",
+        "applicationRoute": "Direct university portal",
+        "portalSystem": "University portal",
+        "primaryApplicationPortalUrl": "https://www.uni-regensburg.de/en/studies/prospective-students/access-application-enrollment/application",
+        "universityPortalUrlSecondStageIfSeparate": null,
+        "portalRouteNotes": "Regensburg states that most Master's applications are handled by the faculty; the central Campusportal may only be needed after faculty admission. Use this official application-procedure page for the Physics-specific route.",
+        "linkVerificationStatus": "Official route page; faculty submission route not confirmed",
+        "officialEvidenceApplicationGuidanceUrl": "https://www.uni-regensburg.de/en/studies/prospective-students/access-application-enrollment/application",
+        "checkedDate": "2026-12-30",
+        "_excelRow": 70
+      },
+      {
+        "recordId": "P067",
+        "university": "University of Jena",
+        "programmeTrack": "M.Sc. Photonics (Abbe School)",
+        "applicationRoute": "Direct university portal",
+        "portalSystem": "Friedolin 2.0",
+        "primaryApplicationPortalUrl": "https://friedolin2.uni-jena.de/",
+        "universityPortalUrlSecondStageIfSeparate": null,
+        "portalRouteNotes": "Friedolin 2.0 is Jena's external online application portal for Master's programmes.",
+        "linkVerificationStatus": "Direct portal verified",
+        "officialEvidenceApplicationGuidanceUrl": "https://www.uni-jena.de/en/10495/master-s-application",
+        "checkedDate": "2026-12-30",
+        "_excelRow": 71
+      },
+      {
+        "recordId": "P068",
+        "university": "University of Lübeck",
+        "programmeTrack": "M.Sc. Biomedical Engineering",
+        "applicationRoute": "uni-assist application",
+        "portalSystem": "uni-assist",
+        "primaryApplicationPortalUrl": "https://my.uni-assist.de/",
+        "universityPortalUrlSecondStageIfSeparate": null,
+        "portalRouteNotes": "The source record specifies uni-assist for foreign-degree applicants.",
+        "linkVerificationStatus": "My assist route from programme record",
+        "officialEvidenceApplicationGuidanceUrl": "https://www.uni-assist.de/en/",
+        "checkedDate": "2026-12-30",
+        "_excelRow": 72
+      },
+      {
+        "recordId": "P069",
+        "university": "University of Marburg",
+        "programmeTrack": "M.Sc. Physics",
+        "applicationRoute": "uni-assist application",
+        "portalSystem": "uni-assist",
+        "primaryApplicationPortalUrl": "https://my.uni-assist.de/",
+        "universityPortalUrlSecondStageIfSeparate": null,
+        "portalRouteNotes": "The source record specifies uni-assist for foreign-degree applicants; use the Marburg instructions to confirm the programme-specific route.",
+        "linkVerificationStatus": "My assist route from programme record",
+        "officialEvidenceApplicationGuidanceUrl": "https://www.uni-marburg.de/en/studying",
+        "checkedDate": "2026-12-30",
+        "_excelRow": 73
+      },
+      {
+        "recordId": "P070",
+        "university": "University of Münster",
+        "programmeTrack": "M.Sc. Physics",
+        "applicationRoute": "Direct university portal",
+        "portalSystem": "University portal",
+        "primaryApplicationPortalUrl": "https://studienbewerbung.uni-muenster.de/bewerbungsportal/Start_Page.aspx?lng=en-GB",
+        "universityPortalUrlSecondStageIfSeparate": null,
+        "portalRouteNotes": "University of Münster Online Application Portal.",
+        "linkVerificationStatus": "Direct portal verified",
+        "officialEvidenceApplicationGuidanceUrl": "https://studienbewerbung.uni-muenster.de/bewerbungsportal/Start_Page.aspx?lng=en-GB",
+        "checkedDate": "2026-12-30",
+        "_excelRow": 74
+      },
+      {
+        "recordId": "P071",
+        "university": "University of Duisburg-Essen",
+        "programmeTrack": "M.Sc. Physics",
+        "applicationRoute": "Direct university portal",
+        "portalSystem": "UDE portal",
+        "primaryApplicationPortalUrl": "https://campus.uni-due.de/",
+        "universityPortalUrlSecondStageIfSeparate": null,
+        "portalRouteNotes": "UDE's international-admissions guidance directs Master's applicants outside its named uni-assist exceptions to the university's own application portal. The Physics Master's route should still be reconfirmed in the current programme call.",
+        "linkVerificationStatus": "Direct UDE application portal identified; verify programme-specific route",
+        "officialEvidenceApplicationGuidanceUrl": "https://www.uni-due.de/international/international-admissions-en.php",
+        "checkedDate": "2026-12-30",
+        "_excelRow": 75
+      },
+      {
+        "recordId": "P072",
+        "university": "University of Trier",
+        "programmeTrack": "M.Sc. Data Science",
+        "applicationRoute": "Direct university portal",
+        "portalSystem": "PORTA",
+        "primaryApplicationPortalUrl": "https://porta.uni-trier.de/",
+        "universityPortalUrlSecondStageIfSeparate": null,
+        "portalRouteNotes": "PORTA is the official Trier University online application portal.",
+        "linkVerificationStatus": "Direct portal verified",
+        "officialEvidenceApplicationGuidanceUrl": "https://www.uni-trier.de/en/studies/application-admission",
+        "checkedDate": "2026-12-30",
+        "_excelRow": 76
+      },
+      {
+        "recordId": "P073",
+        "university": "University of Konstanz",
+        "programmeTrack": "M.Sc. Physics",
+        "applicationRoute": "Direct university portal",
+        "portalSystem": "Konstanz portal",
+        "primaryApplicationPortalUrl": "https://zeus.uni-konstanz.de/",
+        "universityPortalUrlSecondStageIfSeparate": null,
+        "portalRouteNotes": "ZEuS is the central student and applicant portal; confirm Physics Master's international application path and language requirements.",
+        "linkVerificationStatus": "Direct portal verified; programme process should be checked",
+        "officialEvidenceApplicationGuidanceUrl": "https://www.uni-konstanz.de/en/study/",
+        "checkedDate": "2026-12-30",
+        "_excelRow": 77
+      },
+      {
+        "recordId": "P074",
+        "university": "University of Hohenheim",
+        "programmeTrack": "M.Sc. Earth and Climate System Science",
+        "applicationRoute": "Direct university portal",
+        "portalSystem": "HohCampus",
+        "primaryApplicationPortalUrl": "https://hohcampus.uni-hohenheim.de/qisserver/pages/cs/sys/portal/hisinoneStartPage.faces?init=y&noDBAction=y&page=1",
+        "universityPortalUrlSecondStageIfSeparate": null,
+        "portalRouteNotes": "HohCampus is the official online application portal; the current system page lists the programme.",
+        "linkVerificationStatus": "Direct portal verified",
+        "officialEvidenceApplicationGuidanceUrl": "https://hohcampus.uni-hohenheim.de/qisserver/pages/cs/sys/portal/hisinoneStartPage.faces?init=y&noDBAction=y&page=1",
+        "checkedDate": "2026-12-30",
+        "_excelRow": 78
+      },
+      {
+        "recordId": "P075",
+        "university": "Technical University of Munich",
+        "programmeTrack": "M.Sc. Physics (Applied & Engineering Physics)",
+        "applicationRoute": "uni-assist VPD first, then university portal",
+        "portalSystem": "VPD + TUMonline",
+        "primaryApplicationPortalUrl": "https://campus.tum.de/",
+        "universityPortalUrlSecondStageIfSeparate": null,
+        "portalRouteNotes": "Submit the Master's application through TUMonline. Check the current country-specific application instructions to determine whether a uni-assist VPD is required for the specific prior degree.",
+        "linkVerificationStatus": "Direct university application portal verified; VPD applicability is applicant/country-specific",
+        "officialEvidenceApplicationGuidanceUrl": "https://www.tum.de/en/studies/application/master/application-master/",
+        "checkedDate": "2026-12-30",
+        "_excelRow": 79
+      },
+      {
+        "recordId": "P076",
+        "university": "Technical University of Munich",
+        "programmeTrack": "M.Sc. Materials Science & Engineering",
+        "applicationRoute": "uni-assist VPD first, then university portal",
+        "portalSystem": "VPD + TUMonline",
+        "primaryApplicationPortalUrl": "https://campus.tum.de/",
+        "universityPortalUrlSecondStageIfSeparate": null,
+        "portalRouteNotes": "Submit the Master's application through TUMonline. Check the current country-specific application instructions to determine whether a uni-assist VPD is required for the specific prior degree.",
+        "linkVerificationStatus": "Direct university application portal verified; VPD applicability is applicant/country-specific",
+        "officialEvidenceApplicationGuidanceUrl": "https://www.tum.de/en/studies/application/master/application-master/",
+        "checkedDate": "2026-12-30",
+        "_excelRow": 80
+      }
+    ]
   }
 };
 
@@ -5498,6 +6856,9 @@ export const programmes = [
     "sourceRecordIdS": "1",
     "originalSourceStatusNotes": "Original status: todo; Original note: Already applied? No.",
     "lastChecked": "2026-12-30",
+    "primaryApplicationPortalUrl": "https://www.tucan.tu-darmstadt.de/",
+    "universityPortalUrlSecondStageIfSeparate": null,
+    "portalLinkNotesVerificationStatus": "Direct portal verified. TUCaN direct application portal Evidence: https://www.tu-darmstadt.de/studieren/studieninteressierte/bewerbung_zulassung_tu/online_bewerbung/index.en.jsp",
     "_excelRow": 5
   },
   {
@@ -5535,6 +6896,9 @@ export const programmes = [
     "sourceRecordIdS": "2",
     "originalSourceStatusNotes": "Original status: todo; Original note: NOT in user's already-applied list",
     "lastChecked": "2026-12-30",
+    "primaryApplicationPortalUrl": "https://my.uni-assist.de/",
+    "universityPortalUrlSecondStageIfSeparate": "https://my.fu-berlin.de/",
+    "portalLinkNotesVerificationStatus": "Two-stage route; My assist and FU account portal listed. Submit the FU-specific VPD in My assist first; then continue in the FU Application and Enrollment Portal. Check the FU portal instructions before account creation. Evidence: https://www.fu-berlin.de/en/studium/bewerbung/bewerbungsportal/index.html",
     "_excelRow": 6
   },
   {
@@ -5572,6 +6936,9 @@ export const programmes = [
     "sourceRecordIdS": "3",
     "originalSourceStatusNotes": "Original status: todo; Original note: User has applied Cologne Physics only",
     "lastChecked": "Not independently checked",
+    "primaryApplicationPortalUrl": "https://my.uni-assist.de/",
+    "universityPortalUrlSecondStageIfSeparate": "https://klips2.uni-koeln.de/",
+    "portalLinkNotesVerificationStatus": "Two-stage route verified. Obtain the Cologne-specific VPD through My assist, then apply in KLIPS 2.0. External applicants create a base account. Evidence: https://wiso.uni-koeln.de/en/studies/application/master/application-portal-klips",
     "_excelRow": 7
   },
   {
@@ -5609,6 +6976,9 @@ export const programmes = [
     "sourceRecordIdS": "4",
     "originalSourceStatusNotes": "Original status: todo; Original note: Verify current intake route",
     "lastChecked": "Not independently checked",
+    "primaryApplicationPortalUrl": "https://agnes.hu-berlin.de/elsa/pages/login_hub.faces",
+    "universityPortalUrlSecondStageIfSeparate": null,
+    "portalLinkNotesVerificationStatus": "Direct portal verified. AGNES Bewerber:innen login. Create the applicant account before starting the application. Evidence: https://agnes.hu-berlin.de/elsa/pages/login_hub.faces",
     "_excelRow": 8
   },
   {
@@ -5646,6 +7016,9 @@ export const programmes = [
     "sourceRecordIdS": "5",
     "originalSourceStatusNotes": "Original status: todo; Original note: IELTS 6.5 > 6.0",
     "lastChecked": "2026-12-30",
+    "primaryApplicationPortalUrl": "https://my.uni-assist.de/",
+    "universityPortalUrlSecondStageIfSeparate": null,
+    "portalLinkNotesVerificationStatus": "My assist route verified for foreign Bachelor's. For a Bachelor's degree obtained abroad, BTU says Master's applications generally go through My assist; myBTU is for exceptions / applicants with German degrees. Evidence: https://www.b-tu.de/en/study/before-studying/application-admission-enrollment/master-degree-programmes",
     "_excelRow": 9
   },
   {
@@ -5683,6 +7056,9 @@ export const programmes = [
     "sourceRecordIdS": "6",
     "originalSourceStatusNotes": "Original status: todo; Original note: Top actionable option",
     "lastChecked": "2026-12-30",
+    "primaryApplicationPortalUrl": "https://my.uni-assist.de/",
+    "universityPortalUrlSecondStageIfSeparate": null,
+    "portalLinkNotesVerificationStatus": "My assist route verified. International applicants with foreign prior qualifications apply via uni-assist, according to Rostock's official instructions. Evidence: https://www.uni-rostock.de/en/study/international-students/degree-students/application-for-non-german-prospective-students-via-uni-assist/",
     "_excelRow": 10
   },
   {
@@ -5720,6 +7096,9 @@ export const programmes = [
     "sourceRecordIdS": "6",
     "originalSourceStatusNotes": "Original status: todo; Original note: Top actionable option",
     "lastChecked": "2026-12-30",
+    "primaryApplicationPortalUrl": "https://my.uni-assist.de/",
+    "universityPortalUrlSecondStageIfSeparate": null,
+    "portalLinkNotesVerificationStatus": "My assist route verified. International applicants with foreign prior qualifications apply via uni-assist, according to Rostock's official instructions. Evidence: https://www.uni-rostock.de/en/study/international-students/degree-students/application-for-non-german-prospective-students-via-uni-assist/",
     "_excelRow": 11
   },
   {
@@ -5757,6 +7136,9 @@ export const programmes = [
     "sourceRecordIdS": "7",
     "originalSourceStatusNotes": "Original status: todo; Original note: Joint with HS Emden/Leer",
     "lastChecked": "2026-12-30",
+    "primaryApplicationPortalUrl": "https://my.uni-assist.de/",
+    "universityPortalUrlSecondStageIfSeparate": null,
+    "portalLinkNotesVerificationStatus": "My assist route verified. Oldenburg directs international applicants with foreign prior education through uni-assist. Evidence: https://uol.de/en/study-in-oldenburg/application",
     "_excelRow": 12
   },
   {
@@ -5794,6 +7176,9 @@ export const programmes = [
     "sourceRecordIdS": "8; 63",
     "originalSourceStatusNotes": "Original status: todo; Original note: Merged source record 63 ('Physics/Quantum') as a duplicate label for this same M.Sc. Physics entry.",
     "lastChecked": "Not independently checked",
+    "primaryApplicationPortalUrl": "https://sim.uni-saarland.de/bewerbung",
+    "universityPortalUrlSecondStageIfSeparate": null,
+    "portalLinkNotesVerificationStatus": "Direct portal verified. SIM Saarland online application portal. Evidence: https://www.uni-saarland.de/en/study/programmes/master/physics.html",
     "_excelRow": 13
   },
   {
@@ -5831,6 +7216,9 @@ export const programmes = [
     "sourceRecordIdS": "9",
     "originalSourceStatusNotes": "Original status: todo; Original note: Very promising: direct TUCaN, no NC",
     "lastChecked": "2026-12-30",
+    "primaryApplicationPortalUrl": "https://www.tucan.tu-darmstadt.de/",
+    "universityPortalUrlSecondStageIfSeparate": null,
+    "portalLinkNotesVerificationStatus": "Direct portal verified. TUCaN is the direct application portal for TU Darmstadt. Evidence: https://www.tu-darmstadt.de/studieren/studieninteressierte/bewerbung_zulassung_tu/online_bewerbung/index.en.jsp",
     "_excelRow": 14
   },
   {
@@ -5868,6 +7256,9 @@ export const programmes = [
     "sourceRecordIdS": "10",
     "originalSourceStatusNotes": "Original status: todo; Original note: TOP NEW OPTION: direct portal, tuition-free, IELTS 5.5",
     "lastChecked": "2026-12-30",
+    "primaryApplicationPortalUrl": "https://jguinone.uni-mainz.de/qisserver/pages/cs/sys/portal/hisinOneStartPage.faces",
+    "universityPortalUrlSecondStageIfSeparate": null,
+    "portalLinkNotesVerificationStatus": "Direct portal verified; new system for SS 2027. JGU's new JGUin1 application portal is specified for applications from Summer Semester 2027. Evidence: https://info.jogustine.en.uni-mainz.de/applicants/",
     "_excelRow": 15
   },
   {
@@ -5905,6 +7296,9 @@ export const programmes = [
     "sourceRecordIdS": "11",
     "originalSourceStatusNotes": "Original status: todo; Original note: MSE EN accessible; verify materials prereqs",
     "lastChecked": "2026-12-30",
+    "primaryApplicationPortalUrl": "https://vibs.uni-augsburg.de/",
+    "universityPortalUrlSecondStageIfSeparate": null,
+    "portalLinkNotesVerificationStatus": "Direct portal verified. VIBS applicant portal; applicant registration is required. Evidence: https://www.uni-augsburg.de/en/studium/bewerbung/bewerbung/",
     "_excelRow": 16
   },
   {
@@ -5942,6 +7336,9 @@ export const programmes = [
     "sourceRecordIdS": "12",
     "originalSourceStatusNotes": "Original status: todo; Original note: TOP NEW WINTER OPTION: direct STiNE",
     "lastChecked": "2026-12-30",
+    "primaryApplicationPortalUrl": "https://www.stine.uni-hamburg.de/",
+    "universityPortalUrlSecondStageIfSeparate": null,
+    "portalLinkNotesVerificationStatus": "Direct portal verified. STiNE is the University of Hamburg's online application portal. It may be unavailable during scheduled maintenance. Evidence: https://www.uni-hamburg.de/en/campuscenter/bewerbung/master/online-bewerbung.html",
     "_excelRow": 17
   },
   {
@@ -5979,6 +7376,9 @@ export const programmes = [
     "sourceRecordIdS": "13",
     "originalSourceStatusNotes": "Original status: todo; Original note: TOP NEW WINTER OPTION: tuition-free, direct portal",
     "lastChecked": "Not independently checked",
+    "primaryApplicationPortalUrl": "https://www.gradschool.physics.uni-bonn.de/applying/applying-for-msc-university-of-bonn",
+    "universityPortalUrlSecondStageIfSeparate": null,
+    "portalLinkNotesVerificationStatus": "Programme application page; live form seasonal. Bonn Physics / Astrophysics M.Sc. uses the department's own online application procedure. The portal link is announced on this page and opens only a few weeks before the deadline. Evidence: https://www.gradschool.physics.uni-bonn.de/applying/applying-for-msc-university-of-bonn",
     "_excelRow": 18
   },
   {
@@ -6016,6 +7416,9 @@ export const programmes = [
     "sourceRecordIdS": "14",
     "originalSourceStatusNotes": "Original status: todo; Original note: TOP NEW WINTER OPTION: direct unisono",
     "lastChecked": "2026-12-30",
+    "primaryApplicationPortalUrl": "https://unisono.uni-siegen.de/qisserver/pages/cs/sys/portal/hisinoneStartPage.faces",
+    "universityPortalUrlSecondStageIfSeparate": null,
+    "portalLinkNotesVerificationStatus": "Direct portal verified. UNISONO online application portal; applicants create an account before submitting. Evidence: https://www.uni-siegen.de/en/studsek/online-services",
     "_excelRow": 19
   },
   {
@@ -6053,6 +7456,9 @@ export const programmes = [
     "sourceRecordIdS": "15",
     "originalSourceStatusNotes": "Original status: todo; Original note: STRONG NEW WINTER OPTION: conditional ≤30 ECTS",
     "lastChecked": "2026-12-30",
+    "primaryApplicationPortalUrl": "https://apply.physik.rptu.de/",
+    "universityPortalUrlSecondStageIfSeparate": null,
+    "portalLinkNotesVerificationStatus": "Direct programme portal verified. Dedicated international application platform for Advanced Quantum Physics. Evidence: https://apply.physik.rptu.de/",
     "_excelRow": 20
   },
   {
@@ -6090,6 +7496,9 @@ export const programmes = [
     "sourceRecordIdS": "16",
     "originalSourceStatusNotes": "Original status: todo; Original note: Strong Winter option: direct TUNE",
     "lastChecked": "2026-12-30",
+    "primaryApplicationPortalUrl": "https://tune.tuhh.de/",
+    "universityPortalUrlSecondStageIfSeparate": null,
+    "portalLinkNotesVerificationStatus": "Portal named in source; URL should be rechecked. TUHH TUNE applicant and campus-management portal. Confirm the current programme-specific route before submission. Evidence: https://www.tuhh.de/tuhh/en/studying",
     "_excelRow": 21
   },
   {
@@ -6127,6 +7536,9 @@ export const programmes = [
     "sourceRecordIdS": "17",
     "originalSourceStatusNotes": "Original status: todo; Original note: Intake & language suitability need checking",
     "lastChecked": "Not independently checked",
+    "primaryApplicationPortalUrl": "https://my.uni-assist.de/",
+    "universityPortalUrlSecondStageIfSeparate": null,
+    "portalLinkNotesVerificationStatus": "My assist route; programme-level portal link not separate. International applicants with foreign qualifications apply through uni-assist. Evidence: https://www.hs-emden-leer.de/en/current-students/degree-courses/all-study-programmes/translate-to-english-engineering-physics-msc",
     "_excelRow": 22
   },
   {
@@ -6164,6 +7576,9 @@ export const programmes = [
     "sourceRecordIdS": "18",
     "originalSourceStatusNotes": "Original status: todo; Original note: Strong option: Physics match, grade ≤3.0",
     "lastChecked": "2026-12-30",
+    "primaryApplicationPortalUrl": "https://my.uni-assist.de/",
+    "universityPortalUrlSecondStageIfSeparate": "https://digstu.hhu.de/",
+    "portalLinkNotesVerificationStatus": "Two-stage route; direct HHU portal identified. VPD / uni-assist first, followed by the HHU digital application portal (digstu / HISinOne). Verify programme-specific sequence in HHU instructions. Evidence: https://www.hhu.de/en/studies/application-and-enrolment/translate-to-english-bewerbungsportal",
     "_excelRow": 23
   },
   {
@@ -6201,6 +7616,9 @@ export const programmes = [
     "sourceRecordIdS": "19",
     "originalSourceStatusNotes": "Original status: todo; Original note: Strong Winter option: IELTS 6.5 exceeds 5.5",
     "lastChecked": "2026-12-30",
+    "primaryApplicationPortalUrl": "https://my.uni-assist.de/",
+    "universityPortalUrlSecondStageIfSeparate": null,
+    "portalLinkNotesVerificationStatus": "My assist route verified for non-EU applicants. For non-EU applicants with foreign qualifications, TU Dresden's general guidance directs applications through uni-assist; SELMA is for specified applicant categories. Evidence: https://tu-dresden.de/studium/vor-dem-studium/ressourcen/dateien/internationales/informationen-fuer-internationale-bewerber?lang=en",
     "_excelRow": 24
   },
   {
@@ -6238,6 +7656,9 @@ export const programmes = [
     "sourceRecordIdS": "20",
     "originalSourceStatusNotes": "Original status: todo; Original note: Materials has no GRE note",
     "lastChecked": "Not independently checked",
+    "primaryApplicationPortalUrl": "https://my.uni-assist.de/",
+    "universityPortalUrlSecondStageIfSeparate": null,
+    "portalLinkNotesVerificationStatus": "My assist route from programme record; recheck course-specific instructions. Application route in the programme record is uni-assist; PAUL is not substituted for the Bangladesh/foreign-degree route. Evidence: https://www.uni-assist.de/en/",
     "_excelRow": 25
   },
   {
@@ -6275,6 +7696,9 @@ export const programmes = [
     "sourceRecordIdS": "21",
     "originalSourceStatusNotes": "Original status: todo; Original note: Skip M.Sc. Physics unless fluent in German",
     "lastChecked": "Not independently checked",
+    "primaryApplicationPortalUrl": "https://my.uni-assist.de/",
+    "universityPortalUrlSecondStageIfSeparate": "https://puls.uni-potsdam.de/qisserver/pages/cs/sys/portal/hisinoneStartPage.faces?page=1&sessionlanguage=en",
+    "portalLinkNotesVerificationStatus": "Two-stage route; PULS direct portal verified. VPD via My assist first, followed by PULS if the programme's admission procedure requires it. Evidence: https://puls.uni-potsdam.de/qisserver/pages/cs/sys/portal/hisinoneStartPage.faces?page=1&sessionlanguage=en",
     "_excelRow": 26
   },
   {
@@ -6312,6 +7736,9 @@ export const programmes = [
     "sourceRecordIdS": "21",
     "originalSourceStatusNotes": "Original status: todo; Original note: Skip M.Sc. Physics unless fluent in German",
     "lastChecked": "2026-12-30",
+    "primaryApplicationPortalUrl": "https://my.uni-assist.de/",
+    "universityPortalUrlSecondStageIfSeparate": "https://puls.uni-potsdam.de/qisserver/pages/cs/sys/portal/hisinoneStartPage.faces?page=1&sessionlanguage=en",
+    "portalLinkNotesVerificationStatus": "Two-stage route; PULS direct portal verified. VPD via My assist first, followed by PULS if required by the Astrophysics programme. Evidence: https://puls.uni-potsdam.de/qisserver/pages/cs/sys/portal/hisinoneStartPage.faces?page=1&sessionlanguage=en",
     "_excelRow": 27
   },
   {
@@ -6349,6 +7776,9 @@ export const programmes = [
     "sourceRecordIdS": "22",
     "originalSourceStatusNotes": "Original status: todo; Original note: AFM explicitly accepts BSc Physics",
     "lastChecked": "2026-12-30",
+    "primaryApplicationPortalUrl": "https://my.uni-assist.de/",
+    "universityPortalUrlSecondStageIfSeparate": null,
+    "portalLinkNotesVerificationStatus": "Route requires programme-specific confirmation. The programme record allows uni-assist or EduApplication; the official international application guidance points most foreign applicants to uni-assist. Confirm Advanced Functional Materials route before paying. Evidence: https://www.tu-chemnitz.de/study-in-chemnitz/studium-in-chemnitz/bewerben.html.en",
     "_excelRow": 28
   },
   {
@@ -6386,6 +7816,9 @@ export const programmes = [
     "sourceRecordIdS": "23",
     "originalSourceStatusNotes": "Original status: todo; Original note: CSiS attractive Winter computational option",
     "lastChecked": "2026-12-30",
+    "primaryApplicationPortalUrl": "https://my.uni-assist.de/",
+    "universityPortalUrlSecondStageIfSeparate": null,
+    "portalLinkNotesVerificationStatus": "My assist route from programme record. The source record specifies uni-assist for this programme. Evidence: https://www.uni-assist.de/en/",
     "_excelRow": 29
   },
   {
@@ -6423,6 +7856,9 @@ export const programmes = [
     "sourceRecordIdS": "24",
     "originalSourceStatusNotes": "Original status: todo; Original note: Grade/selection and non-EU tuition are obstacles",
     "lastChecked": "Not independently checked",
+    "primaryApplicationPortalUrl": "https://campus.uni-stuttgart.de/",
+    "universityPortalUrlSecondStageIfSeparate": null,
+    "portalLinkNotesVerificationStatus": "Direct portal verified. C@MPUS is the mandatory online application system for all University of Stuttgart applicants. Evidence: https://www.uni-stuttgart.de/en/study/application/online/",
     "_excelRow": 30
   },
   {
@@ -6460,6 +7896,9 @@ export const programmes = [
     "sourceRecordIdS": "25",
     "originalSourceStatusNotes": "Original status: todo; Original note: Electronics/EE prerequisites may be gaps",
     "lastChecked": "Not independently checked",
+    "primaryApplicationPortalUrl": "https://sim.uni-saarland.de/bewerbung",
+    "universityPortalUrlSecondStageIfSeparate": null,
+    "portalLinkNotesVerificationStatus": "Direct portal verified. SIM Saarland online application portal. Evidence: https://www.uni-saarland.de/en/study/programmes/master/quantum-engineering.html",
     "_excelRow": 31
   },
   {
@@ -6497,6 +7936,9 @@ export const programmes = [
     "sourceRecordIdS": "26",
     "originalSourceStatusNotes": "Original status: todo; Original note: Competitive academic assessment",
     "lastChecked": "Not independently checked",
+    "primaryApplicationPortalUrl": "https://heico.uni-heidelberg.de/",
+    "universityPortalUrlSecondStageIfSeparate": null,
+    "portalLinkNotesVerificationStatus": "Portal identified; programme route should be checked. heiCO campus / application system. Confirm the Physics Master's programme's route and current admission statute on the official application page. Evidence: https://www.uni-heidelberg.de/en/study/application-enrolment",
     "_excelRow": 32
   },
   {
@@ -6534,6 +7976,9 @@ export const programmes = [
     "sourceRecordIdS": "27",
     "originalSourceStatusNotes": "Original status: todo; Original note: Earth science/geophysics coursework may be missing",
     "lastChecked": "Not independently checked",
+    "primaryApplicationPortalUrl": "https://www.uni-kiel.de/en/studium/application",
+    "universityPortalUrlSecondStageIfSeparate": null,
+    "portalLinkNotesVerificationStatus": "Official application guidance page; direct portal not confirmed. Official Kiel application and admission guidance. A programme-specific login destination was not independently verified in this pass. Evidence: https://www.uni-kiel.de/en/studium/application",
     "_excelRow": 33
   },
   {
@@ -6571,6 +8016,9 @@ export const programmes = [
     "sourceRecordIdS": "28",
     "originalSourceStatusNotes": "Original status: todo; Original note: Merged note from source record 57: an unverified social-list lead mentioned 'Photonics / Materials / Energy-related Physics'; no separate programme was established by the supplied source. Do not treat this as an additional degree.",
     "lastChecked": "Not independently checked",
+    "primaryApplicationPortalUrl": "https://campus.uni-freiburg.de/qisserver/pages/cs/sys/portal/subMenu.faces?navigationPosition=hisinoneapp_studi_no_login",
+    "universityPortalUrlSecondStageIfSeparate": null,
+    "portalLinkNotesVerificationStatus": "Direct portal verified. University of Freiburg HISinOne online application portal. Evidence: https://uni-freiburg.de/en/studies/applying/how-do-i-apply/index.html",
     "_excelRow": 34
   },
   {
@@ -6608,6 +8056,9 @@ export const programmes = [
     "sourceRecordIdS": "29",
     "originalSourceStatusNotes": "Original status: todo; Original note: Likely not eligible if 2.9 threshold applies",
     "lastChecked": "Not independently checked",
+    "primaryApplicationPortalUrl": "https://international.tu-dortmund.de/en/international-applicants/application/master/",
+    "universityPortalUrlSecondStageIfSeparate": null,
+    "portalLinkNotesVerificationStatus": "Official route page; exact submission portal depends on applicant group. Official Master's application route page for international applicants. Applicant category determines the portal and process; follow the relevant non-EU instructions on this page. Evidence: https://international.tu-dortmund.de/en/international-applicants/application/master/",
     "_excelRow": 35
   },
   {
@@ -6645,6 +8096,9 @@ export const programmes = [
     "sourceRecordIdS": "30",
     "originalSourceStatusNotes": "Original status: todo; Original note: Merged note from source record 57: the broad 'Photonics / Materials / Energy-related Physics' social-list wording was not a verified standalone programme.",
     "lastChecked": "Not independently checked",
+    "primaryApplicationPortalUrl": "https://campus.uni-freiburg.de/qisserver/pages/cs/sys/portal/subMenu.faces?navigationPosition=hisinoneapp_studi_no_login",
+    "universityPortalUrlSecondStageIfSeparate": null,
+    "portalLinkNotesVerificationStatus": "Direct portal verified. University of Freiburg HISinOne online application portal. Evidence: https://uni-freiburg.de/en/studies/applying/how-do-i-apply/index.html",
     "_excelRow": 36
   },
   {
@@ -6682,6 +8136,9 @@ export const programmes = [
     "sourceRecordIdS": "31",
     "originalSourceStatusNotes": "Original status: todo; Original note: Chemistry credit shortfall likely",
     "lastChecked": "Not independently checked",
+    "primaryApplicationPortalUrl": "https://www.stine.uni-hamburg.de/",
+    "universityPortalUrlSecondStageIfSeparate": null,
+    "portalLinkNotesVerificationStatus": "Direct portal verified. STiNE is the University of Hamburg's online application portal. Evidence: https://www.uni-hamburg.de/en/campuscenter/bewerbung/master/online-bewerbung.html",
     "_excelRow": 37
   },
   {
@@ -6719,6 +8176,9 @@ export const programmes = [
     "sourceRecordIdS": "32",
     "originalSourceStatusNotes": "Original status: todo; Original note: Skip German M.Sc. Physics",
     "lastChecked": "Not independently checked",
+    "primaryApplicationPortalUrl": "https://campusonline.uni-bayreuth.de/",
+    "universityPortalUrlSecondStageIfSeparate": null,
+    "portalLinkNotesVerificationStatus": "Direct portal identified; start from official application page if redirect fails. CAMPUSonline is the University of Bayreuth's direct application and enrolment portal. Evidence: https://www.studierendenkanzlei.uni-bayreuth.de/en/prospective-students/application-enrolment/index.html",
     "_excelRow": 38
   },
   {
@@ -6756,6 +8216,9 @@ export const programmes = [
     "sourceRecordIdS": "32",
     "originalSourceStatusNotes": "Original status: todo; Original note: Skip German M.Sc. Physics",
     "lastChecked": "2026-12-30",
+    "primaryApplicationPortalUrl": "https://campusonline.uni-bayreuth.de/",
+    "universityPortalUrlSecondStageIfSeparate": null,
+    "portalLinkNotesVerificationStatus": "Direct portal identified; start from official application page if redirect fails. CAMPUSonline is the University of Bayreuth's direct application and enrolment portal. Evidence: https://www.studierendenkanzlei.uni-bayreuth.de/en/prospective-students/application-enrolment/index.html",
     "_excelRow": 39
   },
   {
@@ -6793,6 +8256,9 @@ export const programmes = [
     "sourceRecordIdS": "33",
     "originalSourceStatusNotes": "Original status: todo; Original note: No standalone M.Sc. Photonics found",
     "lastChecked": "Not independently checked",
+    "primaryApplicationPortalUrl": "https://my.uni-assist.de/",
+    "universityPortalUrlSecondStageIfSeparate": "https://www.tu-ilmenau.de/apply",
+    "portalLinkNotesVerificationStatus": "Primary route My assist; second-step route needs course-specific check. The record indicates uni-assist plus university application information. Use My assist as the initial foreign-qualification route and confirm whether a later university portal step is required. Evidence: https://www.tu-ilmenau.de/en/study",
     "_excelRow": 40
   },
   {
@@ -6830,6 +8296,9 @@ export const programmes = [
     "sourceRecordIdS": "34",
     "originalSourceStatusNotes": "Original status: todo; Original note: Poor fit for pure Physics",
     "lastChecked": "Not independently checked",
+    "primaryApplicationPortalUrl": "https://my.uni-assist.de/",
+    "universityPortalUrlSecondStageIfSeparate": "https://www.ismll.uni-hildesheim.de/apply/",
+    "portalLinkNotesVerificationStatus": "Two-stage international route; programme system identified. International applicants first use uni-assist; after forwarding, the department provides login details for its Data Analytics / IML application system if required. Evidence: https://www.uni-hildesheim.de/en/international/incoming/international-prospective-students/",
     "_excelRow": 41
   },
   {
@@ -6867,6 +8336,9 @@ export const programmes = [
     "sourceRecordIdS": "35; 71",
     "originalSourceStatusNotes": "Original status: applied; Original note: Already applied",
     "lastChecked": "2026-12-30",
+    "primaryApplicationPortalUrl": "https://my.uni-assist.de/",
+    "universityPortalUrlSecondStageIfSeparate": null,
+    "portalLinkNotesVerificationStatus": "My assist route from programme record. The source record specifies uni-assist for the Physics Master's programme. Evidence: https://www.uni-kassel.de/uni/en/study/application-enrolment/application-and-admission",
     "_excelRow": 42
   },
   {
@@ -6904,6 +8376,9 @@ export const programmes = [
     "sourceRecordIdS": "36",
     "originalSourceStatusNotes": "Original status: applied; Original note: Already applied",
     "lastChecked": "2026-12-30",
+    "primaryApplicationPortalUrl": "https://my.uni-assist.de/",
+    "universityPortalUrlSecondStageIfSeparate": "https://klips2.uni-koeln.de/",
+    "portalLinkNotesVerificationStatus": "Two-stage route verified. Cologne-specific VPD through My assist first, then submit the Master's application in KLIPS 2.0. Evidence: https://physik.uni-koeln.de/studium-lehre/master-of-science/application",
     "_excelRow": 43
   },
   {
@@ -6941,6 +8416,9 @@ export const programmes = [
     "sourceRecordIdS": "37",
     "originalSourceStatusNotes": "Original status: ineligible; Original note: Profile: Physics relevant, but 2.45/4 may not convert",
     "lastChecked": "Not independently checked",
+    "primaryApplicationPortalUrl": "https://my.uni-assist.de/",
+    "universityPortalUrlSecondStageIfSeparate": null,
+    "portalLinkNotesVerificationStatus": "My assist route from programme record. Ulm's application route for this programme is uni-assist for the foreign degree. Evidence: https://www.uni-ulm.de/en/study/application-and-enrolment/masters-programmes/quantum-engineering/",
     "_excelRow": 44
   },
   {
@@ -6978,6 +8456,9 @@ export const programmes = [
     "sourceRecordIdS": "38",
     "originalSourceStatusNotes": "Original status: applied; Original note: Already applied",
     "lastChecked": "2026-12-30",
+    "primaryApplicationPortalUrl": "https://my.uni-assist.de/",
+    "universityPortalUrlSecondStageIfSeparate": "https://almaweb.uni-leipzig.de/",
+    "portalLinkNotesVerificationStatus": "Two-stage / check programme instructions after uni-assist. My assist first for the foreign degree; AlmaWeb is the university applicant portal where applicable after university-side processing. Evidence: https://www.uni-leipzig.de/en/studying/prospective-students/courses-of-study/degree-programme/course/show/physik-m-sc",
     "_excelRow": 45
   },
   {
@@ -7015,6 +8496,9 @@ export const programmes = [
     "sourceRecordIdS": "39",
     "originalSourceStatusNotes": "Original status: applied; Original note: Already applied",
     "lastChecked": "Not independently checked",
+    "primaryApplicationPortalUrl": "https://campus.lmu.de/",
+    "universityPortalUrlSecondStageIfSeparate": null,
+    "portalLinkNotesVerificationStatus": "Direct portal verified. campusLMU is the new LMU application and enrolment platform, launched for Summer Semester 2027. Evidence: https://www.lmu.de/en/study/degree-students/applications-for-admission/",
     "_excelRow": 46
   },
   {
@@ -7052,6 +8536,9 @@ export const programmes = [
     "sourceRecordIdS": "40",
     "originalSourceStatusNotes": "Original status: ineligible; Original note: Likely poor fit",
     "lastChecked": "Not independently checked",
+    "primaryApplicationPortalUrl": "https://almaweb.uni-leipzig.de/",
+    "universityPortalUrlSecondStageIfSeparate": null,
+    "portalLinkNotesVerificationStatus": "Direct portal identified. AlmaWeb is the Leipzig online application portal; check the programme's exact route and eligibility before applying. Evidence: https://almaweb.uni-leipzig.de/",
     "_excelRow": 47
   },
   {
@@ -7089,6 +8576,9 @@ export const programmes = [
     "sourceRecordIdS": "41",
     "originalSourceStatusNotes": "Original status: ineligible; Original note: Low priority",
     "lastChecked": "Not independently checked",
+    "primaryApplicationPortalUrl": "https://heico.uni-heidelberg.de/",
+    "universityPortalUrlSecondStageIfSeparate": null,
+    "portalLinkNotesVerificationStatus": "Portal identified; programme route should be checked. heiCO campus / application system. Confirm this special pathway's eligibility and exact process before applying. Evidence: https://www.uni-heidelberg.de/en/study/application-enrolment",
     "_excelRow": 48
   },
   {
@@ -7126,6 +8616,9 @@ export const programmes = [
     "sourceRecordIdS": "42",
     "originalSourceStatusNotes": "Original status: ineligible; Original note: Self-funded cost concern",
     "lastChecked": "Not independently checked",
+    "primaryApplicationPortalUrl": "https://fusion-ep.eu/application",
+    "universityPortalUrlSecondStageIfSeparate": null,
+    "portalLinkNotesVerificationStatus": "Consortium application page verified. Consortium-specific FUSION-EP application page. Evidence: https://fusion-ep.eu/application",
     "_excelRow": 49
   },
   {
@@ -7163,6 +8656,9 @@ export const programmes = [
     "sourceRecordIdS": "43",
     "originalSourceStatusNotes": "Original status: applied; Original note: Already applied",
     "lastChecked": "Not independently checked",
+    "primaryApplicationPortalUrl": "https://campus.lmu.de/",
+    "universityPortalUrlSecondStageIfSeparate": null,
+    "portalLinkNotesVerificationStatus": "Direct portal verified. campusLMU is the new LMU application and enrolment platform for Summer Semester 2027. Evidence: https://www.lmu.de/en/study/degree-students/applications-for-admission/",
     "_excelRow": 50
   },
   {
@@ -7200,6 +8696,9 @@ export const programmes = [
     "sourceRecordIdS": "44",
     "originalSourceStatusNotes": "Original status: ineligible; Original note: Likely weak: Biology credits",
     "lastChecked": "Not independently checked",
+    "primaryApplicationPortalUrl": "https://sim.uni-saarland.de/bewerbung",
+    "universityPortalUrlSecondStageIfSeparate": null,
+    "portalLinkNotesVerificationStatus": "Direct portal verified. SIM Saarland online application portal. Evidence: https://www.uni-saarland.de/en/study/programmes/master/biophysics.html",
     "_excelRow": 51
   },
   {
@@ -7237,6 +8736,9 @@ export const programmes = [
     "sourceRecordIdS": "45",
     "originalSourceStatusNotes": "Original status: applied; Original note: Merged note from source record 69: 'Physics/Biophysics/Computational' was a broad programme-area label, not a confirmed separate degree title; the known exact Bielefeld programme is Mathematical and Theoretical Physics.",
     "lastChecked": "Not independently checked",
+    "primaryApplicationPortalUrl": "https://www.uni-bielefeld.de/studium/studieninteressierte/bewerbung/master/",
+    "universityPortalUrlSecondStageIfSeparate": null,
+    "portalLinkNotesVerificationStatus": "Official application page; direct login not verified. Official Bielefeld Master's application route page. A stable applicant-login endpoint was not independently confirmed in this pass. Evidence: https://www.uni-bielefeld.de/studium/studieninteressierte/bewerbung/master/",
     "_excelRow": 52
   },
   {
@@ -7274,6 +8776,9 @@ export const programmes = [
     "sourceRecordIdS": "46",
     "originalSourceStatusNotes": "Original status: applied; Original note: Already applied",
     "lastChecked": "2026-12-30",
+    "primaryApplicationPortalUrl": "https://alma.uni-tuebingen.de/",
+    "universityPortalUrlSecondStageIfSeparate": null,
+    "portalLinkNotesVerificationStatus": "Direct portal verified. ALMA is the University's Master's application portal. Evidence: https://uni-tuebingen.de/en/international/study-in-tuebingen/degree-seeking-students/application-and-admission-of-international-students/masters-courses/",
     "_excelRow": 53
   },
   {
@@ -7311,6 +8816,9 @@ export const programmes = [
     "sourceRecordIdS": "47",
     "originalSourceStatusNotes": "Original status: ineligible; Original note: Likely weak: missing Biology",
     "lastChecked": "Not independently checked",
+    "primaryApplicationPortalUrl": "https://my.uni-assist.de/",
+    "universityPortalUrlSecondStageIfSeparate": null,
+    "portalLinkNotesVerificationStatus": "My assist route from programme record. The programme record specifies uni-assist for the foreign-degree route. Evidence: https://www.uni-assist.de/en/",
     "_excelRow": 54
   },
   {
@@ -7348,6 +8856,9 @@ export const programmes = [
     "sourceRecordIdS": "48",
     "originalSourceStatusNotes": "Original status: applied; Original note: Already applied",
     "lastChecked": "2026-12-30",
+    "primaryApplicationPortalUrl": "https://alma.uni-tuebingen.de/",
+    "universityPortalUrlSecondStageIfSeparate": null,
+    "portalLinkNotesVerificationStatus": "Direct portal verified. ALMA is the University's Master's application portal. Evidence: https://uni-tuebingen.de/en/international/study-in-tuebingen/degree-seeking-students/application-and-admission-of-international-students/masters-courses/",
     "_excelRow": 55
   },
   {
@@ -7385,6 +8896,9 @@ export const programmes = [
     "sourceRecordIdS": "49",
     "originalSourceStatusNotes": "Original status: applied; Original note: Already applied",
     "lastChecked": "2026-12-30",
+    "primaryApplicationPortalUrl": "https://moin.uni-bremen.de/scripts/mgrqispi.dll?APPNAME=CampusNet&ARGUMENTS=-N000000000000002,-N000285,-ABUZenStart&PRGNAME=EXTERNALPAGES",
+    "universityPortalUrlSecondStageIfSeparate": null,
+    "portalLinkNotesVerificationStatus": "Direct portal verified. MOIN is the University of Bremen's online application portal for Master's programmes. Evidence: https://moin.uni-bremen.de/scripts/mgrqispi.dll?APPNAME=CampusNet&ARGUMENTS=-N000000000000002,-N000285,-ABUZenStart&PRGNAME=EXTERNALPAGES",
     "_excelRow": 56
   },
   {
@@ -7422,6 +8936,9 @@ export const programmes = [
     "sourceRecordIdS": "50",
     "originalSourceStatusNotes": "Original status: todo; Original note: Overlap with #29 The uploaded record marked this as a duplicate, but it is a distinct university/programme title in this list and has therefore been retained. Retained as a separate Medical Physics degree; not a duplicate of TU Dortmund M.Sc. Physics.",
     "lastChecked": "Not independently checked",
+    "primaryApplicationPortalUrl": "https://international.tu-dortmund.de/en/international-applicants/application/master/",
+    "universityPortalUrlSecondStageIfSeparate": null,
+    "portalLinkNotesVerificationStatus": "Official route page; exact submission portal depends on applicant group. Official Master's application route page for international applicants; follow the non-EU/EEA procedure for the exact portal. Evidence: https://international.tu-dortmund.de/en/international-applicants/application/master/",
     "_excelRow": 57
   },
   {
@@ -7459,6 +8976,9 @@ export const programmes = [
     "sourceRecordIdS": "51",
     "originalSourceStatusNotes": "Original status: applied; Original note: Already applied",
     "lastChecked": "2026-12-30",
+    "primaryApplicationPortalUrl": "https://friedolin2.uni-jena.de/",
+    "universityPortalUrlSecondStageIfSeparate": null,
+    "portalLinkNotesVerificationStatus": "Direct portal verified. Friedolin 2.0 is Jena's external online application portal for Master's programmes. Evidence: https://www.uni-jena.de/en/10495/master-s-application",
     "_excelRow": 58
   },
   {
@@ -7496,6 +9016,9 @@ export const programmes = [
     "sourceRecordIdS": "52",
     "originalSourceStatusNotes": "Original status: applied; Original note: Already applied",
     "lastChecked": "Not independently checked",
+    "primaryApplicationPortalUrl": "https://my.uni-assist.de/",
+    "universityPortalUrlSecondStageIfSeparate": null,
+    "portalLinkNotesVerificationStatus": "My assist route from programme record. The source record specifies uni-assist for international applicants. Evidence: https://www.uni-assist.de/en/",
     "_excelRow": 59
   },
   {
@@ -7533,6 +9056,9 @@ export const programmes = [
     "sourceRecordIdS": "53",
     "originalSourceStatusNotes": "Original status: ineligible; Original note: Barrier: mandatory GRE",
     "lastChecked": "Not independently checked",
+    "primaryApplicationPortalUrl": "https://wuestudy.uni-wuerzburg.de/",
+    "universityPortalUrlSecondStageIfSeparate": null,
+    "portalLinkNotesVerificationStatus": "Direct portal verified. WueStudy is the university's applicant and student portal; registration is required to submit an application. Evidence: https://www.uni-wuerzburg.de/en/study/",
     "_excelRow": 60
   },
   {
@@ -7570,6 +9096,9 @@ export const programmes = [
     "sourceRecordIdS": "54",
     "originalSourceStatusNotes": "Original status: ineligible; Original note: Low priority / poor fit",
     "lastChecked": "Not independently checked",
+    "primaryApplicationPortalUrl": "https://my.uni-assist.de/",
+    "universityPortalUrlSecondStageIfSeparate": null,
+    "portalLinkNotesVerificationStatus": "My assist route from programme record. The source record specifies uni-assist for the foreign-degree route. Evidence: https://www.uni-assist.de/en/",
     "_excelRow": 61
   },
   {
@@ -7607,6 +9136,9 @@ export const programmes = [
     "sourceRecordIdS": "55",
     "originalSourceStatusNotes": "Original status: todo; Original note: Overlap with #4 The uploaded record marked this as a duplicate, but it is a distinct university/programme title in this list and has therefore been retained.",
     "lastChecked": "Not independently checked",
+    "primaryApplicationPortalUrl": "https://hio.ruhr-uni-bochum.de/",
+    "universityPortalUrlSecondStageIfSeparate": null,
+    "portalLinkNotesVerificationStatus": "Direct portal verified. RUB's new HIO application portal. Use the international Master's instructions; Physics is not listed as a faculty-only exception. Evidence: https://studium.ruhr-uni-bochum.de/en/internationals-application-masters-degree",
     "_excelRow": 62
   },
   {
@@ -7644,6 +9176,9 @@ export const programmes = [
     "sourceRecordIdS": "56",
     "originalSourceStatusNotes": "Original status: todo; Original note: Overlap with #5 The uploaded record marked this as a duplicate, but it is a distinct university/programme title in this list and has therefore been retained.",
     "lastChecked": "Not independently checked",
+    "primaryApplicationPortalUrl": "https://campo.fau.de/",
+    "universityPortalUrlSecondStageIfSeparate": null,
+    "portalLinkNotesVerificationStatus": "Direct portal identified; confirm degree-specific application sequence. campo is FAU's online application and campus-management portal. Evidence: https://www.fau.eu/education/",
     "_excelRow": 63
   },
   {
@@ -7681,6 +9216,9 @@ export const programmes = [
     "sourceRecordIdS": "58",
     "originalSourceStatusNotes": "Original status: ineligible; Original note: Weak fit / high barrier",
     "lastChecked": "Not independently checked",
+    "primaryApplicationPortalUrl": "https://my.uni-assist.de/",
+    "universityPortalUrlSecondStageIfSeparate": null,
+    "portalLinkNotesVerificationStatus": "My assist route verified. University of Koblenz requires foreign-degree applicants to use My assist; the university warns not to use its own portal as a substitute for uni-assist. Evidence: https://www.uni-koblenz.de/en/international-relations-office/incomings/degree-seeking-students/apply-now/application-via-uni-assist",
     "_excelRow": 64
   },
   {
@@ -7718,6 +9256,9 @@ export const programmes = [
     "sourceRecordIdS": "59",
     "originalSourceStatusNotes": "Original status: ineligible; Original note: Lower priority",
     "lastChecked": "Not independently checked",
+    "primaryApplicationPortalUrl": "https://campus.uni-stuttgart.de/",
+    "universityPortalUrlSecondStageIfSeparate": null,
+    "portalLinkNotesVerificationStatus": "Direct portal verified. C@MPUS is the mandatory online application portal for University of Stuttgart applicants. Evidence: https://www.uni-stuttgart.de/en/study/application/online/",
     "_excelRow": 65
   },
   {
@@ -7755,6 +9296,9 @@ export const programmes = [
     "sourceRecordIdS": "60",
     "originalSourceStatusNotes": "Original status: ineligible; Original note: Low probability due to grade",
     "lastChecked": "Not independently checked",
+    "primaryApplicationPortalUrl": "https://mss.rub.de/",
+    "universityPortalUrlSecondStageIfSeparate": null,
+    "portalLinkNotesVerificationStatus": "Faculty-specific portal route verified; central HIO not used for programme application. This programme is a faculty-managed application exception. Use the MSS/ICAMS website and its international applicant instructions rather than the general HIO portal. Evidence: https://studienangebot.ruhr-uni-bochum.de/en/materials-science-and-simulation/master-1-subject",
     "_excelRow": 66
   },
   {
@@ -7792,6 +9336,9 @@ export const programmes = [
     "sourceRecordIdS": "61",
     "originalSourceStatusNotes": "Original status: ineligible; Original note: Skip traditional M.Sc. Physics",
     "lastChecked": "Not independently checked",
+    "primaryApplicationPortalUrl": "https://my.uni-assist.de/",
+    "universityPortalUrlSecondStageIfSeparate": null,
+    "portalLinkNotesVerificationStatus": "My assist route from programme record; verify exact programme rule. The source record specifies uni-assist for international applicants. Evidence: https://www.uni-assist.de/en/",
     "_excelRow": 67
   },
   {
@@ -7829,6 +9376,9 @@ export const programmes = [
     "sourceRecordIdS": "61",
     "originalSourceStatusNotes": "Original status: ineligible; Original note: Skip traditional M.Sc. Physics",
     "lastChecked": "2026-12-30",
+    "primaryApplicationPortalUrl": "https://my.uni-assist.de/",
+    "universityPortalUrlSecondStageIfSeparate": null,
+    "portalLinkNotesVerificationStatus": "My assist route from programme record. The source record specifies uni-assist; the programme's GEOMAR page gives the programme-specific application instructions. Evidence: https://www.geomar.de/studieren/msc-climate-physics/how-to-apply",
     "_excelRow": 68
   },
   {
@@ -7866,6 +9416,9 @@ export const programmes = [
     "sourceRecordIdS": "62",
     "originalSourceStatusNotes": "Original status: ineligible; Original note: Barrier: mandatory GRE",
     "lastChecked": "Not independently checked",
+    "primaryApplicationPortalUrl": "https://ecampus.uni-goettingen.de/",
+    "universityPortalUrlSecondStageIfSeparate": null,
+    "portalLinkNotesVerificationStatus": "Portal identified; programme-specific route should be checked. eCampus is the University of Göttingen's online campus portal; verify the Physics Master's non-EU route and mandatory GRE policy on the programme page. Evidence: https://www.uni-goettingen.de/en/study/119.html",
     "_excelRow": 69
   },
   {
@@ -7903,6 +9456,9 @@ export const programmes = [
     "sourceRecordIdS": "64",
     "originalSourceStatusNotes": "Original status: todo; Original note: Overlap with #21 The uploaded record marked this as a duplicate, but it is a distinct university/programme title in this list and has therefore been retained.",
     "lastChecked": "Not independently checked",
+    "primaryApplicationPortalUrl": "https://www.uni-regensburg.de/en/studies/prospective-students/access-application-enrollment/application",
+    "universityPortalUrlSecondStageIfSeparate": null,
+    "portalLinkNotesVerificationStatus": "Official route page; faculty submission route not confirmed. Regensburg states that most Master's applications are handled by the faculty; the central Campusportal may only be needed after faculty admission. Use this official application-procedure page for the Physics-specific route. Evidence: https://www.uni-regensburg.de/en/studies/prospective-students/access-application-enrollment/application",
     "_excelRow": 70
   },
   {
@@ -7940,6 +9496,9 @@ export const programmes = [
     "sourceRecordIdS": "65",
     "originalSourceStatusNotes": "Original status: ineligible; Original note: High grade barrier",
     "lastChecked": "Not independently checked",
+    "primaryApplicationPortalUrl": "https://friedolin2.uni-jena.de/",
+    "universityPortalUrlSecondStageIfSeparate": null,
+    "portalLinkNotesVerificationStatus": "Direct portal verified. Friedolin 2.0 is Jena's external online application portal for Master's programmes. Evidence: https://www.uni-jena.de/en/10495/master-s-application",
     "_excelRow": 71
   },
   {
@@ -7977,6 +9536,9 @@ export const programmes = [
     "sourceRecordIdS": "66",
     "originalSourceStatusNotes": "Original status: ineligible; Original note: Moderate/low priority",
     "lastChecked": "Not independently checked",
+    "primaryApplicationPortalUrl": "https://my.uni-assist.de/",
+    "universityPortalUrlSecondStageIfSeparate": null,
+    "portalLinkNotesVerificationStatus": "My assist route from programme record. The source record specifies uni-assist for foreign-degree applicants. Evidence: https://www.uni-assist.de/en/",
     "_excelRow": 72
   },
   {
@@ -8014,6 +9576,9 @@ export const programmes = [
     "sourceRecordIdS": "67",
     "originalSourceStatusNotes": "Original status: ineligible; Original note: Skip unless German DSH-2",
     "lastChecked": "Not independently checked",
+    "primaryApplicationPortalUrl": "https://my.uni-assist.de/",
+    "universityPortalUrlSecondStageIfSeparate": null,
+    "portalLinkNotesVerificationStatus": "My assist route from programme record. The source record specifies uni-assist for foreign-degree applicants; use the Marburg instructions to confirm the programme-specific route. Evidence: https://www.uni-marburg.de/en/studying",
     "_excelRow": 73
   },
   {
@@ -8051,6 +9616,9 @@ export const programmes = [
     "sourceRecordIdS": "68",
     "originalSourceStatusNotes": "Original status: todo; Original note: Overlap with #8 The uploaded record marked this as a duplicate, but it is a distinct university/programme title in this list and has therefore been retained.",
     "lastChecked": "Not independently checked",
+    "primaryApplicationPortalUrl": "https://studienbewerbung.uni-muenster.de/bewerbungsportal/Start_Page.aspx?lng=en-GB",
+    "universityPortalUrlSecondStageIfSeparate": null,
+    "portalLinkNotesVerificationStatus": "Direct portal verified. University of Münster Online Application Portal. Evidence: https://studienbewerbung.uni-muenster.de/bewerbungsportal/Start_Page.aspx?lng=en-GB",
     "_excelRow": 74
   },
   {
@@ -8088,6 +9656,9 @@ export const programmes = [
     "sourceRecordIdS": "70",
     "originalSourceStatusNotes": "Original status: ineligible; Original note: Verify language first",
     "lastChecked": "Not independently checked",
+    "primaryApplicationPortalUrl": "https://campus.uni-due.de/",
+    "universityPortalUrlSecondStageIfSeparate": null,
+    "portalLinkNotesVerificationStatus": "Direct UDE application portal identified; verify programme-specific route. UDE's international-admissions guidance directs Master's applicants outside its named uni-assist exceptions to the university's own application portal. The Physics Master's route should still be reconfirmed in the current programme call. Evidence: https://www.uni-due.de/international/international-admissions-en.php",
     "_excelRow": 75
   },
   {
@@ -8125,6 +9696,9 @@ export const programmes = [
     "sourceRecordIdS": "72",
     "originalSourceStatusNotes": "Original status: ineligible; Original note: Poor fit",
     "lastChecked": "Not independently checked",
+    "primaryApplicationPortalUrl": "https://porta.uni-trier.de/",
+    "universityPortalUrlSecondStageIfSeparate": null,
+    "portalLinkNotesVerificationStatus": "Direct portal verified. PORTA is the official Trier University online application portal. Evidence: https://www.uni-trier.de/en/studies/application-admission",
     "_excelRow": 76
   },
   {
@@ -8162,6 +9736,9 @@ export const programmes = [
     "sourceRecordIdS": "73",
     "originalSourceStatusNotes": "Original status: ineligible; Original note: Skip: requires German + BW tuition",
     "lastChecked": "Not independently checked",
+    "primaryApplicationPortalUrl": "https://zeus.uni-konstanz.de/",
+    "universityPortalUrlSecondStageIfSeparate": null,
+    "portalLinkNotesVerificationStatus": "Direct portal verified; programme process should be checked. ZEuS is the central student and applicant portal; confirm Physics Master's international application path and language requirements. Evidence: https://www.uni-konstanz.de/en/study/",
     "_excelRow": 77
   },
   {
@@ -8199,6 +9776,9 @@ export const programmes = [
     "sourceRecordIdS": "74",
     "originalSourceStatusNotes": "Original status: ineligible; Original note: Low priority",
     "lastChecked": "Not independently checked",
+    "primaryApplicationPortalUrl": "https://hohcampus.uni-hohenheim.de/qisserver/pages/cs/sys/portal/hisinoneStartPage.faces?init=y&noDBAction=y&page=1",
+    "universityPortalUrlSecondStageIfSeparate": null,
+    "portalLinkNotesVerificationStatus": "Direct portal verified. HohCampus is the official online application portal; the current system page lists the programme. Evidence: https://hohcampus.uni-hohenheim.de/qisserver/pages/cs/sys/portal/hisinoneStartPage.faces?init=y&noDBAction=y&page=1",
     "_excelRow": 78
   },
   {
@@ -8236,6 +9816,9 @@ export const programmes = [
     "sourceRecordIdS": "75",
     "originalSourceStatusNotes": "Original status: ineligible; Original note: Low priority / NOT low-CGPA-friendly",
     "lastChecked": "Not independently checked",
+    "primaryApplicationPortalUrl": "https://campus.tum.de/",
+    "universityPortalUrlSecondStageIfSeparate": null,
+    "portalLinkNotesVerificationStatus": "Direct university application portal verified; VPD applicability is applicant/country-specific. Submit the Master's application through TUMonline. Check the current country-specific application instructions to determine whether a uni-assist VPD is required for the specific prior degree. Evidence: https://www.tum.de/en/studies/application/master/application-master/",
     "_excelRow": 79
   },
   {
@@ -8273,6 +9856,9 @@ export const programmes = [
     "sourceRecordIdS": "76",
     "originalSourceStatusNotes": "Original status: ineligible; Original note: Low priority / NOT low-CGPA-friendly",
     "lastChecked": "Not independently checked",
+    "primaryApplicationPortalUrl": "https://campus.tum.de/",
+    "universityPortalUrlSecondStageIfSeparate": null,
+    "portalLinkNotesVerificationStatus": "Direct university application portal verified; VPD applicability is applicant/country-specific. Submit the Master's application through TUMonline. Check the current country-specific application instructions to determine whether a uni-assist VPD is required for the specific prior degree. Evidence: https://www.tum.de/en/studies/application/master/application-master/",
     "_excelRow": 80
   }
 ];
@@ -10108,6 +11694,1073 @@ export const subjectStatistics = [
   }
 ];
 
+export const applicationPortalLinks = [
+  {
+    "recordId": "P001",
+    "university": "TU Darmstadt",
+    "programmeTrack": "M.Sc. Physics",
+    "applicationRoute": "Direct university portal",
+    "portalSystem": "TUCaN",
+    "primaryApplicationPortalUrl": "https://www.tucan.tu-darmstadt.de/",
+    "universityPortalUrlSecondStageIfSeparate": null,
+    "portalRouteNotes": "TUCaN direct application portal",
+    "linkVerificationStatus": "Direct portal verified",
+    "officialEvidenceApplicationGuidanceUrl": "https://www.tu-darmstadt.de/studieren/studieninteressierte/bewerbung_zulassung_tu/online_bewerbung/index.en.jsp",
+    "checkedDate": "2026-12-30",
+    "_excelRow": 5
+  },
+  {
+    "recordId": "P002",
+    "university": "Freie Universität Berlin",
+    "programmeTrack": "M.Sc. Physics",
+    "applicationRoute": "uni-assist VPD first, then university portal",
+    "portalSystem": "uni-assist VPD + FU portal",
+    "primaryApplicationPortalUrl": "https://my.uni-assist.de/",
+    "universityPortalUrlSecondStageIfSeparate": "https://my.fu-berlin.de/",
+    "portalRouteNotes": "Submit the FU-specific VPD in My assist first; then continue in the FU Application and Enrollment Portal. Check the FU portal instructions before account creation.",
+    "linkVerificationStatus": "Two-stage route; My assist and FU account portal listed",
+    "officialEvidenceApplicationGuidanceUrl": "https://www.fu-berlin.de/en/studium/bewerbung/bewerbungsportal/index.html",
+    "checkedDate": "2026-12-30",
+    "_excelRow": 6
+  },
+  {
+    "recordId": "P003",
+    "university": "University of Cologne",
+    "programmeTrack": "M.Sc. Physics of the Earth and Atmosphere",
+    "applicationRoute": "uni-assist VPD first, then university portal",
+    "portalSystem": "VPD + KLIPS 2.0",
+    "primaryApplicationPortalUrl": "https://my.uni-assist.de/",
+    "universityPortalUrlSecondStageIfSeparate": "https://klips2.uni-koeln.de/",
+    "portalRouteNotes": "Obtain the Cologne-specific VPD through My assist, then apply in KLIPS 2.0. External applicants create a base account.",
+    "linkVerificationStatus": "Two-stage route verified",
+    "officialEvidenceApplicationGuidanceUrl": "https://wiso.uni-koeln.de/en/studies/application/master/application-portal-klips",
+    "checkedDate": "2026-12-30",
+    "_excelRow": 7
+  },
+  {
+    "recordId": "P004",
+    "university": "Humboldt University of Berlin",
+    "programmeTrack": "M.Sc. Optical Sciences",
+    "applicationRoute": "Direct university portal",
+    "portalSystem": "HU application",
+    "primaryApplicationPortalUrl": "https://agnes.hu-berlin.de/elsa/pages/login_hub.faces",
+    "universityPortalUrlSecondStageIfSeparate": null,
+    "portalRouteNotes": "AGNES Bewerber:innen login. Create the applicant account before starting the application.",
+    "linkVerificationStatus": "Direct portal verified",
+    "officialEvidenceApplicationGuidanceUrl": "https://agnes.hu-berlin.de/elsa/pages/login_hub.faces",
+    "checkedDate": "2026-12-30",
+    "_excelRow": 8
+  },
+  {
+    "recordId": "P005",
+    "university": "BTU Cottbus-Senftenberg",
+    "programmeTrack": "M.Sc. Physics",
+    "applicationRoute": "uni-assist application",
+    "portalSystem": "uni-assist",
+    "primaryApplicationPortalUrl": "https://my.uni-assist.de/",
+    "universityPortalUrlSecondStageIfSeparate": null,
+    "portalRouteNotes": "For a Bachelor's degree obtained abroad, BTU says Master's applications generally go through My assist; myBTU is for exceptions / applicants with German degrees.",
+    "linkVerificationStatus": "My assist route verified for foreign Bachelor's",
+    "officialEvidenceApplicationGuidanceUrl": "https://www.b-tu.de/en/study/before-studying/application-admission-enrollment/master-degree-programmes",
+    "checkedDate": "2026-12-30",
+    "_excelRow": 9
+  },
+  {
+    "recordId": "P006",
+    "university": "University of Rostock",
+    "programmeTrack": "M.Sc. Physics",
+    "applicationRoute": "uni-assist application",
+    "portalSystem": "uni-assist",
+    "primaryApplicationPortalUrl": "https://my.uni-assist.de/",
+    "universityPortalUrlSecondStageIfSeparate": null,
+    "portalRouteNotes": "International applicants with foreign prior qualifications apply via uni-assist, according to Rostock's official instructions.",
+    "linkVerificationStatus": "My assist route verified",
+    "officialEvidenceApplicationGuidanceUrl": "https://www.uni-rostock.de/en/study/international-students/degree-students/application-for-non-german-prospective-students-via-uni-assist/",
+    "checkedDate": "2026-12-30",
+    "_excelRow": 10
+  },
+  {
+    "recordId": "P007",
+    "university": "University of Rostock",
+    "programmeTrack": "M.Sc. Computational Science and Engineering (CSE) – Computational Physics specialisation",
+    "applicationRoute": "uni-assist application",
+    "portalSystem": "uni-assist",
+    "primaryApplicationPortalUrl": "https://my.uni-assist.de/",
+    "universityPortalUrlSecondStageIfSeparate": null,
+    "portalRouteNotes": "International applicants with foreign prior qualifications apply via uni-assist, according to Rostock's official instructions.",
+    "linkVerificationStatus": "My assist route verified",
+    "officialEvidenceApplicationGuidanceUrl": "https://www.uni-rostock.de/en/study/international-students/degree-students/application-for-non-german-prospective-students-via-uni-assist/",
+    "checkedDate": "2026-12-30",
+    "_excelRow": 11
+  },
+  {
+    "recordId": "P008",
+    "university": "University of Oldenburg",
+    "programmeTrack": "M.Sc. Engineering Physics",
+    "applicationRoute": "uni-assist application",
+    "portalSystem": "uni-assist",
+    "primaryApplicationPortalUrl": "https://my.uni-assist.de/",
+    "universityPortalUrlSecondStageIfSeparate": null,
+    "portalRouteNotes": "Oldenburg directs international applicants with foreign prior education through uni-assist.",
+    "linkVerificationStatus": "My assist route verified",
+    "officialEvidenceApplicationGuidanceUrl": "https://uol.de/en/study-in-oldenburg/application",
+    "checkedDate": "2026-12-30",
+    "_excelRow": 12
+  },
+  {
+    "recordId": "P009",
+    "university": "Saarland University",
+    "programmeTrack": "M.Sc. Physics",
+    "applicationRoute": "Direct university portal",
+    "portalSystem": "University portal",
+    "primaryApplicationPortalUrl": "https://sim.uni-saarland.de/bewerbung",
+    "universityPortalUrlSecondStageIfSeparate": null,
+    "portalRouteNotes": "SIM Saarland online application portal.",
+    "linkVerificationStatus": "Direct portal verified",
+    "officialEvidenceApplicationGuidanceUrl": "https://www.uni-saarland.de/en/study/programmes/master/physics.html",
+    "checkedDate": "2026-12-30",
+    "_excelRow": 13
+  },
+  {
+    "recordId": "P010",
+    "university": "TU Darmstadt",
+    "programmeTrack": "M.Sc. Materials Science",
+    "applicationRoute": "Direct university portal",
+    "portalSystem": "TUCaN",
+    "primaryApplicationPortalUrl": "https://www.tucan.tu-darmstadt.de/",
+    "universityPortalUrlSecondStageIfSeparate": null,
+    "portalRouteNotes": "TUCaN is the direct application portal for TU Darmstadt.",
+    "linkVerificationStatus": "Direct portal verified",
+    "officialEvidenceApplicationGuidanceUrl": "https://www.tu-darmstadt.de/studieren/studieninteressierte/bewerbung_zulassung_tu/online_bewerbung/index.en.jsp",
+    "checkedDate": "2026-12-30",
+    "_excelRow": 14
+  },
+  {
+    "recordId": "P011",
+    "university": "JGU Mainz",
+    "programmeTrack": "M.Sc. Physics",
+    "applicationRoute": "Direct university portal",
+    "portalSystem": "JGU Applicant Portal",
+    "primaryApplicationPortalUrl": "https://jguinone.uni-mainz.de/qisserver/pages/cs/sys/portal/hisinOneStartPage.faces",
+    "universityPortalUrlSecondStageIfSeparate": null,
+    "portalRouteNotes": "JGU's new JGUin1 application portal is specified for applications from Summer Semester 2027.",
+    "linkVerificationStatus": "Direct portal verified; new system for SS 2027",
+    "officialEvidenceApplicationGuidanceUrl": "https://info.jogustine.en.uni-mainz.de/applicants/",
+    "checkedDate": "2026-12-30",
+    "_excelRow": 15
+  },
+  {
+    "recordId": "P012",
+    "university": "University of Augsburg",
+    "programmeTrack": "M.Sc. Materials Science & Engineering",
+    "applicationRoute": "Direct university portal",
+    "portalSystem": "VIBS",
+    "primaryApplicationPortalUrl": "https://vibs.uni-augsburg.de/",
+    "universityPortalUrlSecondStageIfSeparate": null,
+    "portalRouteNotes": "VIBS applicant portal; applicant registration is required.",
+    "linkVerificationStatus": "Direct portal verified",
+    "officialEvidenceApplicationGuidanceUrl": "https://www.uni-augsburg.de/en/studium/bewerbung/bewerbung/",
+    "checkedDate": "2026-12-30",
+    "_excelRow": 16
+  },
+  {
+    "recordId": "P013",
+    "university": "University of Hamburg",
+    "programmeTrack": "M.Sc. Physics (International Programme)",
+    "applicationRoute": "Direct university portal",
+    "portalSystem": "STiNE",
+    "primaryApplicationPortalUrl": "https://www.stine.uni-hamburg.de/",
+    "universityPortalUrlSecondStageIfSeparate": null,
+    "portalRouteNotes": "STiNE is the University of Hamburg's online application portal. It may be unavailable during scheduled maintenance.",
+    "linkVerificationStatus": "Direct portal verified",
+    "officialEvidenceApplicationGuidanceUrl": "https://www.uni-hamburg.de/en/campuscenter/bewerbung/master/online-bewerbung.html",
+    "checkedDate": "2026-12-30",
+    "_excelRow": 17
+  },
+  {
+    "recordId": "P014",
+    "university": "University of Bonn",
+    "programmeTrack": "M.Sc. Physics",
+    "applicationRoute": "Direct university portal",
+    "portalSystem": "BCGS portal",
+    "primaryApplicationPortalUrl": "https://www.gradschool.physics.uni-bonn.de/applying/applying-for-msc-university-of-bonn",
+    "universityPortalUrlSecondStageIfSeparate": null,
+    "portalRouteNotes": "Bonn Physics / Astrophysics M.Sc. uses the department's own online application procedure. The portal link is announced on this page and opens only a few weeks before the deadline.",
+    "linkVerificationStatus": "Programme application page; live form seasonal",
+    "officialEvidenceApplicationGuidanceUrl": "https://www.gradschool.physics.uni-bonn.de/applying/applying-for-msc-university-of-bonn",
+    "checkedDate": "2026-12-30",
+    "_excelRow": 18
+  },
+  {
+    "recordId": "P015",
+    "university": "University of Siegen",
+    "programmeTrack": "M.Sc. Physics",
+    "applicationRoute": "Direct university portal",
+    "portalSystem": "unisono",
+    "primaryApplicationPortalUrl": "https://unisono.uni-siegen.de/qisserver/pages/cs/sys/portal/hisinoneStartPage.faces",
+    "universityPortalUrlSecondStageIfSeparate": null,
+    "portalRouteNotes": "UNISONO online application portal; applicants create an account before submitting.",
+    "linkVerificationStatus": "Direct portal verified",
+    "officialEvidenceApplicationGuidanceUrl": "https://www.uni-siegen.de/en/studsek/online-services",
+    "checkedDate": "2026-12-30",
+    "_excelRow": 19
+  },
+  {
+    "recordId": "P016",
+    "university": "RPTU Kaiserslautern-Landau",
+    "programmeTrack": "M.Sc. Advanced Quantum Physics",
+    "applicationRoute": "Direct programme/faculty portal",
+    "portalSystem": "apply.physik.rptu.de",
+    "primaryApplicationPortalUrl": "https://apply.physik.rptu.de/",
+    "universityPortalUrlSecondStageIfSeparate": null,
+    "portalRouteNotes": "Dedicated international application platform for Advanced Quantum Physics.",
+    "linkVerificationStatus": "Direct programme portal verified",
+    "officialEvidenceApplicationGuidanceUrl": "https://apply.physik.rptu.de/",
+    "checkedDate": "2026-12-30",
+    "_excelRow": 20
+  },
+  {
+    "recordId": "P017",
+    "university": "TUHH",
+    "programmeTrack": "M.Sc. Materials Science & Engineering",
+    "applicationRoute": "Direct university portal",
+    "portalSystem": "TUNE",
+    "primaryApplicationPortalUrl": "https://tune.tuhh.de/",
+    "universityPortalUrlSecondStageIfSeparate": null,
+    "portalRouteNotes": "TUHH TUNE applicant and campus-management portal. Confirm the current programme-specific route before submission.",
+    "linkVerificationStatus": "Portal named in source; URL should be rechecked",
+    "officialEvidenceApplicationGuidanceUrl": "https://www.tuhh.de/tuhh/en/studying",
+    "checkedDate": "2026-12-30",
+    "_excelRow": 21
+  },
+  {
+    "recordId": "P018",
+    "university": "HS Emden/Leer",
+    "programmeTrack": "M.Sc. Engineering Physics",
+    "applicationRoute": "uni-assist application",
+    "portalSystem": "uni-assist",
+    "primaryApplicationPortalUrl": "https://my.uni-assist.de/",
+    "universityPortalUrlSecondStageIfSeparate": null,
+    "portalRouteNotes": "International applicants with foreign qualifications apply through uni-assist.",
+    "linkVerificationStatus": "My assist route; programme-level portal link not separate",
+    "officialEvidenceApplicationGuidanceUrl": "https://www.hs-emden-leer.de/en/current-students/degree-courses/all-study-programmes/translate-to-english-engineering-physics-msc",
+    "checkedDate": "2026-12-30",
+    "_excelRow": 22
+  },
+  {
+    "recordId": "P019",
+    "university": "HHU Düsseldorf",
+    "programmeTrack": "M.Sc. Physics",
+    "applicationRoute": "uni-assist VPD first, then university portal",
+    "portalSystem": "VPD + HHU portal",
+    "primaryApplicationPortalUrl": "https://my.uni-assist.de/",
+    "universityPortalUrlSecondStageIfSeparate": "https://digstu.hhu.de/",
+    "portalRouteNotes": "VPD / uni-assist first, followed by the HHU digital application portal (digstu / HISinOne). Verify programme-specific sequence in HHU instructions.",
+    "linkVerificationStatus": "Two-stage route; direct HHU portal identified",
+    "officialEvidenceApplicationGuidanceUrl": "https://www.hhu.de/en/studies/application-and-enrolment/translate-to-english-bewerbungsportal",
+    "checkedDate": "2026-12-30",
+    "_excelRow": 23
+  },
+  {
+    "recordId": "P020",
+    "university": "TU Dresden",
+    "programmeTrack": "M.Sc. Physics",
+    "applicationRoute": "uni-assist application",
+    "portalSystem": "uni-assist",
+    "primaryApplicationPortalUrl": "https://my.uni-assist.de/",
+    "universityPortalUrlSecondStageIfSeparate": null,
+    "portalRouteNotes": "For non-EU applicants with foreign qualifications, TU Dresden's general guidance directs applications through uni-assist; SELMA is for specified applicant categories.",
+    "linkVerificationStatus": "My assist route verified for non-EU applicants",
+    "officialEvidenceApplicationGuidanceUrl": "https://tu-dresden.de/studium/vor-dem-studium/ressourcen/dateien/internationales/informationen-fuer-internationale-bewerber?lang=en",
+    "checkedDate": "2026-12-30",
+    "_excelRow": 24
+  },
+  {
+    "recordId": "P021",
+    "university": "Paderborn University",
+    "programmeTrack": "M.Sc. Materials Science",
+    "applicationRoute": "uni-assist application",
+    "portalSystem": "uni-assist",
+    "primaryApplicationPortalUrl": "https://my.uni-assist.de/",
+    "universityPortalUrlSecondStageIfSeparate": null,
+    "portalRouteNotes": "Application route in the programme record is uni-assist; PAUL is not substituted for the Bangladesh/foreign-degree route.",
+    "linkVerificationStatus": "My assist route from programme record; recheck course-specific instructions",
+    "officialEvidenceApplicationGuidanceUrl": "https://www.uni-assist.de/en/",
+    "checkedDate": "2026-12-30",
+    "_excelRow": 25
+  },
+  {
+    "recordId": "P022",
+    "university": "University of Potsdam",
+    "programmeTrack": "M.Sc. Physics",
+    "applicationRoute": "uni-assist VPD first, then university portal",
+    "portalSystem": "VPD + PULS",
+    "primaryApplicationPortalUrl": "https://my.uni-assist.de/",
+    "universityPortalUrlSecondStageIfSeparate": "https://puls.uni-potsdam.de/qisserver/pages/cs/sys/portal/hisinoneStartPage.faces?page=1&sessionlanguage=en",
+    "portalRouteNotes": "VPD via My assist first, followed by PULS if the programme's admission procedure requires it.",
+    "linkVerificationStatus": "Two-stage route; PULS direct portal verified",
+    "officialEvidenceApplicationGuidanceUrl": "https://puls.uni-potsdam.de/qisserver/pages/cs/sys/portal/hisinoneStartPage.faces?page=1&sessionlanguage=en",
+    "checkedDate": "2026-12-30",
+    "_excelRow": 26
+  },
+  {
+    "recordId": "P023",
+    "university": "University of Potsdam",
+    "programmeTrack": "M.Sc. Astrophysics",
+    "applicationRoute": "uni-assist VPD first, then university portal",
+    "portalSystem": "VPD + PULS",
+    "primaryApplicationPortalUrl": "https://my.uni-assist.de/",
+    "universityPortalUrlSecondStageIfSeparate": "https://puls.uni-potsdam.de/qisserver/pages/cs/sys/portal/hisinoneStartPage.faces?page=1&sessionlanguage=en",
+    "portalRouteNotes": "VPD via My assist first, followed by PULS if required by the Astrophysics programme.",
+    "linkVerificationStatus": "Two-stage route; PULS direct portal verified",
+    "officialEvidenceApplicationGuidanceUrl": "https://puls.uni-potsdam.de/qisserver/pages/cs/sys/portal/hisinoneStartPage.faces?page=1&sessionlanguage=en",
+    "checkedDate": "2026-12-30",
+    "_excelRow": 27
+  },
+  {
+    "recordId": "P024",
+    "university": "Chemnitz University of Technology",
+    "programmeTrack": "M.Sc. Advanced Functional Materials",
+    "applicationRoute": "uni-assist application",
+    "portalSystem": "uni-assist or EduApplication",
+    "primaryApplicationPortalUrl": "https://my.uni-assist.de/",
+    "universityPortalUrlSecondStageIfSeparate": null,
+    "portalRouteNotes": "The programme record allows uni-assist or EduApplication; the official international application guidance points most foreign applicants to uni-assist. Confirm Advanced Functional Materials route before paying.",
+    "linkVerificationStatus": "Route requires programme-specific confirmation",
+    "officialEvidenceApplicationGuidanceUrl": "https://www.tu-chemnitz.de/study-in-chemnitz/studium-in-chemnitz/bewerben.html.en",
+    "checkedDate": "2026-12-30",
+    "_excelRow": 28
+  },
+  {
+    "recordId": "P025",
+    "university": "University of Wuppertal",
+    "programmeTrack": "M.Sc. Computer Simulation in Science",
+    "applicationRoute": "uni-assist application",
+    "portalSystem": "uni-assist",
+    "primaryApplicationPortalUrl": "https://my.uni-assist.de/",
+    "universityPortalUrlSecondStageIfSeparate": null,
+    "portalRouteNotes": "The source record specifies uni-assist for this programme.",
+    "linkVerificationStatus": "My assist route from programme record",
+    "officialEvidenceApplicationGuidanceUrl": "https://www.uni-assist.de/en/",
+    "checkedDate": "2026-12-30",
+    "_excelRow": 29
+  },
+  {
+    "recordId": "P026",
+    "university": "University of Stuttgart",
+    "programmeTrack": "M.Sc. Physics",
+    "applicationRoute": "Direct university portal",
+    "portalSystem": "C@MPUS",
+    "primaryApplicationPortalUrl": "https://campus.uni-stuttgart.de/",
+    "universityPortalUrlSecondStageIfSeparate": null,
+    "portalRouteNotes": "C@MPUS is the mandatory online application system for all University of Stuttgart applicants.",
+    "linkVerificationStatus": "Direct portal verified",
+    "officialEvidenceApplicationGuidanceUrl": "https://www.uni-stuttgart.de/en/study/application/online/",
+    "checkedDate": "2026-12-30",
+    "_excelRow": 30
+  },
+  {
+    "recordId": "P027",
+    "university": "Saarland University",
+    "programmeTrack": "M.Sc. Quantum Engineering",
+    "applicationRoute": "Direct university portal",
+    "portalSystem": "University portal",
+    "primaryApplicationPortalUrl": "https://sim.uni-saarland.de/bewerbung",
+    "universityPortalUrlSecondStageIfSeparate": null,
+    "portalRouteNotes": "SIM Saarland online application portal.",
+    "linkVerificationStatus": "Direct portal verified",
+    "officialEvidenceApplicationGuidanceUrl": "https://www.uni-saarland.de/en/study/programmes/master/quantum-engineering.html",
+    "checkedDate": "2026-12-30",
+    "_excelRow": 31
+  },
+  {
+    "recordId": "P028",
+    "university": "Heidelberg University",
+    "programmeTrack": "M.Sc. Physics",
+    "applicationRoute": "Direct university portal",
+    "portalSystem": "Heidelberg",
+    "primaryApplicationPortalUrl": "https://heico.uni-heidelberg.de/",
+    "universityPortalUrlSecondStageIfSeparate": null,
+    "portalRouteNotes": "heiCO campus / application system. Confirm the Physics Master's programme's route and current admission statute on the official application page.",
+    "linkVerificationStatus": "Portal identified; programme route should be checked",
+    "officialEvidenceApplicationGuidanceUrl": "https://www.uni-heidelberg.de/en/study/application-enrolment",
+    "checkedDate": "2026-12-30",
+    "_excelRow": 32
+  },
+  {
+    "recordId": "P029",
+    "university": "Kiel University",
+    "programmeTrack": "M.Sc. Geophysics",
+    "applicationRoute": "Direct university portal",
+    "portalSystem": "University portal",
+    "primaryApplicationPortalUrl": "https://www.uni-kiel.de/en/studium/application",
+    "universityPortalUrlSecondStageIfSeparate": null,
+    "portalRouteNotes": "Official Kiel application and admission guidance. A programme-specific login destination was not independently verified in this pass.",
+    "linkVerificationStatus": "Official application guidance page; direct portal not confirmed",
+    "officialEvidenceApplicationGuidanceUrl": "https://www.uni-kiel.de/en/studium/application",
+    "checkedDate": "2026-12-30",
+    "_excelRow": 33
+  },
+  {
+    "recordId": "P030",
+    "university": "University of Freiburg",
+    "programmeTrack": "M.Sc. Physics",
+    "applicationRoute": "Direct university portal",
+    "portalSystem": "Freiburg portal",
+    "primaryApplicationPortalUrl": "https://campus.uni-freiburg.de/qisserver/pages/cs/sys/portal/subMenu.faces?navigationPosition=hisinoneapp_studi_no_login",
+    "universityPortalUrlSecondStageIfSeparate": null,
+    "portalRouteNotes": "University of Freiburg HISinOne online application portal.",
+    "linkVerificationStatus": "Direct portal verified",
+    "officialEvidenceApplicationGuidanceUrl": "https://uni-freiburg.de/en/studies/applying/how-do-i-apply/index.html",
+    "checkedDate": "2026-12-30",
+    "_excelRow": 34
+  },
+  {
+    "recordId": "P031",
+    "university": "TU Dortmund",
+    "programmeTrack": "M.Sc. Physics",
+    "applicationRoute": "Direct university portal",
+    "portalSystem": "TU Dortmund portal",
+    "primaryApplicationPortalUrl": "https://international.tu-dortmund.de/en/international-applicants/application/master/",
+    "universityPortalUrlSecondStageIfSeparate": null,
+    "portalRouteNotes": "Official Master's application route page for international applicants. Applicant category determines the portal and process; follow the relevant non-EU instructions on this page.",
+    "linkVerificationStatus": "Official route page; exact submission portal depends on applicant group",
+    "officialEvidenceApplicationGuidanceUrl": "https://international.tu-dortmund.de/en/international-applicants/application/master/",
+    "checkedDate": "2026-12-30",
+    "_excelRow": 35
+  },
+  {
+    "recordId": "P032",
+    "university": "University of Freiburg",
+    "programmeTrack": "M.Sc. Applied Physics",
+    "applicationRoute": "Direct university portal",
+    "portalSystem": "Freiburg portal",
+    "primaryApplicationPortalUrl": "https://campus.uni-freiburg.de/qisserver/pages/cs/sys/portal/subMenu.faces?navigationPosition=hisinoneapp_studi_no_login",
+    "universityPortalUrlSecondStageIfSeparate": null,
+    "portalRouteNotes": "University of Freiburg HISinOne online application portal.",
+    "linkVerificationStatus": "Direct portal verified",
+    "officialEvidenceApplicationGuidanceUrl": "https://uni-freiburg.de/en/studies/applying/how-do-i-apply/index.html",
+    "checkedDate": "2026-12-30",
+    "_excelRow": 36
+  },
+  {
+    "recordId": "P033",
+    "university": "University of Hamburg",
+    "programmeTrack": "M.Sc. Physics and Chemistry of Nanomaterials",
+    "applicationRoute": "Direct university portal",
+    "portalSystem": "STiNE",
+    "primaryApplicationPortalUrl": "https://www.stine.uni-hamburg.de/",
+    "universityPortalUrlSecondStageIfSeparate": null,
+    "portalRouteNotes": "STiNE is the University of Hamburg's online application portal.",
+    "linkVerificationStatus": "Direct portal verified",
+    "officialEvidenceApplicationGuidanceUrl": "https://www.uni-hamburg.de/en/campuscenter/bewerbung/master/online-bewerbung.html",
+    "checkedDate": "2026-12-30",
+    "_excelRow": 37
+  },
+  {
+    "recordId": "P034",
+    "university": "University of Bayreuth",
+    "programmeTrack": "M.Sc. Physics",
+    "applicationRoute": "Direct university portal",
+    "portalSystem": "Bayreuth portal",
+    "primaryApplicationPortalUrl": "https://campusonline.uni-bayreuth.de/",
+    "universityPortalUrlSecondStageIfSeparate": null,
+    "portalRouteNotes": "CAMPUSonline is the University of Bayreuth's direct application and enrolment portal.",
+    "linkVerificationStatus": "Direct portal identified; start from official application page if redirect fails",
+    "officialEvidenceApplicationGuidanceUrl": "https://www.studierendenkanzlei.uni-bayreuth.de/en/prospective-students/application-enrolment/index.html",
+    "checkedDate": "2026-12-30",
+    "_excelRow": 38
+  },
+  {
+    "recordId": "P035",
+    "university": "University of Bayreuth",
+    "programmeTrack": "M.Sc. Battery Materials and Technology",
+    "applicationRoute": "Direct university portal",
+    "portalSystem": "Bayreuth portal",
+    "primaryApplicationPortalUrl": "https://campusonline.uni-bayreuth.de/",
+    "universityPortalUrlSecondStageIfSeparate": null,
+    "portalRouteNotes": "CAMPUSonline is the University of Bayreuth's direct application and enrolment portal.",
+    "linkVerificationStatus": "Direct portal identified; start from official application page if redirect fails",
+    "officialEvidenceApplicationGuidanceUrl": "https://www.studierendenkanzlei.uni-bayreuth.de/en/prospective-students/application-enrolment/index.html",
+    "checkedDate": "2026-12-30",
+    "_excelRow": 39
+  },
+  {
+    "recordId": "P036",
+    "university": "TU Ilmenau",
+    "programmeTrack": "M.Sc. Micro- and Nanotechnologies",
+    "applicationRoute": "uni-assist application",
+    "portalSystem": "uni-assist + portal",
+    "primaryApplicationPortalUrl": "https://my.uni-assist.de/",
+    "universityPortalUrlSecondStageIfSeparate": "https://www.tu-ilmenau.de/apply",
+    "portalRouteNotes": "The record indicates uni-assist plus university application information. Use My assist as the initial foreign-qualification route and confirm whether a later university portal step is required.",
+    "linkVerificationStatus": "Primary route My assist; second-step route needs course-specific check",
+    "officialEvidenceApplicationGuidanceUrl": "https://www.tu-ilmenau.de/en/study",
+    "checkedDate": "2026-12-30",
+    "_excelRow": 40
+  },
+  {
+    "recordId": "P037",
+    "university": "University of Hildesheim",
+    "programmeTrack": "M.Sc. Data Analytics",
+    "applicationRoute": "Direct programme/faculty portal",
+    "portalSystem": "Faculty 4 APPLY",
+    "primaryApplicationPortalUrl": "https://my.uni-assist.de/",
+    "universityPortalUrlSecondStageIfSeparate": "https://www.ismll.uni-hildesheim.de/apply/",
+    "portalRouteNotes": "International applicants first use uni-assist; after forwarding, the department provides login details for its Data Analytics / IML application system if required.",
+    "linkVerificationStatus": "Two-stage international route; programme system identified",
+    "officialEvidenceApplicationGuidanceUrl": "https://www.uni-hildesheim.de/en/international/incoming/international-prospective-students/",
+    "checkedDate": "2026-12-30",
+    "_excelRow": 41
+  },
+  {
+    "recordId": "P038",
+    "university": "University of Kassel",
+    "programmeTrack": "M.Sc. Physics",
+    "applicationRoute": "uni-assist application",
+    "portalSystem": "uni-assist",
+    "primaryApplicationPortalUrl": "https://my.uni-assist.de/",
+    "universityPortalUrlSecondStageIfSeparate": null,
+    "portalRouteNotes": "The source record specifies uni-assist for the Physics Master's programme.",
+    "linkVerificationStatus": "My assist route from programme record",
+    "officialEvidenceApplicationGuidanceUrl": "https://www.uni-kassel.de/uni/en/study/application-enrolment/application-and-admission",
+    "checkedDate": "2026-12-30",
+    "_excelRow": 42
+  },
+  {
+    "recordId": "P039",
+    "university": "University of Cologne",
+    "programmeTrack": "M.Sc. Physics",
+    "applicationRoute": "uni-assist VPD first, then university portal",
+    "portalSystem": "VPD + KLIPS 2.0",
+    "primaryApplicationPortalUrl": "https://my.uni-assist.de/",
+    "universityPortalUrlSecondStageIfSeparate": "https://klips2.uni-koeln.de/",
+    "portalRouteNotes": "Cologne-specific VPD through My assist first, then submit the Master's application in KLIPS 2.0.",
+    "linkVerificationStatus": "Two-stage route verified",
+    "officialEvidenceApplicationGuidanceUrl": "https://physik.uni-koeln.de/studium-lehre/master-of-science/application",
+    "checkedDate": "2026-12-30",
+    "_excelRow": 43
+  },
+  {
+    "recordId": "P040",
+    "university": "Ulm University",
+    "programmeTrack": "M.Sc. Quantum Engineering",
+    "applicationRoute": "uni-assist application",
+    "portalSystem": "uni-assist",
+    "primaryApplicationPortalUrl": "https://my.uni-assist.de/",
+    "universityPortalUrlSecondStageIfSeparate": null,
+    "portalRouteNotes": "Ulm's application route for this programme is uni-assist for the foreign degree.",
+    "linkVerificationStatus": "My assist route from programme record",
+    "officialEvidenceApplicationGuidanceUrl": "https://www.uni-ulm.de/en/study/application-and-enrolment/masters-programmes/quantum-engineering/",
+    "checkedDate": "2026-12-30",
+    "_excelRow": 44
+  },
+  {
+    "recordId": "P041",
+    "university": "Leipzig University",
+    "programmeTrack": "M.Sc. Physics",
+    "applicationRoute": "uni-assist application",
+    "portalSystem": "uni-assist / AlmaWeb",
+    "primaryApplicationPortalUrl": "https://my.uni-assist.de/",
+    "universityPortalUrlSecondStageIfSeparate": "https://almaweb.uni-leipzig.de/",
+    "portalRouteNotes": "My assist first for the foreign degree; AlmaWeb is the university applicant portal where applicable after university-side processing.",
+    "linkVerificationStatus": "Two-stage / check programme instructions after uni-assist",
+    "officialEvidenceApplicationGuidanceUrl": "https://www.uni-leipzig.de/en/studying/prospective-students/courses-of-study/degree-programme/course/show/physik-m-sc",
+    "checkedDate": "2026-12-30",
+    "_excelRow": 45
+  },
+  {
+    "recordId": "P042",
+    "university": "LMU Munich",
+    "programmeTrack": "M.Sc. Physics",
+    "applicationRoute": "Direct university portal",
+    "portalSystem": "Faculty + campusLMU",
+    "primaryApplicationPortalUrl": "https://campus.lmu.de/",
+    "universityPortalUrlSecondStageIfSeparate": null,
+    "portalRouteNotes": "campusLMU is the new LMU application and enrolment platform, launched for Summer Semester 2027.",
+    "linkVerificationStatus": "Direct portal verified",
+    "officialEvidenceApplicationGuidanceUrl": "https://www.lmu.de/en/study/degree-students/applications-for-admission/",
+    "checkedDate": "2026-12-30",
+    "_excelRow": 46
+  },
+  {
+    "recordId": "P043",
+    "university": "Leipzig University",
+    "programmeTrack": "M.Sc. International Physics Studies Programme",
+    "applicationRoute": "Direct university portal",
+    "portalSystem": "University portal",
+    "primaryApplicationPortalUrl": "https://almaweb.uni-leipzig.de/",
+    "universityPortalUrlSecondStageIfSeparate": null,
+    "portalRouteNotes": "AlmaWeb is the Leipzig online application portal; check the programme's exact route and eligibility before applying.",
+    "linkVerificationStatus": "Direct portal identified",
+    "officialEvidenceApplicationGuidanceUrl": "https://almaweb.uni-leipzig.de/",
+    "checkedDate": "2026-12-30",
+    "_excelRow": 47
+  },
+  {
+    "recordId": "P044",
+    "university": "Heidelberg University",
+    "programmeTrack": "Physics Fast Track",
+    "applicationRoute": "Direct university portal",
+    "portalSystem": "Heidelberg",
+    "primaryApplicationPortalUrl": "https://heico.uni-heidelberg.de/",
+    "universityPortalUrlSecondStageIfSeparate": null,
+    "portalRouteNotes": "heiCO campus / application system. Confirm this special pathway's eligibility and exact process before applying.",
+    "linkVerificationStatus": "Portal identified; programme route should be checked",
+    "officialEvidenceApplicationGuidanceUrl": "https://www.uni-heidelberg.de/en/study/application-enrolment",
+    "checkedDate": "2026-12-30",
+    "_excelRow": 48
+  },
+  {
+    "recordId": "P045",
+    "university": "FUSION-EP Consortium",
+    "programmeTrack": "European Master in Nuclear Fusion and Engineering Physics",
+    "applicationRoute": "Consortium portal",
+    "portalSystem": "FUSION-EP portal",
+    "primaryApplicationPortalUrl": "https://fusion-ep.eu/application",
+    "universityPortalUrlSecondStageIfSeparate": null,
+    "portalRouteNotes": "Consortium-specific FUSION-EP application page.",
+    "linkVerificationStatus": "Consortium application page verified",
+    "officialEvidenceApplicationGuidanceUrl": "https://fusion-ep.eu/application",
+    "checkedDate": "2026-12-30",
+    "_excelRow": 49
+  },
+  {
+    "recordId": "P046",
+    "university": "LMU Munich",
+    "programmeTrack": "M.Sc. Astrophysics",
+    "applicationRoute": "Direct university portal",
+    "portalSystem": "Faculty + campusLMU",
+    "primaryApplicationPortalUrl": "https://campus.lmu.de/",
+    "universityPortalUrlSecondStageIfSeparate": null,
+    "portalRouteNotes": "campusLMU is the new LMU application and enrolment platform for Summer Semester 2027.",
+    "linkVerificationStatus": "Direct portal verified",
+    "officialEvidenceApplicationGuidanceUrl": "https://www.lmu.de/en/study/degree-students/applications-for-admission/",
+    "checkedDate": "2026-12-30",
+    "_excelRow": 50
+  },
+  {
+    "recordId": "P047",
+    "university": "Saarland University",
+    "programmeTrack": "M.Sc. Biophysics",
+    "applicationRoute": "Direct university portal",
+    "portalSystem": "University portal",
+    "primaryApplicationPortalUrl": "https://sim.uni-saarland.de/bewerbung",
+    "universityPortalUrlSecondStageIfSeparate": null,
+    "portalRouteNotes": "SIM Saarland online application portal.",
+    "linkVerificationStatus": "Direct portal verified",
+    "officialEvidenceApplicationGuidanceUrl": "https://www.uni-saarland.de/en/study/programmes/master/biophysics.html",
+    "checkedDate": "2026-12-30",
+    "_excelRow": 51
+  },
+  {
+    "recordId": "P048",
+    "university": "Bielefeld University",
+    "programmeTrack": "M.Sc. Mathematical and Theoretical Physics",
+    "applicationRoute": "Direct university portal",
+    "portalSystem": "University portal",
+    "primaryApplicationPortalUrl": "https://www.uni-bielefeld.de/studium/studieninteressierte/bewerbung/master/",
+    "universityPortalUrlSecondStageIfSeparate": null,
+    "portalRouteNotes": "Official Bielefeld Master's application route page. A stable applicant-login endpoint was not independently confirmed in this pass.",
+    "linkVerificationStatus": "Official application page; direct login not verified",
+    "officialEvidenceApplicationGuidanceUrl": "https://www.uni-bielefeld.de/studium/studieninteressierte/bewerbung/master/",
+    "checkedDate": "2026-12-30",
+    "_excelRow": 52
+  },
+  {
+    "recordId": "P049",
+    "university": "University of Tübingen",
+    "programmeTrack": "M.Sc. Astro and Particle Physics",
+    "applicationRoute": "Direct university portal",
+    "portalSystem": "ALMA/MoveON",
+    "primaryApplicationPortalUrl": "https://alma.uni-tuebingen.de/",
+    "universityPortalUrlSecondStageIfSeparate": null,
+    "portalRouteNotes": "ALMA is the University's Master's application portal.",
+    "linkVerificationStatus": "Direct portal verified",
+    "officialEvidenceApplicationGuidanceUrl": "https://uni-tuebingen.de/en/international/study-in-tuebingen/degree-seeking-students/application-and-admission-of-international-students/masters-courses/",
+    "checkedDate": "2026-12-30",
+    "_excelRow": 53
+  },
+  {
+    "recordId": "P050",
+    "university": "Ulm University",
+    "programmeTrack": "M.Sc. Biophysics",
+    "applicationRoute": "uni-assist application",
+    "portalSystem": "uni-assist",
+    "primaryApplicationPortalUrl": "https://my.uni-assist.de/",
+    "universityPortalUrlSecondStageIfSeparate": null,
+    "portalRouteNotes": "The programme record specifies uni-assist for the foreign-degree route.",
+    "linkVerificationStatus": "My assist route from programme record",
+    "officialEvidenceApplicationGuidanceUrl": "https://www.uni-assist.de/en/",
+    "checkedDate": "2026-12-30",
+    "_excelRow": 54
+  },
+  {
+    "recordId": "P051",
+    "university": "University of Tübingen",
+    "programmeTrack": "M.Sc. Advanced Quantum Physics",
+    "applicationRoute": "Direct university portal",
+    "portalSystem": "Tübingen portal",
+    "primaryApplicationPortalUrl": "https://alma.uni-tuebingen.de/",
+    "universityPortalUrlSecondStageIfSeparate": null,
+    "portalRouteNotes": "ALMA is the University's Master's application portal.",
+    "linkVerificationStatus": "Direct portal verified",
+    "officialEvidenceApplicationGuidanceUrl": "https://uni-tuebingen.de/en/international/study-in-tuebingen/degree-seeking-students/application-and-admission-of-international-students/masters-courses/",
+    "checkedDate": "2026-12-30",
+    "_excelRow": 55
+  },
+  {
+    "recordId": "P052",
+    "university": "University of Bremen",
+    "programmeTrack": "M.Sc. Physics",
+    "applicationRoute": "Direct university portal",
+    "portalSystem": "MOIN",
+    "primaryApplicationPortalUrl": "https://moin.uni-bremen.de/scripts/mgrqispi.dll?APPNAME=CampusNet&ARGUMENTS=-N000000000000002,-N000285,-ABUZenStart&PRGNAME=EXTERNALPAGES",
+    "universityPortalUrlSecondStageIfSeparate": null,
+    "portalRouteNotes": "MOIN is the University of Bremen's online application portal for Master's programmes.",
+    "linkVerificationStatus": "Direct portal verified",
+    "officialEvidenceApplicationGuidanceUrl": "https://moin.uni-bremen.de/scripts/mgrqispi.dll?APPNAME=CampusNet&ARGUMENTS=-N000000000000002,-N000285,-ABUZenStart&PRGNAME=EXTERNALPAGES",
+    "checkedDate": "2026-12-30",
+    "_excelRow": 56
+  },
+  {
+    "recordId": "P053",
+    "university": "TU Dortmund",
+    "programmeTrack": "M.Sc. Medical Physics",
+    "applicationRoute": "Direct university portal",
+    "portalSystem": "TU Dortmund portal",
+    "primaryApplicationPortalUrl": "https://international.tu-dortmund.de/en/international-applicants/application/master/",
+    "universityPortalUrlSecondStageIfSeparate": null,
+    "portalRouteNotes": "Official Master's application route page for international applicants; follow the non-EU/EEA procedure for the exact portal.",
+    "linkVerificationStatus": "Official route page; exact submission portal depends on applicant group",
+    "officialEvidenceApplicationGuidanceUrl": "https://international.tu-dortmund.de/en/international-applicants/application/master/",
+    "checkedDate": "2026-12-30",
+    "_excelRow": 57
+  },
+  {
+    "recordId": "P054",
+    "university": "Friedrich Schiller University Jena",
+    "programmeTrack": "M.Sc. Physics",
+    "applicationRoute": "Direct university portal",
+    "portalSystem": "University portal",
+    "primaryApplicationPortalUrl": "https://friedolin2.uni-jena.de/",
+    "universityPortalUrlSecondStageIfSeparate": null,
+    "portalRouteNotes": "Friedolin 2.0 is Jena's external online application portal for Master's programmes.",
+    "linkVerificationStatus": "Direct portal verified",
+    "officialEvidenceApplicationGuidanceUrl": "https://www.uni-jena.de/en/10495/master-s-application",
+    "checkedDate": "2026-12-30",
+    "_excelRow": 58
+  },
+  {
+    "recordId": "P055",
+    "university": "Osnabrück University",
+    "programmeTrack": "M.Sc. Physics",
+    "applicationRoute": "uni-assist application",
+    "portalSystem": "uni-assist",
+    "primaryApplicationPortalUrl": "https://my.uni-assist.de/",
+    "universityPortalUrlSecondStageIfSeparate": null,
+    "portalRouteNotes": "The source record specifies uni-assist for international applicants.",
+    "linkVerificationStatus": "My assist route from programme record",
+    "officialEvidenceApplicationGuidanceUrl": "https://www.uni-assist.de/en/",
+    "checkedDate": "2026-12-30",
+    "_excelRow": 59
+  },
+  {
+    "recordId": "P056",
+    "university": "Julius-Maximilians-Universität Würzburg",
+    "programmeTrack": "M.Sc. Physics International",
+    "applicationRoute": "Direct university portal",
+    "portalSystem": "WueStudy",
+    "primaryApplicationPortalUrl": "https://wuestudy.uni-wuerzburg.de/",
+    "universityPortalUrlSecondStageIfSeparate": null,
+    "portalRouteNotes": "WueStudy is the university's applicant and student portal; registration is required to submit an application.",
+    "linkVerificationStatus": "Direct portal verified",
+    "officialEvidenceApplicationGuidanceUrl": "https://www.uni-wuerzburg.de/en/study/",
+    "checkedDate": "2026-12-30",
+    "_excelRow": 60
+  },
+  {
+    "recordId": "P057",
+    "university": "Ulm University",
+    "programmeTrack": "M.Sc. Physics",
+    "applicationRoute": "uni-assist application",
+    "portalSystem": "uni-assist",
+    "primaryApplicationPortalUrl": "https://my.uni-assist.de/",
+    "universityPortalUrlSecondStageIfSeparate": null,
+    "portalRouteNotes": "The source record specifies uni-assist for the foreign-degree route.",
+    "linkVerificationStatus": "My assist route from programme record",
+    "officialEvidenceApplicationGuidanceUrl": "https://www.uni-assist.de/en/",
+    "checkedDate": "2026-12-30",
+    "_excelRow": 61
+  },
+  {
+    "recordId": "P058",
+    "university": "Ruhr University Bochum",
+    "programmeTrack": "M.Sc. Physics",
+    "applicationRoute": "Direct university portal",
+    "portalSystem": "HIO",
+    "primaryApplicationPortalUrl": "https://hio.ruhr-uni-bochum.de/",
+    "universityPortalUrlSecondStageIfSeparate": null,
+    "portalRouteNotes": "RUB's new HIO application portal. Use the international Master's instructions; Physics is not listed as a faculty-only exception.",
+    "linkVerificationStatus": "Direct portal verified",
+    "officialEvidenceApplicationGuidanceUrl": "https://studium.ruhr-uni-bochum.de/en/internationals-application-masters-degree",
+    "checkedDate": "2026-12-30",
+    "_excelRow": 62
+  },
+  {
+    "recordId": "P059",
+    "university": "FAU Erlangen-Nürnberg",
+    "programmeTrack": "M.Sc. Physics",
+    "applicationRoute": "Direct university portal",
+    "portalSystem": "FAU portal",
+    "primaryApplicationPortalUrl": "https://campo.fau.de/",
+    "universityPortalUrlSecondStageIfSeparate": null,
+    "portalRouteNotes": "campo is FAU's online application and campus-management portal.",
+    "linkVerificationStatus": "Direct portal identified; confirm degree-specific application sequence",
+    "officialEvidenceApplicationGuidanceUrl": "https://www.fau.eu/education/",
+    "checkedDate": "2026-12-30",
+    "_excelRow": 63
+  },
+  {
+    "recordId": "P060",
+    "university": "University of Koblenz",
+    "programmeTrack": "M.Sc. Material Science",
+    "applicationRoute": "uni-assist application",
+    "portalSystem": "uni-assist",
+    "primaryApplicationPortalUrl": "https://my.uni-assist.de/",
+    "universityPortalUrlSecondStageIfSeparate": null,
+    "portalRouteNotes": "University of Koblenz requires foreign-degree applicants to use My assist; the university warns not to use its own portal as a substitute for uni-assist.",
+    "linkVerificationStatus": "My assist route verified",
+    "officialEvidenceApplicationGuidanceUrl": "https://www.uni-koblenz.de/en/international-relations-office/incomings/degree-seeking-students/apply-now/application-via-uni-assist",
+    "checkedDate": "2026-12-30",
+    "_excelRow": 64
+  },
+  {
+    "recordId": "P061",
+    "university": "University of Stuttgart",
+    "programmeTrack": "M.Sc. Materials Science",
+    "applicationRoute": "Direct university portal",
+    "portalSystem": "C@MPUS",
+    "primaryApplicationPortalUrl": "https://campus.uni-stuttgart.de/",
+    "universityPortalUrlSecondStageIfSeparate": null,
+    "portalRouteNotes": "C@MPUS is the mandatory online application portal for University of Stuttgart applicants.",
+    "linkVerificationStatus": "Direct portal verified",
+    "officialEvidenceApplicationGuidanceUrl": "https://www.uni-stuttgart.de/en/study/application/online/",
+    "checkedDate": "2026-12-30",
+    "_excelRow": 65
+  },
+  {
+    "recordId": "P062",
+    "university": "Ruhr University Bochum",
+    "programmeTrack": "M.Sc. Materials Science and Simulation",
+    "applicationRoute": "Direct university portal",
+    "portalSystem": "mss.rub.de",
+    "primaryApplicationPortalUrl": "https://mss.rub.de/",
+    "universityPortalUrlSecondStageIfSeparate": null,
+    "portalRouteNotes": "This programme is a faculty-managed application exception. Use the MSS/ICAMS website and its international applicant instructions rather than the general HIO portal.",
+    "linkVerificationStatus": "Faculty-specific portal route verified; central HIO not used for programme application",
+    "officialEvidenceApplicationGuidanceUrl": "https://studienangebot.ruhr-uni-bochum.de/en/materials-science-and-simulation/master-1-subject",
+    "checkedDate": "2026-12-30",
+    "_excelRow": 66
+  },
+  {
+    "recordId": "P063",
+    "university": "Kiel University",
+    "programmeTrack": "M.Sc. Physics",
+    "applicationRoute": "uni-assist application",
+    "portalSystem": "uni-assist",
+    "primaryApplicationPortalUrl": "https://my.uni-assist.de/",
+    "universityPortalUrlSecondStageIfSeparate": null,
+    "portalRouteNotes": "The source record specifies uni-assist for international applicants.",
+    "linkVerificationStatus": "My assist route from programme record; verify exact programme rule",
+    "officialEvidenceApplicationGuidanceUrl": "https://www.uni-assist.de/en/",
+    "checkedDate": "2026-12-30",
+    "_excelRow": 67
+  },
+  {
+    "recordId": "P064",
+    "university": "Kiel University",
+    "programmeTrack": "M.Sc. Climate Physics: Meteorology and Physical Oceanography",
+    "applicationRoute": "uni-assist application",
+    "portalSystem": "uni-assist",
+    "primaryApplicationPortalUrl": "https://my.uni-assist.de/",
+    "universityPortalUrlSecondStageIfSeparate": null,
+    "portalRouteNotes": "The source record specifies uni-assist; the programme's GEOMAR page gives the programme-specific application instructions.",
+    "linkVerificationStatus": "My assist route from programme record",
+    "officialEvidenceApplicationGuidanceUrl": "https://www.geomar.de/studieren/msc-climate-physics/how-to-apply",
+    "checkedDate": "2026-12-30",
+    "_excelRow": 68
+  },
+  {
+    "recordId": "P065",
+    "university": "University of Göttingen",
+    "programmeTrack": "M.Sc. Physics",
+    "applicationRoute": "Direct university portal",
+    "portalSystem": "Göttingen portal",
+    "primaryApplicationPortalUrl": "https://ecampus.uni-goettingen.de/",
+    "universityPortalUrlSecondStageIfSeparate": null,
+    "portalRouteNotes": "eCampus is the University of Göttingen's online campus portal; verify the Physics Master's non-EU route and mandatory GRE policy on the programme page.",
+    "linkVerificationStatus": "Portal identified; programme-specific route should be checked",
+    "officialEvidenceApplicationGuidanceUrl": "https://www.uni-goettingen.de/en/study/119.html",
+    "checkedDate": "2026-12-30",
+    "_excelRow": 69
+  },
+  {
+    "recordId": "P066",
+    "university": "University of Regensburg",
+    "programmeTrack": "M.Sc. Physics",
+    "applicationRoute": "Direct university portal",
+    "portalSystem": "University portal",
+    "primaryApplicationPortalUrl": "https://www.uni-regensburg.de/en/studies/prospective-students/access-application-enrollment/application",
+    "universityPortalUrlSecondStageIfSeparate": null,
+    "portalRouteNotes": "Regensburg states that most Master's applications are handled by the faculty; the central Campusportal may only be needed after faculty admission. Use this official application-procedure page for the Physics-specific route.",
+    "linkVerificationStatus": "Official route page; faculty submission route not confirmed",
+    "officialEvidenceApplicationGuidanceUrl": "https://www.uni-regensburg.de/en/studies/prospective-students/access-application-enrollment/application",
+    "checkedDate": "2026-12-30",
+    "_excelRow": 70
+  },
+  {
+    "recordId": "P067",
+    "university": "University of Jena",
+    "programmeTrack": "M.Sc. Photonics (Abbe School)",
+    "applicationRoute": "Direct university portal",
+    "portalSystem": "Friedolin 2.0",
+    "primaryApplicationPortalUrl": "https://friedolin2.uni-jena.de/",
+    "universityPortalUrlSecondStageIfSeparate": null,
+    "portalRouteNotes": "Friedolin 2.0 is Jena's external online application portal for Master's programmes.",
+    "linkVerificationStatus": "Direct portal verified",
+    "officialEvidenceApplicationGuidanceUrl": "https://www.uni-jena.de/en/10495/master-s-application",
+    "checkedDate": "2026-12-30",
+    "_excelRow": 71
+  },
+  {
+    "recordId": "P068",
+    "university": "University of Lübeck",
+    "programmeTrack": "M.Sc. Biomedical Engineering",
+    "applicationRoute": "uni-assist application",
+    "portalSystem": "uni-assist",
+    "primaryApplicationPortalUrl": "https://my.uni-assist.de/",
+    "universityPortalUrlSecondStageIfSeparate": null,
+    "portalRouteNotes": "The source record specifies uni-assist for foreign-degree applicants.",
+    "linkVerificationStatus": "My assist route from programme record",
+    "officialEvidenceApplicationGuidanceUrl": "https://www.uni-assist.de/en/",
+    "checkedDate": "2026-12-30",
+    "_excelRow": 72
+  },
+  {
+    "recordId": "P069",
+    "university": "University of Marburg",
+    "programmeTrack": "M.Sc. Physics",
+    "applicationRoute": "uni-assist application",
+    "portalSystem": "uni-assist",
+    "primaryApplicationPortalUrl": "https://my.uni-assist.de/",
+    "universityPortalUrlSecondStageIfSeparate": null,
+    "portalRouteNotes": "The source record specifies uni-assist for foreign-degree applicants; use the Marburg instructions to confirm the programme-specific route.",
+    "linkVerificationStatus": "My assist route from programme record",
+    "officialEvidenceApplicationGuidanceUrl": "https://www.uni-marburg.de/en/studying",
+    "checkedDate": "2026-12-30",
+    "_excelRow": 73
+  },
+  {
+    "recordId": "P070",
+    "university": "University of Münster",
+    "programmeTrack": "M.Sc. Physics",
+    "applicationRoute": "Direct university portal",
+    "portalSystem": "University portal",
+    "primaryApplicationPortalUrl": "https://studienbewerbung.uni-muenster.de/bewerbungsportal/Start_Page.aspx?lng=en-GB",
+    "universityPortalUrlSecondStageIfSeparate": null,
+    "portalRouteNotes": "University of Münster Online Application Portal.",
+    "linkVerificationStatus": "Direct portal verified",
+    "officialEvidenceApplicationGuidanceUrl": "https://studienbewerbung.uni-muenster.de/bewerbungsportal/Start_Page.aspx?lng=en-GB",
+    "checkedDate": "2026-12-30",
+    "_excelRow": 74
+  },
+  {
+    "recordId": "P071",
+    "university": "University of Duisburg-Essen",
+    "programmeTrack": "M.Sc. Physics",
+    "applicationRoute": "Direct university portal",
+    "portalSystem": "UDE portal",
+    "primaryApplicationPortalUrl": "https://campus.uni-due.de/",
+    "universityPortalUrlSecondStageIfSeparate": null,
+    "portalRouteNotes": "UDE's international-admissions guidance directs Master's applicants outside its named uni-assist exceptions to the university's own application portal. The Physics Master's route should still be reconfirmed in the current programme call.",
+    "linkVerificationStatus": "Direct UDE application portal identified; verify programme-specific route",
+    "officialEvidenceApplicationGuidanceUrl": "https://www.uni-due.de/international/international-admissions-en.php",
+    "checkedDate": "2026-12-30",
+    "_excelRow": 75
+  },
+  {
+    "recordId": "P072",
+    "university": "University of Trier",
+    "programmeTrack": "M.Sc. Data Science",
+    "applicationRoute": "Direct university portal",
+    "portalSystem": "PORTA",
+    "primaryApplicationPortalUrl": "https://porta.uni-trier.de/",
+    "universityPortalUrlSecondStageIfSeparate": null,
+    "portalRouteNotes": "PORTA is the official Trier University online application portal.",
+    "linkVerificationStatus": "Direct portal verified",
+    "officialEvidenceApplicationGuidanceUrl": "https://www.uni-trier.de/en/studies/application-admission",
+    "checkedDate": "2026-12-30",
+    "_excelRow": 76
+  },
+  {
+    "recordId": "P073",
+    "university": "University of Konstanz",
+    "programmeTrack": "M.Sc. Physics",
+    "applicationRoute": "Direct university portal",
+    "portalSystem": "Konstanz portal",
+    "primaryApplicationPortalUrl": "https://zeus.uni-konstanz.de/",
+    "universityPortalUrlSecondStageIfSeparate": null,
+    "portalRouteNotes": "ZEuS is the central student and applicant portal; confirm Physics Master's international application path and language requirements.",
+    "linkVerificationStatus": "Direct portal verified; programme process should be checked",
+    "officialEvidenceApplicationGuidanceUrl": "https://www.uni-konstanz.de/en/study/",
+    "checkedDate": "2026-12-30",
+    "_excelRow": 77
+  },
+  {
+    "recordId": "P074",
+    "university": "University of Hohenheim",
+    "programmeTrack": "M.Sc. Earth and Climate System Science",
+    "applicationRoute": "Direct university portal",
+    "portalSystem": "HohCampus",
+    "primaryApplicationPortalUrl": "https://hohcampus.uni-hohenheim.de/qisserver/pages/cs/sys/portal/hisinoneStartPage.faces?init=y&noDBAction=y&page=1",
+    "universityPortalUrlSecondStageIfSeparate": null,
+    "portalRouteNotes": "HohCampus is the official online application portal; the current system page lists the programme.",
+    "linkVerificationStatus": "Direct portal verified",
+    "officialEvidenceApplicationGuidanceUrl": "https://hohcampus.uni-hohenheim.de/qisserver/pages/cs/sys/portal/hisinoneStartPage.faces?init=y&noDBAction=y&page=1",
+    "checkedDate": "2026-12-30",
+    "_excelRow": 78
+  },
+  {
+    "recordId": "P075",
+    "university": "Technical University of Munich",
+    "programmeTrack": "M.Sc. Physics (Applied & Engineering Physics)",
+    "applicationRoute": "uni-assist VPD first, then university portal",
+    "portalSystem": "VPD + TUMonline",
+    "primaryApplicationPortalUrl": "https://campus.tum.de/",
+    "universityPortalUrlSecondStageIfSeparate": null,
+    "portalRouteNotes": "Submit the Master's application through TUMonline. Check the current country-specific application instructions to determine whether a uni-assist VPD is required for the specific prior degree.",
+    "linkVerificationStatus": "Direct university application portal verified; VPD applicability is applicant/country-specific",
+    "officialEvidenceApplicationGuidanceUrl": "https://www.tum.de/en/studies/application/master/application-master/",
+    "checkedDate": "2026-12-30",
+    "_excelRow": 79
+  },
+  {
+    "recordId": "P076",
+    "university": "Technical University of Munich",
+    "programmeTrack": "M.Sc. Materials Science & Engineering",
+    "applicationRoute": "uni-assist VPD first, then university portal",
+    "portalSystem": "VPD + TUMonline",
+    "primaryApplicationPortalUrl": "https://campus.tum.de/",
+    "universityPortalUrlSecondStageIfSeparate": null,
+    "portalRouteNotes": "Submit the Master's application through TUMonline. Check the current country-specific application instructions to determine whether a uni-assist VPD is required for the specific prior degree.",
+    "linkVerificationStatus": "Direct university application portal verified; VPD applicability is applicant/country-specific",
+    "officialEvidenceApplicationGuidanceUrl": "https://www.tum.de/en/studies/application/master/application-master/",
+    "checkedDate": "2026-12-30",
+    "_excelRow": 80
+  }
+];
+
 export const dashboardMetrics = [
   {
     "metric": "Distinct programme / track records",
@@ -10451,6 +13104,22 @@ export function getProgrammesBySubject(subjectArea) {
   return programmes.filter((item) => item.subjectArea === subjectArea);
 }
 
+/** Return the portal information for a programme Record ID. */
+export function getPortalLink(recordId) {
+  const item = getProgrammeById(recordId);
+  if (!item) return null;
+  return {
+    primaryUrl: item.primaryApplicationPortalUrl ?? null,
+    universityStageUrl: item.universityPortalUrlSecondStageIfSeparate ?? null,
+    notes: item.portalLinkNotesVerificationStatus ?? null,
+  };
+}
+
+/** Return all programme records with a non-empty primary application URL. */
+export function getProgrammesWithPortalLinks() {
+  return programmes.filter((item) => Boolean(item.primaryApplicationPortalUrl));
+}
+
 /** Return records with an ISO deadline date, sorted from earliest to latest. */
 export function getDatedDeadlines() {
   return programmes
@@ -10494,6 +13163,7 @@ export default {
   verificationLog,
   readMe,
   subjectStatistics,
+  applicationPortalLinks,
   dashboardMetrics,
   dashboardApplicationStatus,
   getProgrammeById,
@@ -10501,6 +13171,8 @@ export default {
   getAppliedProgrammes,
   getProgrammesByUniversity,
   getProgrammesBySubject,
+  getPortalLink,
+  getProgrammesWithPortalLinks,
   getDatedDeadlines,
   getRecordsNeedingVerification,
   getDatabaseSummary,
