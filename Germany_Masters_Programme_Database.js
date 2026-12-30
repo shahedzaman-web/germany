@@ -12758,7 +12758,21 @@ export const applicationPortalLinks = [
     "officialEvidenceApplicationGuidanceUrl": "https://www.tum.de/en/studies/application/master/application-master/",
     "checkedDate": "2026-12-30",
     "_excelRow": 80
-  }
+  },
+    {
+    "recordId": "P077",
+    "university": "University of Tübingen",
+    "programmeTrack": "M.Sc. Physik",
+    "applicationRoute": "Direct university portal",
+    "portalSystem": "Tübingen portal",
+    "primaryApplicationPortalUrl": "https://alma.uni-tuebingen.de/",
+    "universityPortalUrlSecondStageIfSeparate": null,
+    "portalRouteNotes": "ALMA is the University's Master's application portal.",
+    "linkVerificationStatus": "Direct portal verified",
+    "officialEvidenceApplicationGuidanceUrl": "https://uni-tuebingen.de/en/international/study-in-tuebingen/degree-seeking-students/application-and-admission-of-international-students/masters-courses/",
+    "checkedDate": "2026-12-30",
+    "_excelRow": 55
+  },
 ];
 
 export const dashboardMetrics = [
